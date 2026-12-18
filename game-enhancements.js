@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("ru-RU"),today=()=>new Date().toISOString().slice(0,10);
 const asset="https://raw.githubusercontent.com/ImNotXinuos/rpg-icons/main/icons/func/";
 const base={silver:1250,gold:25,energy:12,xp:340,level:7,power:1240,wins:0,materials:{ore:3,crystal:1,herb:2,bone:4},inventory:[],equipped:{weapon:"Стальной клинок",helmet:"Шлем дозорного",shield:"",boots:"",gloves:"",amulet:"",ring:""},quests:{arena:0,mine:0,hunt:0},claimed:{},lastEnergy:Date.now(),mineReady:0,chapter:1,upgrades:0,settings:{motion:true,sound:false}};
-const raw=JSON.parse(localStorage.getItem("titans-rpg-v2")||"{}");
+let raw={};try{raw=JSON.parse(localStorage.getItem("titans-rpg-v2")||"{}")||{};}catch{raw={};}
 const s={...base,...state,...raw,materials:{...base.materials,...state.materials,...raw.materials},inventory:Array.isArray(raw.inventory)?raw.inventory:[],equipped:{...base.equipped,...state.equipped,...raw.equipped},quests:{...base.quests,...state.quests,...raw.quests},claimed:raw.claimed||{},settings:{...base.settings,...raw.settings}};
 function save(){Object.assign(state,s);try{localStorage.setItem("titans-rpg-v2",JSON.stringify(s));}catch{};sync();}
 function msg(id,t){const n=$(id);if(n)n.textContent=t;}
