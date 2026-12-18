@@ -42,8 +42,8 @@
   const caveOriginal=$("mine").onclick;
   $("mine").addEventListener("click",()=>{state.materials.herb++;state.materials.bone++;saveGame();});
 
-  const assetRoot="https://raw.githubusercontent.com/ImNotXinuos/rpg-icons/main/icons/func/";
-  const setIcon=(node,path)=>{if(!node)return;node.innerHTML='<img loading="lazy" src="'+assetRoot+path+'.png" alt="">';};
+  const assetRoot="/icons/";
+  const setIcon=(node,path)=>{if(!node)return;const map={"equipment/Broadsword":"swords/cell_r1_c3","equipment/RoundShield":"ui icons/cell_r3_c10","system/QuestLog":"ui icons/cell_r3_c11","system/Codex":"ui icons/cell_r3_c12","system/Loot":"ui icons/cell_r3_c9","system/Inspect":"ui icons/cell_r4_c8"};const p=map[path]||path;node.innerHTML='<img loading="lazy" src="'+assetRoot+encodeURI(p)+'.png" alt="">';};
   const labRows=document.querySelectorAll("#lab .listrow");
   setIcon(labRows[0]?.querySelector(".itemicon"),"item,res/HealthPotion");
   setIcon(labRows[1]?.querySelector(".itemicon"),"item,res/BurningOilFlask");
