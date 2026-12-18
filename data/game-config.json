@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "game": {
+    "title": "Хроники титанов",
+    "reference": "classic compact browser RPG structure",
+    "currency": "silver",
+    "premium_currency": "crystals"
+  },
+  "progression": {
+    "max_level": 250,
+    "xp_per_level": 1000,
+    "power_per_level": 35,
+    "starting_level": 7,
+    "starting_xp": 340
+  },
+  "energy": {
+    "maximum": 12,
+    "recovery_minutes": 5,
+    "costs": {
+      "arena": 1,
+      "league": 1,
+      "expedition": 1
+    }
+  },
+  "daily_reward": {
+    "silver": 500,
+    "experience": 150,
+    "energy": 3,
+    "crystals": 1,
+    "cooldown_hours": 24
+  },
+  "combat": {
+    "arena": {
+      "silver": 90,
+      "experience": 120
+    },
+    "league": {
+      "silver_by_rank": [
+        60,
+        80,
+        100
+      ],
+      "experience": 50
+    },
+    "hunt": {
+      "silver": 70,
+      "experience": 80
+    }
+  },
+  "quests": [
+    {
+      "id": "arena",
+      "title": "Победы на арене",
+      "target": 3,
+      "reward": {
+        "silver": 120
+      }
+    },
+    {
+      "id": "mine",
+      "title": "Добыть материалы",
+      "target": 2,
+      "reward": {
+        "iron_ore": 2
+      }
+    },
+    {
+      "id": "hunt",
+      "title": "Победить монстров",
+      "target": 2,
+      "reward": {
+        "silver": 100
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "ore",
+      "name": "Железная руда"
+    },
+    {
+      "id": "crystal",
+      "name": "Кристалл крови"
+    },
+    {
+      "id": "herb",
+      "name": "Лечебные травы"
+    },
+    {
+      "id": "bone",
+      "name": "Костные осколки"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "watch_helmet",
+      "name": "Шлем дозорного",
+      "slot": "helmet",
+      "price": 450,
+      "power": 8,
+      "icon": "icons/func/equipment/EnclosedHelmet.png"
+    },
+    {
+      "id": "mercenary_blade",
+      "name": "Клинок наёмника",
+      "slot": "weapon",
+      "price": 620,
+      "power": 12,
+      "icon": "icons/func/equipment/Broadsword.png"
+    },
+    {
+      "id": "bastion_shield",
+      "name": "Щит бастиона",
+      "slot": "shield",
+      "price": 540,
+      "power": 10,
+      "icon": "icons/func/equipment/RoundShield.png"
+    }
+  ],
+  "note": "Prototype balance values. Production rewards, prices, energy and inventory must be validated and enforced by a backend."
+}
