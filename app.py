@@ -124,7 +124,7 @@ async def change_xp(conn, player_id: int, amount: int):
     row = await conn.fetchrow("SELECT level,experience,power FROM players WHERE id=$1 FOR UPDATE", player_id)
     xp = row["experience"] + amount
     level, power = row["level"], row["power"]
-    while xp >= level * 1000 and level < 250:
+    while xp >= 1000 and level < 250:
         xp -= level * 1000
         level += 1
         power += 35
@@ -233,7 +233,7 @@ async def shop_buy(body: ShopRequest, player=Depends(get_player)):
       async with conn.transaction():
         silver=await conn.fetchval("SELECT silver FROM players WHERE id=$1 FOR UPDATE",pid)
         if silver<item[2]: raise HTTPException(409,"Недостаточно серебра")
-        await conn.execute("UPDATE players SET silver=silver-$2,power=power+$3 WHERE id=$1",pid,item[2],item[3])
+        await conn.execute("UPDATE players SET silver=silver-$2 WHERE id=$1",pid,item[2])
         await conn.execute("INSERT INTO player_inventory(player_id,item_code) VALUES($1,$2)",pid,body.item_code)
         state=await snapshot(conn,pid)
     return {"message":item[0]+" добавлен в инвентарь.", "state":state}
@@ -246,8 +246,11 @@ async def equip(body: EquipRequest, player=Depends(get_player)):
         item=await conn.fetchrow("SELECT pi.id,pi.item_code,pi.equipped,ic.slot FROM player_inventory pi JOIN item_catalog ic ON ic.code=pi.item_code WHERE pi.id=$1 AND pi.player_id=$2 FOR UPDATE",body.inventory_id,pid)
         if not item: raise HTTPException(404,"Предмет не найден")
         if not item["equipped"]:
+            old_bonus=await conn.fetchval("SELECT COALESCE(SUM(ic.power_bonus),0) FROM player_inventory pi JOIN item_catalog ic ON ic.code=pi.item_code WHERE pi.player_id=$1 AND pi.equipped=TRUE AND ic.slot=$2",pid,item["slot"])
+            new_bonus=await conn.fetchval("SELECT power_bonus FROM item_catalog WHERE code=$1",item["item_code"])
             await conn.execute("UPDATE player_inventory pi SET equipped=FALSE FROM item_catalog ic WHERE pi.player_id=$1 AND pi.item_code=ic.code AND ic.slot=$2",pid,item["slot"])
             await conn.execute("UPDATE player_inventory SET equipped=TRUE WHERE id=$1",body.inventory_id)
+            await conn.execute("UPDATE players SET power=GREATEST(0,power-$2+$3) WHERE id=$1",pid,old_bonus,new_bonus)
         state=await snapshot(conn,pid)
     return {"state":state}
 
