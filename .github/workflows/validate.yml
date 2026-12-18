@@ -1,0 +1,21 @@
+name: Validate browser game
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check game.js
+          node --check game-enhancements.js
+          node -e "const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); if(!html.includes('game-enhancements.js')) process.exit(1); if(!html.includes('id=\"home\"')) process.exit(1); console.log('Game entrypoint checks passed')"
