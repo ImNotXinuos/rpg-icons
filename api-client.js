@@ -15,24 +15,13 @@ async function request(path,method="GET",body){
   if(!res.ok)throw new Error(data.detail||"Ошибка сервера "+res.status);
   return data;
 }
-function apply(s){
-  if(!s)return;
-  state.nickname=s.nickname;const name=document.querySelector(".playername");if(name)name.textContent=s.nickname;state.silver=s.silver;state.gold=s.gold;state.energy=s.energy;state.xp=s.xp;state.level=s.level;state.power=s.power;state.wins=s.wins;state.upgrades=s.upgrades;state.chapter=s.chapter;
-  state.materials=s.materials||{};
-  state.inventory=(s.inventory||[]).map(x=>({...x,desc:x.desc||("+"+x.power_bonus+" к мощи")}));
-  state.equipped={weapon:"",helmet:"",shield:"",boots:"",gloves:"",amulet:"",ring:"",...(s.equipped||{})};
-  state.quests={arena:0,mine:0,hunt:0};
-  state.claimed=state.claimed||{};
-  for(const [k,v] of Object.entries(s.quests||{})){state.quests[k]=v.progress;state.claimed[k+"-quest"]=v.claimed_on||"";}
-  state.claimed.daily=s.daily_claimed||"";
-  state.lastEnergy=Date.now();
-  try{window.sync?.();}catch{}
-  const inventoryVisible=$("inventory")&&!$("inventory").classList.contains("hidden");
-  const tasksVisible=$("tasks")&&!$("tasks").classList.contains("hidden");
-  if(inventoryVisible)window.go?.("inventory");
-  if(tasksVisible)window.go?.("tasks");
-  const dailyButton=$("claim-daily");
-  if(dailyButton&&s.daily_claimed===today()){dailyButton.disabled=true;dailyButton.textContent="Получено";}
+function apply(remote){
+  if(!remote)return;
+  if(window.syncOnlineState){window.syncOnlineState(remote);}
+  else if(typeof state!=="undefined"){
+    state.nickname=remote.nickname;state.silver=remote.silver;state.gold=remote.gold;state.energy=remote.energy;state.xp=remote.xp;state.level=remote.level;state.power=remote.power;state.wins=remote.wins;state.upgrades=remote.upgrades;state.chapter=remote.chapter;state.materials=remote.materials||{};state.inventory=remote.inventory||[];state.equipped=remote.equipped||{};state.quests=Object.fromEntries(Object.entries(remote.quests||{}).map(([k,v])=>[k,v.progress]));window.sync?.();
+  }
+  const name=document.querySelector(".playername");if(name)name.textContent=remote.nickname||"Странник";
   const bar=document.querySelector(".brand");
   if(bar&&!document.getElementById("online-status")){
     const el=document.createElement("span");el.id="online-status";el.textContent="● ONLINE";el.style.cssText="font-size:10px;color:#75c987;white-space:nowrap;margin-left:auto";bar.append(el);
