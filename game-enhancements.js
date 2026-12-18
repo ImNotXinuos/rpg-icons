@@ -43,4 +43,17 @@ $("sound-setting").onchange=e=>{s.settings.sound=e.target.checked;save();};
 const oldGo=go;window.go=function(id){oldGo(id);if(id==="inventory")renderInventory();if(id==="tasks")renderTasks();if(id==="achievements")renderAchievements();if(id==="shop")shop();if(id==="league")league();if(id==="daily"){const c=s.claimed.daily===today();msg("daily-status",c?"Сегодняшняя награда уже получена.":"Награда доступна.");$("claim-daily").disabled=c;$("claim-daily").textContent=c?"Получено":"Забрать награду";}};
 function energyTick(){const now=Date.now();if(s.energy>=12){s.energy=12;s.lastEnergy=now;return;}const add=Math.floor((now-s.lastEnergy)/300000);if(add>0){s.energy=Math.min(12,s.energy+add);s.lastEnergy+=add*300000;save();}}
 energyTick();setInterval(energyTick,30000);shop();league();refresh();
+window.syncOnlineState=(remote)=>{
+  s.nickname=remote.nickname;
+  for(const key of ["silver","gold","energy","xp","level","power","wins","upgrades","chapter"])s[key]=remote[key]??s[key];
+  s.materials={...s.materials,...(remote.materials||{})};
+  s.inventory=Array.isArray(remote.inventory)?remote.inventory:[];
+  s.equipped={weapon:"",helmet:"",shield:"",boots:"",gloves:"",amulet:"",ring:"",...(remote.equipped||{})};
+  s.quests={arena:0,mine:0,hunt:0};
+  s.claimed=s.claimed||{};
+  for(const [key,value] of Object.entries(remote.quests||{})){s.quests[key]=value.progress;s.claimed[key+"-quest"]=value.claimed_on||"";}
+  s.claimed.daily=remote.daily_claimed||"";
+  s.lastEnergy=Date.now();
+  refresh();
+};
 })();
