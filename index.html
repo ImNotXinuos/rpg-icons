@@ -100,6 +100,11 @@ button:focus-visible{outline:2px solid #e8ce8e;outline-offset:3px}
 @media(max-width:600px){main{padding:11px}.top{padding:10px}.brand strong{font-size:15px}.resources{gap:5px}.res{padding:4px 6px}.playerbar{padding:7px}.banner{height:175px}#home .menu{gap:7px}#home .menu button{min-height:74px;padding:8px;gap:8px;font-size:12px}.mi{width:40px;height:40px}.mi img{width:34px;height:34px}.sub{font-size:9px}.screen-title{font-size:17px;padding:10px 12px}.card{padding:11px}.btn{padding:7px 11px}}
 @media(max-width:360px){#home .menu{grid-template-columns:1fr}.resources{font-size:10px}}
 
+
+#rating .screen-title{background-image:linear-gradient(90deg,#282a35e8,#111b24dd),url("./icons/backgrounds%20with%20monsters/skeletons%20in%20the%20cave.jpg");background-size:cover;background-position:center}
+#career .screen-title{background-image:linear-gradient(90deg,#29343ce8,#111b24dd),url("./icons/backgrounds%20with%20monsters/cyclops%20in%20the%20cave.jpg");background-size:cover}
+#league .screen-title{background-image:linear-gradient(90deg,#3b2b26e8,#111b24dd),url("./icons/backgrounds%20with%20monsters/troll%20in%20the%20cave.jpg");background-size:cover}
+#hero .screen-title{background-image:linear-gradient(90deg,#27343de8,#111b24dd),url("./icons/backgrounds%20with%20monsters/bear%20in%20the%20forest.jpg");background-size:cover}
 </style></head>
 <body><div class="app">
 <header class="top">
@@ -139,7 +144,7 @@ button:focus-visible{outline:2px solid #e8ce8e;outline-offset:3px}
 <section id="shop" class="screen hidden"><div class="screen-title">Магазин снаряжения</div><div class="tabs"><button class="active">Обычные</button><button>Редкие</button><button>Эпические</button><button>Легендарные</button></div><div class="card"><div class="listrow"><div class="itemicon"><img loading="lazy" src="./icons/armor/cell_r6_c6.png" alt=""></div><div class="grow"><b>Шлем дозорного</b><div class="muted">+18 к броне</div></div><b class="gold">450 🪙</b></div><div class="listrow"><div class="itemicon">⚔️</div><div class="grow"><b>Клинок наёмника</b><div class="muted">+24 к силе</div></div><b class="gold">620 🪙</b></div><div class="listrow"><div class="itemicon">🛡️</div><div class="grow"><b>Щит бастиона</b><div class="muted">+20 к броне</div></div><b class="gold">540 🪙</b></div></div><button class="btn" data-go="home">← На главную</button></section>
 <section id="rating" class="screen hidden"><div class="screen-title">Рейтинг</div><div class="card"><h3>Сильнейшие титаны</h3><div class="listrow">1. Владыка Пепла <span class="sub">мощь 98 420</span></div><div class="listrow">2. Ледяной клинок <span class="sub">мощь 91 200</span></div><div class="listrow">3. Воитель <span class="sub">мощь 1 240</span></div></div><button class="btn" data-go="home">← На главную</button></section>
 <section id="clan" class="screen hidden"><div class="screen-title">Мой клан</div><div class="card"><h3>Клан пока не создан</h3><p>Вступай в сообщество, участвуй в клановых битвах, выполняй общие задания и развивай казну.</p><button class="btn primary">Найти клан</button> <button class="btn">Создать клан</button></div><button class="btn" data-go="home">← На главную</button></section>
-</main><footer class="bottom">Прототип браузерной RPG · интерфейс и механики будут расширяться</footer>
+</main><footer class="bottom">Хроники титанов · мир древних земель и забытых чудовищ</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);let state={silver:1250,gold:25,energy:12,xp:340,level:7,power:1240,wins:0};
