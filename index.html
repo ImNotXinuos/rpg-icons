@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111214">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Титаны — браузерная RPG</title>
 <style>
 :root{color-scheme:dark;--bg:#101113;--panel:#1a1b1e;--panel2:#222428;--line:#34363a;--gold:#e4b84e;--text:#e5e5e5;--muted:#9a9da3;--green:#73c77c;--blue:#77b9e8;--red:#e47770}
@@ -82,4 +83,5 @@ function upgrade(cost){if(state.silver<cost){alert('Недостаточно с�
 sync();
 </script><script src="game.js"></script>
 <script src="game-enhancements.js"></script>
+<script>if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>
