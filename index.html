@@ -74,6 +74,13 @@ main{padding:11px 12px 14px}
 #cave .banner{background-image:url("./icons/backgrounds%20with%20monsters/dragon%20of%20the%20depths%20in%20the%20cave.jpg")}
 #adventure .banner{background-image:url("./icons/backgrounds%20with%20monsters/goblins%20in%20the%20forest.jpg")}
 #daily .banner{background-image:url("./icons/backgrounds%20with%20monsters/lord%20of%20the%20forest%20in%20the%20forest.jpg")}
+
+/* Monster scenes are used only on combat/exploration screens */
+#arena .screen-title{background-image:linear-gradient(90deg,#17232be8,#17232b88),url("./icons/backgrounds%20with%20monsters/big%20goblin%20in%20the%20forest.jpg");background-size:cover;background-position:center 42%}
+#cave .screen-title{background-image:linear-gradient(90deg,#14212be8,#14212b88),url("./icons/backgrounds%20with%20monsters/dragon%20of%20the%20depths%20in%20the%20cave.jpg");background-size:cover;background-position:center 48%}
+#adventure .screen-title{background-image:linear-gradient(90deg,#18251be8,#18251b88),url("./icons/backgrounds%20with%20monsters/goblins%20in%20the%20forest.jpg");background-size:cover;background-position:center 48%}
+#events .screen-title{background-image:linear-gradient(90deg,#241b1be8,#241b1b88),url("./icons/backgrounds%20with%20monsters/troll%20in%20the%20cave.jpg");background-size:cover;background-position:center 48%}
+.mi[aria-hidden="true"]{font-size:22px}
 @media(min-width:650px){main{padding:13px 15px 16px}.banner{height:185px}.menu button{padding:8px 10px}}
 @media(max-width:600px){.app{width:100%;margin:0 auto;border-left:0;border-right:0}.top{padding:8px}.brand strong{font-size:14px}.resources{gap:4px;font-size:10px}.res{padding:3px 5px}.playerbar{padding:6px}.banner{height:150px}main{padding:9px}.screen-title{font-size:16px}.mi{width:32px;height:32px}.mi img{width:27px;height:27px}}
 </style></head>
@@ -96,7 +103,7 @@ main{padding:11px 12px 14px}
   <button data-go="sage"><span class="mi"><img loading="lazy" src="./icons/ui%20icons/cell_r3_c11.png" alt=""></span>Хижина мудреца <span class="sub">задания и коллекции</span></button>
   <button data-go="shop"><span class="mi"><img loading="lazy" src="./icons/chest%20and%20keys/cell_r16_c3.png" alt=""></span>Магазин снаряжения</button>
   <button data-go="forge"><span class="mi"><img loading="lazy" src="./icons/ui%20icons/cell_r3_c10.png" alt=""></span>Кузница <span class="sub">улучшение героя</span></button>
-  <button data-go="lab"><span class="mi"><img loading="lazy" src="./icons/ui%20icons/cell_r4_c12.png" alt=""></span>Лаборатория <span class="sub">эликсиры и усиления</span></button>
+  <button data-go="lab"><span class="mi" aria-hidden="true">🧪</span>Лаборатория <span class="sub">эликсиры и усиления</span></button>
   <button data-go="rating"><span class="mi"><img loading="lazy" src="./icons/ui%20icons/cell_r3_c12.png" alt=""></span>Рейтинг</button>
   <button data-go="hero"><span class="mi"><img loading="lazy" src="./icons/ui%20icons/cell_r3_c8.png" alt=""></span>Мой герой</button>
   <button data-go="clan"><span class="mi"><img loading="lazy" src="./icons/ui%20icons/cell_r4_c9.png" alt=""></span>Мой клан</button>
