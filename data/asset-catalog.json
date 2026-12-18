@@ -1,1156 +1,896 @@
 {
-  "generated_from": "repository asset tree",
-  "count": 230,
+  "generated_from": "new icons asset pack (folder renamed to icons)",
+  "count": 178,
   "assets": [
     {
-      "path": "icons/UI/Button1.png",
-      "group": "ui",
-      "bytes": 2882
+      "path": "icons/amulets/.gitkeep",
+      "group": "amulets",
+      "bytes": 1
     },
     {
-      "path": "icons/UI/Button1_small.png",
-      "group": "ui",
-      "bytes": 2857
+      "path": "icons/amulets/cell_r14_c10.png",
+      "group": "amulets",
+      "bytes": 2464
     },
     {
-      "path": "icons/UI/Checkbox.png",
-      "group": "ui",
-      "bytes": 2978
+      "path": "icons/amulets/cell_r14_c11.png",
+      "group": "amulets",
+      "bytes": 2690
     },
     {
-      "path": "icons/UI/Checkbox3.png",
-      "group": "ui",
-      "bytes": 2915
+      "path": "icons/amulets/cell_r14_c12.png",
+      "group": "amulets",
+      "bytes": 3514
     },
     {
-      "path": "icons/UI/CheckboxChecked.png",
-      "group": "ui",
-      "bytes": 3043
+      "path": "icons/amulets/cell_r14_c3.png",
+      "group": "amulets",
+      "bytes": 2308
     },
     {
-      "path": "icons/UI/CheckboxChecked_small.png",
-      "group": "ui",
-      "bytes": 2947
+      "path": "icons/amulets/cell_r14_c4.png",
+      "group": "amulets",
+      "bytes": 2438
     },
     {
-      "path": "icons/UI/Checkbox_small.png",
-      "group": "ui",
-      "bytes": 2894
+      "path": "icons/amulets/cell_r14_c5.png",
+      "group": "amulets",
+      "bytes": 2422
     },
     {
-      "path": "icons/UI/Close.png",
-      "group": "ui",
-      "bytes": 3061
-    },
-    {
-      "path": "icons/UI/Close_small.png",
-      "group": "ui",
-      "bytes": 2952
-    },
-    {
-      "path": "icons/UI/Frame1.png",
-      "group": "ui",
-      "bytes": 2991
-    },
-    {
-      "path": "icons/UI/Frame1Empty.png",
-      "group": "ui",
-      "bytes": 2994
-    },
-    {
-      "path": "icons/UI/Panel1.png",
-      "group": "ui",
-      "bytes": 3051
-    },
-    {
-      "path": "icons/UI/Panel1_small.png",
-      "group": "ui",
-      "bytes": 2925
-    },
-    {
-      "path": "icons/UI/ProgressBar.png",
-      "group": "ui",
-      "bytes": 2814
-    },
-    {
-      "path": "icons/UI/ProgressTrack.png",
-      "group": "ui",
-      "bytes": 2872
-    },
-    {
-      "path": "icons/UI/all.png",
-      "group": "ui",
-      "bytes": 5196
-    },
-    {
-      "path": "icons/func/Equipment.png",
-      "group": "other",
-      "bytes": 29603
-    },
-    {
-      "path": "icons/func/Items&Resources.png",
-      "group": "other",
-      "bytes": 30586
-    },
-    {
-      "path": "icons/func/System&Interaction.png",
-      "group": "other",
-      "bytes": 35624
-    },
-    {
-      "path": "icons/func/all.png",
-      "group": "other",
-      "bytes": 97933
-    },
-    {
-      "path": "icons/func/equipment/BarbedAxe.png",
-      "group": "equipment",
-      "bytes": 3735
-    },
-    {
-      "path": "icons/func/equipment/BlackFeatherBrooch.png",
-      "group": "equipment",
-      "bytes": 3889
-    },
-    {
-      "path": "icons/func/equipment/BoneDiceCharm.png",
-      "group": "equipment",
-      "bytes": 3743
-    },
-    {
-      "path": "icons/func/equipment/BoneScaleGauntlets.png",
-      "group": "equipment",
-      "bytes": 3950
-    },
-    {
-      "path": "icons/func/equipment/BoneTokenNecklace.png",
-      "group": "equipment",
-      "bytes": 3566
-    },
-    {
-      "path": "icons/func/equipment/BroadBreastplate.png",
-      "group": "equipment",
-      "bytes": 4387
-    },
-    {
-      "path": "icons/func/equipment/BroadGreaves.png",
-      "group": "equipment",
-      "bytes": 3792
-    },
-    {
-      "path": "icons/func/equipment/BroadHalberd.png",
-      "group": "equipment",
-      "bytes": 3691
-    },
-    {
-      "path": "icons/func/equipment/BroadSpear.png",
-      "group": "equipment",
-      "bytes": 3689
-    },
-    {
-      "path": "icons/func/equipment/Broadsword.png",
-      "group": "equipment",
-      "bytes": 3576
-    },
-    {
-      "path": "icons/func/equipment/ChainPauldron.png",
-      "group": "equipment",
-      "bytes": 4206
-    },
-    {
-      "path": "icons/func/equipment/ChainedMace.png",
-      "group": "equipment",
-      "bytes": 3903
-    },
-    {
-      "path": "icons/func/equipment/CrescentEarring.png",
-      "group": "equipment",
-      "bytes": 3769
-    },
-    {
-      "path": "icons/func/equipment/CrescentScythe.png",
-      "group": "equipment",
-      "bytes": 3563
-    },
-    {
-      "path": "icons/func/equipment/DoubleEdgedGreatsword.png",
-      "group": "equipment",
-      "bytes": 3801
-    },
-    {
-      "path": "icons/func/equipment/EnclosedHelmet.png",
-      "group": "equipment",
-      "bytes": 4038
-    },
-    {
-      "path": "icons/func/equipment/FacetedStaff.png",
-      "group": "equipment",
-      "bytes": 3623
-    },
-    {
-      "path": "icons/func/equipment/GemstoneRing.png",
-      "group": "equipment",
-      "bytes": 3694
-    },
-    {
-      "path": "icons/func/equipment/HeavyBoots.png",
-      "group": "equipment",
-      "bytes": 3937
-    },
-    {
-      "path": "icons/func/equipment/HeavyCrossbow.png",
-      "group": "equipment",
-      "bytes": 3571
-    },
-    {
-      "path": "icons/func/equipment/InscribedMask.png",
-      "group": "equipment",
-      "bytes": 4175
-    },
-    {
-      "path": "icons/func/equipment/LamellarGreaves.png",
-      "group": "equipment",
-      "bytes": 3919
-    },
-    {
-      "path": "icons/func/equipment/RaggedCloak.png",
-      "group": "equipment",
-      "bytes": 3916
-    },
-    {
-      "path": "icons/func/equipment/RingedDagger.png",
-      "group": "equipment",
-      "bytes": 3563
-    },
-    {
-      "path": "icons/func/equipment/RoundShield.png",
-      "group": "equipment",
-      "bytes": 4125
-    },
-    {
-      "path": "icons/func/equipment/SealedAmulet.png",
-      "group": "equipment",
-      "bytes": 3774
-    },
-    {
-      "path": "icons/func/equipment/Shortbow.png",
-      "group": "equipment",
-      "bytes": 3556
-    },
-    {
-      "path": "icons/func/equipment/SpikedClub.png",
-      "group": "equipment",
-      "bytes": 3585
-    },
-    {
-      "path": "icons/func/equipment/SpikedWarhammer.png",
-      "group": "equipment",
-      "bytes": 3734
-    },
-    {
-      "path": "icons/func/equipment/SquareBuckleBelt.png",
-      "group": "equipment",
-      "bytes": 3925
-    },
-    {
-      "path": "icons/func/equipment/SquareShoulderLeather.png",
-      "group": "equipment",
-      "bytes": 4104
-    },
-    {
-      "path": "icons/func/equipment/ThickBackedBlade.png",
-      "group": "equipment",
-      "bytes": 3645
-    },
-    {
-      "path": "icons/func/equipment/ThornWristband.png",
-      "group": "equipment",
-      "bytes": 3879
-    },
-    {
-      "path": "icons/func/equipment/TripleSpikeBracer.png",
-      "group": "equipment",
-      "bytes": 3964
-    },
-    {
-      "path": "icons/func/equipment/WaxSealedRelic.png",
-      "group": "equipment",
-      "bytes": 4076
-    },
-    {
-      "path": "icons/func/equipment/WideCopperBell.png",
-      "group": "equipment",
-      "bytes": 3678
-    },
-    {
-      "path": "icons/func/item,res/AltarStoneShard.png",
-      "group": "items",
-      "bytes": 4044
-    },
-    {
-      "path": "icons/func/item,res/AncientTombKey.png",
-      "group": "items",
-      "bytes": 3739
-    },
-    {
-      "path": "icons/func/item,res/AntidoteHerbs.png",
-      "group": "items",
-      "bytes": 4073
-    },
-    {
-      "path": "icons/func/item,res/AshMaterial.png",
-      "group": "items",
-      "bytes": 3949
-    },
-    {
-      "path": "icons/func/item,res/Bandage.png",
-      "group": "items",
-      "bytes": 4141
-    },
-    {
-      "path": "icons/func/item,res/BloodCrystal.png",
-      "group": "items",
-      "bytes": 3713
-    },
-    {
-      "path": "icons/func/item,res/BoneShards.png",
-      "group": "items",
-      "bytes": 3831
-    },
-    {
-      "path": "icons/func/item,res/BountyWrit.png",
-      "group": "items",
-      "bytes": 3881
-    },
-    {
-      "path": "icons/func/item,res/BurningOilFlask.png",
-      "group": "items",
-      "bytes": 3855
-    },
-    {
-      "path": "icons/func/item,res/ClothRoll.png",
-      "group": "items",
-      "bytes": 4203
-    },
-    {
-      "path": "icons/func/item,res/CopperOre.png",
-      "group": "items",
-      "bytes": 4139
-    },
-    {
-      "path": "icons/func/item,res/DemonHorn.png",
-      "group": "items",
-      "bytes": 3782
-    },
-    {
-      "path": "icons/func/item,res/DimSilverCoin.png",
-      "group": "items",
-      "bytes": 4150
-    },
-    {
-      "path": "icons/func/item,res/GraveSalt.png",
-      "group": "items",
-      "bytes": 3750
-    },
-    {
-      "path": "icons/func/item,res/Hardwood.png",
-      "group": "items",
-      "bytes": 4337
-    },
-    {
-      "path": "icons/func/item,res/HealthPotion.png",
-      "group": "items",
-      "bytes": 3667
-    },
-    {
-      "path": "icons/func/item,res/HolyWater.png",
-      "group": "items",
-      "bytes": 3845
-    },
-    {
-      "path": "icons/func/item,res/IronOre.png",
-      "group": "items",
-      "bytes": 4024
-    },
-    {
-      "path": "icons/func/item,res/LeatherRoll.png",
-      "group": "items",
-      "bytes": 4111
-    },
-    {
-      "path": "icons/func/item,res/LostBadge.png",
-      "group": "items",
-      "bytes": 4012
-    },
-    {
-      "path": "icons/func/item,res/MagicCrystalOre.png",
-      "group": "items",
-      "bytes": 3798
-    },
-    {
-      "path": "icons/func/item,res/ManaPotion.png",
-      "group": "items",
-      "bytes": 3643
-    },
-    {
-      "path": "icons/func/item,res/OldKingGoldCoin.png",
-      "group": "items",
-      "bytes": 3948
-    },
-    {
-      "path": "icons/func/item,res/RitualScroll.png",
-      "group": "items",
-      "bytes": 4001
-    },
-    {
-      "path": "icons/func/item,res/RottingMeatBait.png",
-      "group": "items",
-      "bytes": 3764
-    },
-    {
-      "path": "icons/func/item,res/SealedLetter.png",
-      "group": "items",
-      "bytes": 3987
-    },
-    {
-      "path": "icons/func/item,res/SealedOrb.png",
-      "group": "items",
-      "bytes": 4136
-    },
-    {
-      "path": "icons/func/item,res/SinMark.png",
-      "group": "items",
-      "bytes": 4104
-    },
-    {
-      "path": "icons/func/item,res/SoulFragment.png",
-      "group": "items",
-      "bytes": 3797
-    },
-    {
-      "path": "icons/func/item,res/SpiderSilkSpool.png",
-      "group": "items",
-      "bytes": 4369
-    },
-    {
-      "path": "icons/func/item,res/SpiritPowder.png",
-      "group": "items",
-      "bytes": 3801
-    },
-    {
-      "path": "icons/func/item,res/StaminaPotion.png",
-      "group": "items",
-      "bytes": 3760
-    },
-    {
-      "path": "icons/func/item,res/ThrowingKnife.png",
-      "group": "items",
-      "bytes": 3882
-    },
-    {
-      "path": "icons/func/item,res/Torch.png",
-      "group": "items",
-      "bytes": 3689
-    },
-    {
-      "path": "icons/func/item,res/TownPortalBoneCharm.png",
-      "group": "items",
-      "bytes": 4036
-    },
-    {
-      "path": "icons/func/item,res/TravelRations.png",
-      "group": "items",
-      "bytes": 4070
-    },
-    {
-      "path": "icons/func/system/Alchemy.png",
-      "group": "system",
-      "bytes": 3964
-    },
-    {
-      "path": "icons/func/system/AudioSettings.png",
-      "group": "system",
-      "bytes": 3991
-    },
-    {
-      "path": "icons/func/system/CharacterPanel.png",
-      "group": "system",
-      "bytes": 4334
-    },
-    {
-      "path": "icons/func/system/Climb.png",
-      "group": "system",
-      "bytes": 4202
-    },
-    {
-      "path": "icons/func/system/Codex.png",
-      "group": "system",
-      "bytes": 4414
-    },
-    {
-      "path": "icons/func/system/CoopSummon.png",
-      "group": "system",
-      "bytes": 4220
-    },
-    {
-      "path": "icons/func/system/DismantleItem.png",
-      "group": "system",
-      "bytes": 4088
-    },
-    {
-      "path": "icons/func/system/EquipmentInventory.png",
-      "group": "system",
-      "bytes": 4141
-    },
-    {
-      "path": "icons/func/system/Forge.png",
-      "group": "system",
-      "bytes": 3999
-    },
-    {
-      "path": "icons/func/system/FriendsList.png",
-      "group": "system",
-      "bytes": 4159
-    },
-    {
-      "path": "icons/func/system/GainExperience.png",
-      "group": "system",
-      "bytes": 3689
-    },
-    {
-      "path": "icons/func/system/Inspect.png",
-      "group": "system",
-      "bytes": 4061
-    },
-    {
-      "path": "icons/func/system/InvasionAlert.png",
-      "group": "system",
-      "bytes": 4237
-    },
-    {
-      "path": "icons/func/system/LevelUp.png",
-      "group": "system",
-      "bytes": 3985
-    },
-    {
-      "path": "icons/func/system/Loot.png",
-      "group": "system",
-      "bytes": 4118
-    },
-    {
-      "path": "icons/func/system/Open.png",
-      "group": "system",
-      "bytes": 4310
-    },
-    {
-      "path": "icons/func/system/OpenDoor.png",
-      "group": "system",
-      "bytes": 4124
-    },
-    {
-      "path": "icons/func/system/OperateMechanism.png",
-      "group": "system",
-      "bytes": 3785
-    },
-    {
-      "path": "icons/func/system/Party.png",
-      "group": "system",
-      "bytes": 3572
-    },
-    {
-      "path": "icons/func/system/QuestLog.png",
-      "group": "system",
-      "bytes": 4303
-    },
-    {
-      "path": "icons/func/system/RepairItem.png",
-      "group": "system",
-      "bytes": 3780
-    },
-    {
-      "path": "icons/func/system/Rest.png",
-      "group": "system",
-      "bytes": 3949
-    },
-    {
-      "path": "icons/func/system/Sacrifice.png",
-      "group": "system",
-      "bytes": 3966
-    },
-    {
-      "path": "icons/func/system/SaveGame.png",
-      "group": "system",
-      "bytes": 4047
-    },
-    {
-      "path": "icons/func/system/Settings.png",
-      "group": "system",
-      "bytes": 4245
-    },
-    {
-      "path": "icons/func/system/SkillMenu.png",
-      "group": "system",
-      "bytes": 4103
-    },
-    {
-      "path": "icons/func/system/SwapEquipment.png",
-      "group": "system",
-      "bytes": 4110
-    },
-    {
-      "path": "icons/func/system/TalentMenu.png",
-      "group": "system",
-      "bytes": 4079
-    },
-    {
-      "path": "icons/func/system/TalentPoints.png",
-      "group": "system",
-      "bytes": 3872
-    },
-    {
-      "path": "icons/func/system/Talk.png",
-      "group": "system",
-      "bytes": 4255
-    },
-    {
-      "path": "icons/func/system/Teleport.png",
-      "group": "system",
-      "bytes": 4330
-    },
-    {
-      "path": "icons/func/system/Trade.png",
-      "group": "system",
-      "bytes": 4070
-    },
-    {
-      "path": "icons/func/system/Unlock.png",
-      "group": "system",
-      "bytes": 4112
-    },
-    {
-      "path": "icons/func/system/UnlockSkill.png",
-      "group": "system",
-      "bytes": 3868
-    },
-    {
-      "path": "icons/func/system/UseItem.png",
-      "group": "system",
-      "bytes": 3956
-    },
-    {
-      "path": "icons/func/system/WorldMap.png",
-      "group": "system",
-      "bytes": 4249
-    },
-    {
-      "path": "icons/scene/LM_64x64.png",
-      "group": "scene",
-      "bytes": 33865
-    },
-    {
-      "path": "icons/scene/L_96x96.png",
-      "group": "scene",
-      "bytes": 68085
-    },
-    {
-      "path": "icons/scene/MS_32x32.png",
-      "group": "scene",
-      "bytes": 18898
-    },
-    {
-      "path": "icons/scene/M_64x64.png",
-      "group": "scene",
-      "bytes": 62033
-    },
-    {
-      "path": "icons/scene/S_32x32.png",
-      "group": "scene",
-      "bytes": 40283
-    },
-    {
-      "path": "icons/scene/alchemy/LM_alchemy_workbench_64x64.png",
-      "group": "scene",
-      "bytes": 7289
-    },
-    {
-      "path": "icons/scene/alchemy/LM_blood_trough_altar_64x64.png",
-      "group": "scene",
-      "bytes": 6625
-    },
-    {
-      "path": "icons/scene/alchemy/LM_demon_bone_door_64x64.png",
-      "group": "scene",
-      "bytes": 8526
-    },
-    {
-      "path": "icons/scene/alchemy/LM_forbidden_seal_altar_64x64.png",
-      "group": "scene",
-      "bytes": 7058
-    },
-    {
-      "path": "icons/scene/alchemy/LM_large_distiller_64x64.png",
-      "group": "scene",
-      "bytes": 7429
-    },
-    {
-      "path": "icons/scene/alchemy/LM_molten_shell_nest_64x64.png",
-      "group": "scene",
-      "bytes": 8058
-    },
-    {
-      "path": "icons/scene/alchemy/LM_rift_stone_pedestal_64x64.png",
-      "group": "scene",
-      "bytes": 7025
-    },
-    {
-      "path": "icons/scene/alchemy/LM_spine_pillar_64x64.png",
-      "group": "scene",
-      "bytes": 6201
-    },
-    {
-      "path": "icons/scene/alchemy/LM_tusk_arch_64x64.png",
-      "group": "scene",
-      "bytes": 6499
-    },
-    {
-      "path": "icons/scene/alchemy/L_alchemy_workbench_96x96.png",
-      "group": "scene",
-      "bytes": 11505
-    },
-    {
-      "path": "icons/scene/alchemy/L_blood_trough_altar_96x96.png",
-      "group": "scene",
-      "bytes": 10133
-    },
-    {
-      "path": "icons/scene/alchemy/L_demon_bone_door_96x96.png",
-      "group": "scene",
-      "bytes": 13694
-    },
-    {
-      "path": "icons/scene/alchemy/L_forbidden_seal_altar_96x96.png",
-      "group": "scene",
-      "bytes": 11455
-    },
-    {
-      "path": "icons/scene/alchemy/L_large_distiller_96x96.png",
-      "group": "scene",
-      "bytes": 11830
-    },
-    {
-      "path": "icons/scene/alchemy/L_molten_shell_nest_96x96.png",
-      "group": "scene",
-      "bytes": 12809
-    },
-    {
-      "path": "icons/scene/alchemy/L_rift_stone_pedestal_96x96.png",
-      "group": "scene",
-      "bytes": 11031
-    },
-    {
-      "path": "icons/scene/alchemy/L_spine_pillar_96x96.png",
-      "group": "scene",
-      "bytes": 9540
-    },
-    {
-      "path": "icons/scene/alchemy/L_tusk_arch_96x96.png",
-      "group": "scene",
-      "bytes": 10241
-    },
-    {
-      "path": "icons/scene/alchemy/MS_alchemy_cooling_barrel_32x32.png",
-      "group": "scene",
-      "bytes": 4309
-    },
-    {
-      "path": "icons/scene/alchemy/MS_alchemy_scales_32x32.png",
-      "group": "scene",
-      "bytes": 3789
-    },
-    {
-      "path": "icons/scene/alchemy/MS_black_blood_crystal_pillar_32x32.png",
-      "group": "scene",
-      "bytes": 4034
-    },
-    {
-      "path": "icons/scene/alchemy/MS_bone_ritual_rack_32x32.png",
-      "group": "scene",
-      "bytes": 4108
-    },
-    {
-      "path": "icons/scene/alchemy/MS_copper_pipe_distiller_32x32.png",
-      "group": "scene",
-      "bytes": 3996
-    },
-    {
-      "path": "icons/scene/alchemy/MS_crystal_flask_rack_32x32.png",
-      "group": "scene",
-      "bytes": 4141
-    },
-    {
-      "path": "icons/scene/alchemy/MS_demon_skull_pile_32x32.png",
-      "group": "scene",
-      "bytes": 4368
-    },
-    {
-      "path": "icons/scene/alchemy/MS_demon_summoning_basin_32x32.png",
-      "group": "scene",
-      "bytes": 4268
-    },
-    {
-      "path": "icons/scene/alchemy/MS_embers_meteorite_32x32.png",
-      "group": "scene",
-      "bytes": 4152
-    },
-    {
-      "path": "icons/scene/alchemy/MS_floating_forbidden_tome_32x32.png",
-      "group": "scene",
-      "bytes": 4111
-    },
-    {
-      "path": "icons/scene/alchemy/MS_hex_ritual_disk_32x32.png",
-      "group": "scene",
-      "bytes": 4207
-    },
-    {
-      "path": "icons/scene/alchemy/MS_potion_cabinet_32x32.png",
-      "group": "scene",
-      "bytes": 4234
-    },
-    {
-      "path": "icons/scene/alchemy/MS_ritual_offering_table_32x32.png",
-      "group": "scene",
-      "bytes": 4240
-    },
-    {
-      "path": "icons/scene/alchemy/MS_seal_rune_pillar_32x32.png",
-      "group": "scene",
-      "bytes": 4002
-    },
-    {
-      "path": "icons/scene/alchemy/MS_toxic_spore_planter_32x32.png",
-      "group": "scene",
-      "bytes": 4326
-    },
-    {
-      "path": "icons/scene/alchemy/MS_warding_lock_stake_32x32.png",
-      "group": "scene",
-      "bytes": 4175
-    },
-    {
-      "path": "icons/scene/alchemy/M_alchemy_cooling_barrel_64x64.png",
-      "group": "scene",
-      "bytes": 7581
-    },
-    {
-      "path": "icons/scene/alchemy/M_alchemy_scales_64x64.png",
-      "group": "scene",
-      "bytes": 6600
-    },
-    {
-      "path": "icons/scene/alchemy/M_black_blood_crystal_pillar_64x64.png",
-      "group": "scene",
-      "bytes": 6612
-    },
-    {
-      "path": "icons/scene/alchemy/M_bone_ritual_rack_64x64.png",
-      "group": "scene",
-      "bytes": 7956
-    },
-    {
-      "path": "icons/scene/alchemy/M_copper_pipe_distiller_64x64.png",
-      "group": "scene",
-      "bytes": 6943
-    },
-    {
-      "path": "icons/scene/alchemy/M_crystal_flask_rack_64x64.png",
-      "group": "scene",
-      "bytes": 7044
-    },
-    {
-      "path": "icons/scene/alchemy/M_demon_skull_pile_64x64.png",
-      "group": "scene",
-      "bytes": 8243
-    },
-    {
-      "path": "icons/scene/alchemy/M_demon_summoning_basin_64x64.png",
-      "group": "scene",
-      "bytes": 7257
-    },
-    {
-      "path": "icons/scene/alchemy/M_embers_meteorite_64x64.png",
-      "group": "scene",
-      "bytes": 6824
-    },
-    {
-      "path": "icons/scene/alchemy/M_floating_forbidden_tome_64x64.png",
-      "group": "scene",
-      "bytes": 7169
-    },
-    {
-      "path": "icons/scene/alchemy/M_hex_ritual_disk_64x64.png",
-      "group": "scene",
-      "bytes": 7331
-    },
-    {
-      "path": "icons/scene/alchemy/M_potion_cabinet_64x64.png",
-      "group": "scene",
-      "bytes": 7375
-    },
-    {
-      "path": "icons/scene/alchemy/M_ritual_offering_table_64x64.png",
-      "group": "scene",
-      "bytes": 7330
-    },
-    {
-      "path": "icons/scene/alchemy/M_seal_rune_pillar_64x64.png",
-      "group": "scene",
-      "bytes": 6741
-    },
-    {
-      "path": "icons/scene/alchemy/M_toxic_spore_planter_64x64.png",
-      "group": "scene",
-      "bytes": 7774
-    },
-    {
-      "path": "icons/scene/alchemy/M_warding_lock_stake_64x64.png",
-      "group": "scene",
-      "bytes": 7540
-    },
-    {
-      "path": "icons/scene/alchemy/S_alchemy_beaker_32x32.png",
-      "group": "scene",
-      "bytes": 4037
-    },
-    {
-      "path": "icons/scene/alchemy/S_alchemy_copper_pot_32x32.png",
-      "group": "scene",
-      "bytes": 4153
-    },
-    {
-      "path": "icons/scene/alchemy/S_alchemy_test_tube_rack_32x32.png",
-      "group": "scene",
-      "bytes": 4314
-    },
-    {
-      "path": "icons/scene/alchemy/S_blood_pact_scroll_32x32.png",
-      "group": "scene",
-      "bytes": 4093
-    },
-    {
-      "path": "icons/scene/alchemy/S_blood_pact_stone_box_32x32.png",
-      "group": "scene",
-      "bytes": 4018
-    },
-    {
-      "path": "icons/scene/alchemy/S_blue_potion_vial_32x32.png",
-      "group": "scene",
-      "bytes": 3927
-    },
-    {
-      "path": "icons/scene/alchemy/S_bone_dagger_32x32.png",
-      "group": "scene",
-      "bytes": 3807
-    },
-    {
-      "path": "icons/scene/alchemy/S_bone_powder_jar_32x32.png",
-      "group": "scene",
-      "bytes": 3966
-    },
-    {
-      "path": "icons/scene/alchemy/S_bone_talisman_32x32.png",
-      "group": "scene",
-      "bytes": 4030
-    },
-    {
-      "path": "icons/scene/alchemy/S_copper_funnel_32x32.png",
-      "group": "scene",
-      "bytes": 3912
-    },
-    {
-      "path": "icons/scene/alchemy/S_crystal_reagent_bottle_32x32.png",
-      "group": "scene",
-      "bytes": 3963
-    },
-    {
-      "path": "icons/scene/alchemy/S_cursed_straw_doll_32x32.png",
-      "group": "scene",
-      "bytes": 4291
-    },
-    {
-      "path": "icons/scene/alchemy/S_demon_egg_sac_32x32.png",
-      "group": "scene",
-      "bytes": 4216
-    },
-    {
-      "path": "icons/scene/alchemy/S_demon_skull_32x32.png",
-      "group": "scene",
-      "bytes": 4576
-    },
-    {
-      "path": "icons/scene/alchemy/S_dried_root_bundle_32x32.png",
-      "group": "scene",
-      "bytes": 4324
-    },
-    {
-      "path": "icons/scene/alchemy/S_eyeball_specimen_bottle_32x32.png",
-      "group": "scene",
-      "bytes": 4080
-    },
-    {
-      "path": "icons/scene/alchemy/S_forbidden_censer_32x32.png",
-      "group": "scene",
-      "bytes": 4362
-    },
-    {
-      "path": "icons/scene/alchemy/S_forbidden_tome_stone_stand_32x32.png",
-      "group": "scene",
-      "bytes": 4287
-    },
-    {
-      "path": "icons/scene/alchemy/S_green_potion_vial_32x32.png",
-      "group": "scene",
-      "bytes": 3900
-    },
-    {
-      "path": "icons/scene/alchemy/S_hanging_herbs_32x32.png",
-      "group": "scene",
-      "bytes": 4240
-    },
-    {
-      "path": "icons/scene/alchemy/S_heart_specimen_jar_32x32.png",
-      "group": "scene",
-      "bytes": 4128
-    },
-    {
-      "path": "icons/scene/alchemy/S_herb_mortar_32x32.png",
-      "group": "scene",
-      "bytes": 4191
-    },
-    {
-      "path": "icons/scene/alchemy/S_keratin_growth_32x32.png",
-      "group": "scene",
-      "bytes": 4242
-    },
-    {
-      "path": "icons/scene/alchemy/S_obsidian_divining_orb_32x32.png",
-      "group": "scene",
-      "bytes": 4034
-    },
-    {
-      "path": "icons/scene/alchemy/S_purple_potion_vial_32x32.png",
-      "group": "scene",
-      "bytes": 4052
-    },
-    {
-      "path": "icons/scene/alchemy/S_reagent_dropper_32x32.png",
-      "group": "scene",
-      "bytes": 3414
-    },
-    {
-      "path": "icons/scene/alchemy/S_red_potion_vial_32x32.png",
-      "group": "scene",
-      "bytes": 3924
-    },
-    {
-      "path": "icons/scene/alchemy/S_ritual_bell_32x32.png",
-      "group": "scene",
-      "bytes": 3989
-    },
-    {
-      "path": "icons/scene/alchemy/S_ritual_bowl_32x32.png",
-      "group": "scene",
-      "bytes": 4042
-    },
-    {
-      "path": "icons/scene/alchemy/S_ritual_candle_32x32.png",
-      "group": "scene",
-      "bytes": 4018
-    },
-    {
-      "path": "icons/scene/alchemy/S_seal_stone_shard_32x32.png",
-      "group": "scene",
-      "bytes": 4229
-    },
-    {
-      "path": "icons/scene/alchemy/S_soul_containment_jar_32x32.png",
-      "group": "scene",
-      "bytes": 4144
-    },
-    {
-      "path": "icons/scene/alchemy/S_specimen_culture_flask_32x32.png",
-      "group": "scene",
-      "bytes": 4170
-    },
-    {
-      "path": "icons/scene/alchemy/S_sulfur_paper_pack_32x32.png",
-      "group": "scene",
-      "bytes": 4216
-    },
-    {
-      "path": "icons/scene/alchemy/S_venom_glass_jar_32x32.png",
-      "group": "scene",
-      "bytes": 4200
-    },
-    {
-      "path": "icons/scene/alchemy/S_warding_iron_nails_32x32.png",
-      "group": "scene",
-      "bytes": 4077
-    },
-    {
-      "path": "icons/scene/all.png",
-      "group": "scene",
-      "bytes": 260552
-    },
-    {
-      "path": "icons/tiles/all_16x16.png",
-      "group": "tiles",
-      "bytes": 2900
-    },
-    {
-      "path": "icons/tiles/all_32x32.png",
-      "group": "tiles",
-      "bytes": 4264
-    },
-    {
-      "path": "icons/tiles/demo_16_3x3.png",
-      "group": "tiles",
-      "bytes": 2439
-    },
-    {
-      "path": "icons/tiles/demo_32_3x3.png",
-      "group": "tiles",
+      "path": "icons/amulets/cell_r14_c6.png",
+      "group": "amulets",
       "bytes": 2587
     },
     {
-      "path": "icons/tiles/map_16x16.png",
-      "group": "tiles",
-      "bytes": 10440
+      "path": "icons/amulets/cell_r14_c7.png",
+      "group": "amulets",
+      "bytes": 2502
     },
     {
-      "path": "icons/tiles/map_32x32.png",
-      "group": "tiles",
-      "bytes": 26498
+      "path": "icons/amulets/cell_r14_c8.png",
+      "group": "amulets",
+      "bytes": 2736
     },
     {
-      "path": "icons/tiles/res/gray_black_dirt_inset_pit_16x16.png",
-      "group": "tiles",
-      "bytes": 3427
+      "path": "icons/amulets/cell_r14_c9.png",
+      "group": "amulets",
+      "bytes": 2623
     },
     {
-      "path": "icons/tiles/res/gray_black_dirt_inset_pit_32x32.png",
-      "group": "tiles",
-      "bytes": 4189
+      "path": "icons/amulets/cell_r15_c10.png",
+      "group": "amulets",
+      "bytes": 2968
     },
     {
-      "path": "icons/tiles/res/gray_black_dirt_raised_platform_16x16.png",
-      "group": "tiles",
-      "bytes": 2070
+      "path": "icons/amulets/cell_r15_c11.png",
+      "group": "amulets",
+      "bytes": 2693
     },
     {
-      "path": "icons/tiles/res/gray_black_dirt_raised_platform_32x32.png",
-      "group": "tiles",
-      "bytes": 3903
+      "path": "icons/amulets/cell_r15_c12.png",
+      "group": "amulets",
+      "bytes": 2954
+    },
+    {
+      "path": "icons/amulets/cell_r15_c3.png",
+      "group": "amulets",
+      "bytes": 2159
+    },
+    {
+      "path": "icons/amulets/cell_r15_c4.png",
+      "group": "amulets",
+      "bytes": 2269
+    },
+    {
+      "path": "icons/amulets/cell_r15_c5.png",
+      "group": "amulets",
+      "bytes": 2520
+    },
+    {
+      "path": "icons/amulets/cell_r15_c6.png",
+      "group": "amulets",
+      "bytes": 2490
+    },
+    {
+      "path": "icons/amulets/cell_r15_c7.png",
+      "group": "amulets",
+      "bytes": 2534
+    },
+    {
+      "path": "icons/amulets/cell_r15_c8.png",
+      "group": "amulets",
+      "bytes": 2405
+    },
+    {
+      "path": "icons/amulets/cell_r15_c9.png",
+      "group": "amulets",
+      "bytes": 2872
+    },
+    {
+      "path": "icons/armor/.gitkeep",
+      "group": "armor",
+      "bytes": 1
+    },
+    {
+      "path": "icons/armor/cell_r10_c11.png",
+      "group": "armor",
+      "bytes": 3234
+    },
+    {
+      "path": "icons/armor/cell_r10_c12.png",
+      "group": "armor",
+      "bytes": 3488
+    },
+    {
+      "path": "icons/armor/cell_r10_c3.png",
+      "group": "armor",
+      "bytes": 2749
+    },
+    {
+      "path": "icons/armor/cell_r10_c4.png",
+      "group": "armor",
+      "bytes": 3054
+    },
+    {
+      "path": "icons/armor/cell_r10_c5.png",
+      "group": "armor",
+      "bytes": 3092
+    },
+    {
+      "path": "icons/armor/cell_r10_c6.png",
+      "group": "armor",
+      "bytes": 3260
+    },
+    {
+      "path": "icons/armor/cell_r10_c7.png",
+      "group": "armor",
+      "bytes": 2984
+    },
+    {
+      "path": "icons/armor/cell_r10_c8.png",
+      "group": "armor",
+      "bytes": 3054
+    },
+    {
+      "path": "icons/armor/cell_r10_c9.png",
+      "group": "armor",
+      "bytes": 2991
+    },
+    {
+      "path": "icons/armor/cell_r11_c11.png",
+      "group": "armor",
+      "bytes": 2891
+    },
+    {
+      "path": "icons/armor/cell_r11_c12.png",
+      "group": "armor",
+      "bytes": 2782
+    },
+    {
+      "path": "icons/armor/cell_r11_c3.png",
+      "group": "armor",
+      "bytes": 2669
+    },
+    {
+      "path": "icons/armor/cell_r11_c4.png",
+      "group": "armor",
+      "bytes": 2601
+    },
+    {
+      "path": "icons/armor/cell_r11_c5.png",
+      "group": "armor",
+      "bytes": 3282
+    },
+    {
+      "path": "icons/armor/cell_r11_c6.png",
+      "group": "armor",
+      "bytes": 2669
+    },
+    {
+      "path": "icons/armor/cell_r11_c7.png",
+      "group": "armor",
+      "bytes": 2937
+    },
+    {
+      "path": "icons/armor/cell_r11_c8.png",
+      "group": "armor",
+      "bytes": 2866
+    },
+    {
+      "path": "icons/armor/cell_r11_c9.png",
+      "group": "armor",
+      "bytes": 3116
+    },
+    {
+      "path": "icons/armor/cell_r6_c10.png",
+      "group": "armor",
+      "bytes": 2623
+    },
+    {
+      "path": "icons/armor/cell_r6_c12.png",
+      "group": "armor",
+      "bytes": 2545
+    },
+    {
+      "path": "icons/armor/cell_r6_c3.png",
+      "group": "armor",
+      "bytes": 2244
+    },
+    {
+      "path": "icons/armor/cell_r6_c4.png",
+      "group": "armor",
+      "bytes": 2733
+    },
+    {
+      "path": "icons/armor/cell_r6_c5.png",
+      "group": "armor",
+      "bytes": 2550
+    },
+    {
+      "path": "icons/armor/cell_r6_c6.png",
+      "group": "armor",
+      "bytes": 2548
+    },
+    {
+      "path": "icons/armor/cell_r6_c7.png",
+      "group": "armor",
+      "bytes": 2590
+    },
+    {
+      "path": "icons/armor/cell_r6_c8.png",
+      "group": "armor",
+      "bytes": 2924
+    },
+    {
+      "path": "icons/armor/cell_r6_c9.png",
+      "group": "armor",
+      "bytes": 2862
+    },
+    {
+      "path": "icons/armor/cell_r7_c10.png",
+      "group": "armor",
+      "bytes": 3096
+    },
+    {
+      "path": "icons/armor/cell_r7_c12.png",
+      "group": "armor",
+      "bytes": 2921
+    },
+    {
+      "path": "icons/armor/cell_r7_c3.png",
+      "group": "armor",
+      "bytes": 3045
+    },
+    {
+      "path": "icons/armor/cell_r7_c4.png",
+      "group": "armor",
+      "bytes": 2734
+    },
+    {
+      "path": "icons/armor/cell_r7_c5.png",
+      "group": "armor",
+      "bytes": 3152
+    },
+    {
+      "path": "icons/armor/cell_r7_c6.png",
+      "group": "armor",
+      "bytes": 3319
+    },
+    {
+      "path": "icons/armor/cell_r7_c7.png",
+      "group": "armor",
+      "bytes": 3212
+    },
+    {
+      "path": "icons/armor/cell_r7_c8.png",
+      "group": "armor",
+      "bytes": 3108
+    },
+    {
+      "path": "icons/armor/cell_r7_c9.png",
+      "group": "armor",
+      "bytes": 3886
+    },
+    {
+      "path": "icons/armor/cell_r9_c10.png",
+      "group": "armor",
+      "bytes": 2534
+    },
+    {
+      "path": "icons/armor/cell_r9_c11.png",
+      "group": "armor",
+      "bytes": 2724
+    },
+    {
+      "path": "icons/armor/cell_r9_c12.png",
+      "group": "armor",
+      "bytes": 2959
+    },
+    {
+      "path": "icons/armor/cell_r9_c3.png",
+      "group": "armor",
+      "bytes": 2421
+    },
+    {
+      "path": "icons/armor/cell_r9_c4.png",
+      "group": "armor",
+      "bytes": 2399
+    },
+    {
+      "path": "icons/armor/cell_r9_c5.png",
+      "group": "armor",
+      "bytes": 2631
+    },
+    {
+      "path": "icons/armor/cell_r9_c6.png",
+      "group": "armor",
+      "bytes": 2434
+    },
+    {
+      "path": "icons/armor/cell_r9_c7.png",
+      "group": "armor",
+      "bytes": 2565
+    },
+    {
+      "path": "icons/armor/cell_r9_c8.png",
+      "group": "armor",
+      "bytes": 2481
+    },
+    {
+      "path": "icons/backgrounds with monsters/.gitkeep",
+      "group": "backgrounds",
+      "bytes": 1
+    },
+    {
+      "path": "icons/backgrounds with monsters/ancient lizard in the forest.jpg",
+      "group": "backgrounds",
+      "bytes": 310050
+    },
+    {
+      "path": "icons/backgrounds with monsters/bear in the forest.jpg",
+      "group": "backgrounds",
+      "bytes": 294110
+    },
+    {
+      "path": "icons/backgrounds with monsters/big goblin in the forest.jpg",
+      "group": "backgrounds",
+      "bytes": 334311
+    },
+    {
+      "path": "icons/backgrounds with monsters/cave worm in the cave.jpg",
+      "group": "backgrounds",
+      "bytes": 286283
+    },
+    {
+      "path": "icons/backgrounds with monsters/cyclops in the cave.jpg",
+      "group": "backgrounds",
+      "bytes": 272375
+    },
+    {
+      "path": "icons/backgrounds with monsters/dragon of the depths in the cave.jpg",
+      "group": "backgrounds",
+      "bytes": 286073
+    },
+    {
+      "path": "icons/backgrounds with monsters/goblins in the forest.jpg",
+      "group": "backgrounds",
+      "bytes": 330143
+    },
+    {
+      "path": "icons/backgrounds with monsters/golem in the cave.jpg",
+      "group": "backgrounds",
+      "bytes": 280245
+    },
+    {
+      "path": "icons/backgrounds with monsters/lord of the forest in the forest.jpg",
+      "group": "backgrounds",
+      "bytes": 365238
+    },
+    {
+      "path": "icons/backgrounds with monsters/skeletons in the cave.jpg",
+      "group": "backgrounds",
+      "bytes": 288546
+    },
+    {
+      "path": "icons/backgrounds with monsters/troll in the cave.jpg",
+      "group": "backgrounds",
+      "bytes": 266388
+    },
+    {
+      "path": "icons/backgrounds with monsters/wolf in the forest.jpg",
+      "group": "backgrounds",
+      "bytes": 349016
+    },
+    {
+      "path": "icons/buffs/.gitkeep",
+      "group": "buffs",
+      "bytes": 1
+    },
+    {
+      "path": "icons/buffs/cell_r20_c10.png",
+      "group": "buffs",
+      "bytes": 2416
+    },
+    {
+      "path": "icons/buffs/cell_r21_c12.png",
+      "group": "buffs",
+      "bytes": 2798
+    },
+    {
+      "path": "icons/buffs/cell_r22_c10.png",
+      "group": "buffs",
+      "bytes": 3214
+    },
+    {
+      "path": "icons/buffs/cell_r22_c11.png",
+      "group": "buffs",
+      "bytes": 3095
+    },
+    {
+      "path": "icons/buffs/cell_r22_c12.png",
+      "group": "buffs",
+      "bytes": 3636
+    },
+    {
+      "path": "icons/buffs/cell_r22_c3.png",
+      "group": "buffs",
+      "bytes": 2750
+    },
+    {
+      "path": "icons/buffs/cell_r22_c4.png",
+      "group": "buffs",
+      "bytes": 2909
+    },
+    {
+      "path": "icons/buffs/cell_r22_c5.png",
+      "group": "buffs",
+      "bytes": 3267
+    },
+    {
+      "path": "icons/buffs/cell_r22_c6.png",
+      "group": "buffs",
+      "bytes": 3831
+    },
+    {
+      "path": "icons/buffs/cell_r22_c7.png",
+      "group": "buffs",
+      "bytes": 2011
+    },
+    {
+      "path": "icons/buffs/cell_r22_c8.png",
+      "group": "buffs",
+      "bytes": 2749
+    },
+    {
+      "path": "icons/buffs/cell_r22_c9.png",
+      "group": "buffs",
+      "bytes": 3340
+    },
+    {
+      "path": "icons/buffs/frame_001.png",
+      "group": "buffs",
+      "bytes": 60007
+    },
+    {
+      "path": "icons/buffs/frame_002.png",
+      "group": "buffs",
+      "bytes": 63012
+    },
+    {
+      "path": "icons/buffs/frame_003.png",
+      "group": "buffs",
+      "bytes": 42633
+    },
+    {
+      "path": "icons/buffs/frame_005.png",
+      "group": "buffs",
+      "bytes": 35810
+    },
+    {
+      "path": "icons/buffs/frame_006.png",
+      "group": "buffs",
+      "bytes": 42676
+    },
+    {
+      "path": "icons/buffs/frame_008.png",
+      "group": "buffs",
+      "bytes": 30218
+    },
+    {
+      "path": "icons/buffs/frame_009.png",
+      "group": "buffs",
+      "bytes": 42470
+    },
+    {
+      "path": "icons/chest and keys/.gitkeep",
+      "group": "chests",
+      "bytes": 1
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c10.png",
+      "group": "chests",
+      "bytes": 2274
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c11.png",
+      "group": "chests",
+      "bytes": 2342
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c12.png",
+      "group": "chests",
+      "bytes": 2576
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c3.png",
+      "group": "chests",
+      "bytes": 2003
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c4.png",
+      "group": "chests",
+      "bytes": 2247
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c5.png",
+      "group": "chests",
+      "bytes": 2019
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c6.png",
+      "group": "chests",
+      "bytes": 2095
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c7.png",
+      "group": "chests",
+      "bytes": 2122
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c8.png",
+      "group": "chests",
+      "bytes": 2312
+    },
+    {
+      "path": "icons/chest and keys/cell_r16_c9.png",
+      "group": "chests",
+      "bytes": 2356
+    },
+    {
+      "path": "icons/chest and keys/cell_r17_c10.png",
+      "group": "chests",
+      "bytes": 3243
+    },
+    {
+      "path": "icons/chest and keys/cell_r17_c11.png",
+      "group": "chests",
+      "bytes": 3900
+    },
+    {
+      "path": "icons/chest and keys/cell_r17_c12.png",
+      "group": "chests",
+      "bytes": 3525
+    },
+    {
+      "path": "icons/chest and keys/cell_r17_c4.png",
+      "group": "chests",
+      "bytes": 3385
+    },
+    {
+      "path": "icons/chest and keys/cell_r17_c5.png",
+      "group": "chests",
+      "bytes": 3262
+    },
+    {
+      "path": "icons/chest and keys/cell_r17_c6.png",
+      "group": "chests",
+      "bytes": 3587
+    },
+    {
+      "path": "icons/chest and keys/cell_r17_c7.png",
+      "group": "chests",
+      "bytes": 3090
+    },
+    {
+      "path": "icons/chest and keys/cell_r17_c8.png",
+      "group": "chests",
+      "bytes": 3568
+    },
+    {
+      "path": "icons/chest and keys/cell_r17_c9.png",
+      "group": "chests",
+      "bytes": 3607
+    },
+    {
+      "path": "icons/stick/.gitkeep",
+      "group": "weapons",
+      "bytes": 1
+    },
+    {
+      "path": "icons/stick/cell_r4_c10.png",
+      "group": "weapons",
+      "bytes": 1739
+    },
+    {
+      "path": "icons/stick/cell_r4_c11.png",
+      "group": "weapons",
+      "bytes": 1940
+    },
+    {
+      "path": "icons/stick/cell_r4_c12.png",
+      "group": "weapons",
+      "bytes": 1855
+    },
+    {
+      "path": "icons/stick/cell_r4_c3.png",
+      "group": "weapons",
+      "bytes": 1671
+    },
+    {
+      "path": "icons/stick/cell_r4_c4.png",
+      "group": "weapons",
+      "bytes": 2351
+    },
+    {
+      "path": "icons/stick/cell_r4_c5.png",
+      "group": "weapons",
+      "bytes": 1382
+    },
+    {
+      "path": "icons/stick/cell_r4_c6.png",
+      "group": "weapons",
+      "bytes": 1684
+    },
+    {
+      "path": "icons/stick/cell_r4_c7.png",
+      "group": "weapons",
+      "bytes": 1792
+    },
+    {
+      "path": "icons/stick/cell_r4_c8.png",
+      "group": "weapons",
+      "bytes": 2102
+    },
+    {
+      "path": "icons/stick/cell_r4_c9.png",
+      "group": "weapons",
+      "bytes": 2694
+    },
+    {
+      "path": "icons/swords/.gitkeep",
+      "group": "weapons",
+      "bytes": 1
+    },
+    {
+      "path": "icons/swords/cell_r1_c10.png",
+      "group": "weapons",
+      "bytes": 1912
+    },
+    {
+      "path": "icons/swords/cell_r1_c11.png",
+      "group": "weapons",
+      "bytes": 2206
+    },
+    {
+      "path": "icons/swords/cell_r1_c12.png",
+      "group": "weapons",
+      "bytes": 2993
+    },
+    {
+      "path": "icons/swords/cell_r1_c3.png",
+      "group": "weapons",
+      "bytes": 1782
+    },
+    {
+      "path": "icons/swords/cell_r1_c4.png",
+      "group": "weapons",
+      "bytes": 1839
+    },
+    {
+      "path": "icons/swords/cell_r1_c5.png",
+      "group": "weapons",
+      "bytes": 2007
+    },
+    {
+      "path": "icons/swords/cell_r1_c6.png",
+      "group": "weapons",
+      "bytes": 1992
+    },
+    {
+      "path": "icons/swords/cell_r1_c7.png",
+      "group": "weapons",
+      "bytes": 2039
+    },
+    {
+      "path": "icons/swords/cell_r1_c8.png",
+      "group": "weapons",
+      "bytes": 2144
+    },
+    {
+      "path": "icons/swords/cell_r1_c9.png",
+      "group": "weapons",
+      "bytes": 2176
+    },
+    {
+      "path": "icons/ui icons/.gitkeep",
+      "group": "ui-icons",
+      "bytes": 1
+    },
+    {
+      "path": "icons/ui icons/cell_r10_c11.png",
+      "group": "ui-icons",
+      "bytes": 2569
+    },
+    {
+      "path": "icons/ui icons/cell_r10_c12.png",
+      "group": "ui-icons",
+      "bytes": 3493
+    },
+    {
+      "path": "icons/ui icons/cell_r10_c8.png",
+      "group": "ui-icons",
+      "bytes": 3754
+    },
+    {
+      "path": "icons/ui icons/cell_r11_c8.png",
+      "group": "ui-icons",
+      "bytes": 3055
+    },
+    {
+      "path": "icons/ui icons/cell_r12_c11.png",
+      "group": "ui-icons",
+      "bytes": 2967
+    },
+    {
+      "path": "icons/ui icons/cell_r12_c12.png",
+      "group": "ui-icons",
+      "bytes": 2777
+    },
+    {
+      "path": "icons/ui icons/cell_r12_c8.png",
+      "group": "ui-icons",
+      "bytes": 3060
+    },
+    {
+      "path": "icons/ui icons/cell_r23_c10.png",
+      "group": "ui-icons",
+      "bytes": 2589
+    },
+    {
+      "path": "icons/ui icons/cell_r23_c11.png",
+      "group": "ui-icons",
+      "bytes": 2726
+    },
+    {
+      "path": "icons/ui icons/cell_r23_c12.png",
+      "group": "ui-icons",
+      "bytes": 2509
+    },
+    {
+      "path": "icons/ui icons/cell_r23_c8.png",
+      "group": "ui-icons",
+      "bytes": 2511
+    },
+    {
+      "path": "icons/ui icons/cell_r23_c9.png",
+      "group": "ui-icons",
+      "bytes": 2332
+    },
+    {
+      "path": "icons/ui icons/cell_r3_c10.png",
+      "group": "ui-icons",
+      "bytes": 2994
+    },
+    {
+      "path": "icons/ui icons/cell_r3_c11.png",
+      "group": "ui-icons",
+      "bytes": 3178
+    },
+    {
+      "path": "icons/ui icons/cell_r3_c12.png",
+      "group": "ui-icons",
+      "bytes": 2867
+    },
+    {
+      "path": "icons/ui icons/cell_r3_c8.png",
+      "group": "ui-icons",
+      "bytes": 2981
+    },
+    {
+      "path": "icons/ui icons/cell_r3_c9.png",
+      "group": "ui-icons",
+      "bytes": 2915
+    },
+    {
+      "path": "icons/ui icons/cell_r4_c10.png",
+      "group": "ui-icons",
+      "bytes": 3153
+    },
+    {
+      "path": "icons/ui icons/cell_r4_c11.png",
+      "group": "ui-icons",
+      "bytes": 2677
+    },
+    {
+      "path": "icons/ui icons/cell_r4_c12.png",
+      "group": "ui-icons",
+      "bytes": 3481
+    },
+    {
+      "path": "icons/ui icons/cell_r4_c8.png",
+      "group": "ui-icons",
+      "bytes": 2772
+    },
+    {
+      "path": "icons/ui icons/cell_r4_c9.png",
+      "group": "ui-icons",
+      "bytes": 2640
+    },
+    {
+      "path": "icons/ui icons/cell_r5_c12.png",
+      "group": "ui-icons",
+      "bytes": 2680
+    },
+    {
+      "path": "icons/ui icons/cell_r5_c8.png",
+      "group": "ui-icons",
+      "bytes": 2933
+    },
+    {
+      "path": "icons/ui icons/cell_r6_c10.png",
+      "group": "ui-icons",
+      "bytes": 3227
+    },
+    {
+      "path": "icons/ui icons/cell_r6_c12.png",
+      "group": "ui-icons",
+      "bytes": 2993
+    },
+    {
+      "path": "icons/ui icons/cell_r6_c8.png",
+      "group": "ui-icons",
+      "bytes": 2978
+    },
+    {
+      "path": "icons/ui icons/cell_r6_c9.png",
+      "group": "ui-icons",
+      "bytes": 3274
+    },
+    {
+      "path": "icons/ui icons/cell_r7_c10.png",
+      "group": "ui-icons",
+      "bytes": 2521
+    },
+    {
+      "path": "icons/ui icons/cell_r7_c8.png",
+      "group": "ui-icons",
+      "bytes": 2987
+    },
+    {
+      "path": "icons/ui icons/cell_r8_c8.png",
+      "group": "ui-icons",
+      "bytes": 3479
+    },
+    {
+      "path": "icons/ui icons/cell_r9_c8.png",
+      "group": "ui-icons",
+      "bytes": 3078
+    },
+    {
+      "path": "icons/ui textures/.gitkeep",
+      "group": "ui-textures",
+      "bytes": 1
+    },
+    {
+      "path": "icons/ui textures/background.jpg",
+      "group": "ui-textures",
+      "bytes": 67114
+    },
+    {
+      "path": "icons/ui textures/button.png",
+      "group": "ui-textures",
+      "bytes": 1491253
     }
   ]
 }
