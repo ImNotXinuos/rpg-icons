@@ -84,90 +84,68 @@ main{padding:11px 12px 14px}
 @media(min-width:650px){main{padding:13px 15px 16px}.banner{height:185px}.menu button{padding:8px 10px}}
 @media(max-width:600px){.app{width:100%;margin:0 auto;border-left:0;border-right:0}.top{padding:8px}.brand strong{font-size:14px}.resources{gap:4px;font-size:10px}.res{padding:3px 5px}.playerbar{padding:6px}.banner{height:150px}main{padding:9px}.screen-title{font-size:16px}.mi{width:32px;height:32px}.mi img{width:27px;height:27px}}
 
-/* FULL VISUAL REBUILD — framed dark-fantasy game layout */
-html{background:#090d11}
-body{
-  min-height:100vh;margin:0;padding:24px 16px 36px;
-  background:
-    radial-gradient(ellipse at 50% 0%,#31434b66,transparent 52%),
-    linear-gradient(#080d11e8,#0b1116f2),
-    url("./icons/ui%20textures/background.jpg") center top/560px repeat;
-  color:#e8e0cd;font-family:Georgia,"Palatino Linotype",serif;
-}
-.app{
-  width:min(100%,1080px);max-width:1080px;min-height:0;height:auto;
-  margin:0 auto;border:1px solid #65727a;border-radius:13px;overflow:hidden;
-  background:linear-gradient(145deg,#19242bfa,#10171dfc 70%);
-  box-shadow:0 22px 70px #000c,0 0 0 5px #0a1116aa;
-}
-.top{position:relative;top:auto;padding:15px 20px 12px;background:linear-gradient(180deg,#263943,#17242c);border-bottom:1px solid #71818a}
-.brand strong{font-family:Georgia,serif;font-size:19px;letter-spacing:1.6px;text-shadow:0 2px 6px #000}
-.brand-emblem{width:36px;height:36px;filter:drop-shadow(0 2px 5px #000)}
-.resources{gap:8px;font-size:13px}
-.res{padding:5px 9px;border:1px solid #71818a;border-radius:5px;background:linear-gradient(#17232a,#0d171d);box-shadow:inset 0 1px #ffffff18}
-.playerbar{margin-top:11px;padding:9px 12px;border:1px solid #61727b;border-radius:6px;background:linear-gradient(90deg,#111c22,#26363e,#111c22)}
-.playername{color:#f2d89e}.power{color:#e6d9bb}
+
+/* TITANS — full dark-fantasy UI, using the supplied art pack */
+:root{color-scheme:dark;--gold:#e4c47d;--ink:#0b1117;--panel:#17222b;--line:#63747d;--text:#e9e3d6;--muted:#aab3b5}
+html{background:#080d12}
+body{margin:0;min-height:100vh;padding:24px 16px 40px;background:#0a1016 url("./icons/ui%20textures/background.jpg") center top/cover fixed;color:var(--text);font:14px/1.45 Georgia,"Palatino Linotype",serif}
+.app{width:min(100%,1080px);max-width:1080px;min-height:0;height:auto;margin:0 auto;overflow:hidden;border:1px solid #71818a;border-radius:12px;background:linear-gradient(145deg,#17232bf5,#0d151cf7);box-shadow:0 24px 80px #000d,0 0 0 5px #0a1116aa}
+.top{position:relative;top:auto;padding:14px 20px 12px;background:linear-gradient(180deg,#263a44,#14232b);border-bottom:1px solid #73848b}
+.brand strong{display:flex;align-items:center;gap:10px;color:#f4dfb2;font:700 19px Georgia,serif;letter-spacing:1.4px}
+.brand-emblem{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 3px 5px #000)}
+.resources{gap:8px;font-size:12px}
+.res{padding:5px 9px;border:1px solid #687c85;border-radius:5px;background:linear-gradient(#1b2b34,#101a21);box-shadow:inset 0 1px #ffffff18}
+.playerbar{margin-top:11px;padding:9px 12px;border:1px solid #637780;border-radius:6px;background:linear-gradient(90deg,#111c23,#293c45,#111c23)}
+.playername{color:#f2d89e}.power{color:#e8dfcd}
+.xp{height:6px;background:#0c1419;border:1px solid #42535b;border-radius:5px;overflow:hidden}.xp span{background:linear-gradient(90deg,#7d9e75,#dfc16f)}
 main{padding:20px 22px 24px}
-.screen-title{display:flex;align-items:center;gap:12px;margin:0 0 15px;padding:12px 16px;border:1px solid #71818a;border-left:4px solid #d5b66e;border-radius:6px;background:linear-gradient(90deg,#344650,#1b2a32 72%);color:#f3dfb2;font-size:20px;letter-spacing:.7px;box-shadow:0 4px 12px #0005,inset 0 1px #ffffff1a}
-.banner{height:250px;border:1px solid #71818a;border-radius:8px;background-size:cover;background-position:center 42%;box-shadow:inset 0 -80px 90px #071018c9,0 8px 20px #0006}
-.banner:before{background:linear-gradient(90deg,#071018aa,transparent 52%,#07101866),linear-gradient(0deg,#071018f0,transparent 65%)}
-.banner .bannertext{padding:16px 20px;font-size:21px;letter-spacing:.4px;text-align:left;text-shadow:0 2px 5px #000}
-#home .menu{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
-  margin-top:17px;padding:0;border:0;background:transparent;
-}
-#home .menu button{
-  display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto auto;
-  align-items:center;column-gap:12px;min-height:82px;padding:10px 13px;
-  border:1px solid #7b8585;border-radius:7px;
-  background:linear-gradient(135deg,#35464d,#17252c 58%,#101a20);
-  background-image:linear-gradient(135deg,#35464dce,#17252cdd 58%,#101a20ee),url("./icons/ui%20textures/button.png");
-  background-size:cover;background-position:center;
-  box-shadow:inset 0 1px #ffffff32,0 5px 12px #0006;
-  color:#f2dfb6;font-size:15px;font-weight:bold;line-height:1.25;
-  transition:transform .16s ease,filter .16s ease,border-color .16s ease;
-}
-#home .menu button:hover,#home .menu button.active{transform:translateY(-2px);filter:brightness(1.17);border-color:#d6b66f;background-color:#344b55}
-#home .menu button .mi{grid-row:1/3;width:54px;height:54px;border:1px solid #899397;border-radius:6px;background:linear-gradient(145deg,#0d171d,#3b4b50);box-shadow:inset 0 1px #ffffff28,0 3px 8px #0008}
-#home .menu button .mi img{width:43px;height:43px}
-#home .menu button .sub{grid-column:2;margin:3px 0 0;color:#b9c1bd;font-size:11px;font-weight:normal}
-.card{margin:13px 0;padding:15px;border:1px solid #64747c;border-radius:8px;background:linear-gradient(145deg,#293941ed,#17232af2);box-shadow:0 6px 16px #0005,inset 0 1px #ffffff16}
-.card h3{font-size:17px;color:#f1dba7}
-.statgrid{gap:10px}.stat{border:1px solid #53656e;border-radius:6px;background:linear-gradient(#18252c,#111b21);padding:11px}
-.btn{min-height:40px;padding:9px 16px;border:1px solid #8a9698;border-radius:6px;background:linear-gradient(145deg,#465b63,#1a2a32);color:#f1e4c5;box-shadow:inset 0 1px #ffffff35,0 3px 8px #0006}
-.btn.primary{border-color:#d0ad63;background:linear-gradient(145deg,#8c7041,#47351e);color:#fff0c7}
-.listrow{padding:12px 4px;border-bottom:1px solid #40515a}
-.itemicon,.equipment .slot{border:1px solid #657780;border-radius:6px;background:linear-gradient(145deg,#1d2c34,#101a20)}
-.mi{border-radius:6px}
-.tabs button{border:1px solid #5b6d75;border-radius:5px;background:linear-gradient(#2c3d45,#17252c);padding:8px 12px}
-.tabs button.active{border-color:#d1b16b;background:linear-gradient(#695633,#332817);color:#ffebba}
-.fighter{border:1px solid #71818a;border-radius:7px;background:linear-gradient(#30434c,#111b21)}
-.fighter .portrait{height:160px;background-size:cover;background-position:center}
-.log{border:1px solid #596b74;border-radius:6px;background:#0d171d;padding:12px}
-.bottom{padding:15px;background:#101a20;border-top:1px solid #52646d;color:#aab4b5}
+.screen-title{margin:2px 0 14px;padding:12px 16px;border:1px solid #71828a;border-left:4px solid #dfbd70;border-radius:5px;background:linear-gradient(90deg,#334750,#17262f);color:#f1dba8;font:700 20px Georgia,serif;letter-spacing:.5px;box-shadow:0 4px 14px #0005,inset 0 1px #ffffff18}
+.banner{height:250px;display:flex;align-items:flex-end;justify-content:flex-start;padding:18px 22px;border:1px solid #71818a;border-radius:8px;background-color:#17242b;background-position:center 45%;background-size:cover;box-shadow:inset 0 -105px 100px -38px #071018e8,0 8px 20px #0007;overflow:hidden}
+.banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07101855,transparent 65%)}
+.banner .heroart{display:none}
+.banner .bannertext{position:relative;bottom:auto;left:auto;right:auto;color:#f5e4bd;text-align:left;font:700 22px Georgia,serif;text-shadow:0 2px 6px #000}
 #home .banner{background-image:url("./icons/backgrounds%20with%20monsters/wolf%20in%20the%20forest.jpg")}
-#arena .screen-title{background-image:linear-gradient(90deg,#14212bee,#14212b99),url("./icons/backgrounds%20with%20monsters/big%20goblin%20in%20the%20forest.jpg");background-size:cover;background-position:center}
-#cave .banner{background-image:url("./icons/backgrounds%20with%20monsters/dragon%20of%20the%20depths%20in%20the%20cave.jpg")}
-#adventure .banner{background-image:url("./icons/backgrounds%20with%20monsters/goblins%20in%20the%20forest.jpg")}
+#arena .card{background-image:linear-gradient(#101a20b8,#101a20e8),url("./icons/backgrounds%20with%20monsters/big%20goblin%20in%20the%20forest.jpg");background-position:center;background-size:cover}
+#cave .banner{background-image:url("./icons/backgrounds%20with%20monsters/cave%20worm%20in%20the%20cave.jpg")}
+#adventure .banner{background-image:url("./icons/backgrounds%20with%20monsters/dragon%20of%20the%20depths%20in%20the%20cave.jpg")}
+#events .card{background-image:linear-gradient(#101820bb,#101820eb),url("./icons/backgrounds%20with%20monsters/troll%20in%20the%20cave.jpg");background-size:cover;background-position:center}
+#league .card{background-image:linear-gradient(#101820bb,#101820e8),url("./icons/backgrounds%20with%20monsters/bear%20in%20the%20forest.jpg");background-size:cover;background-position:center}
 #daily .banner{background-image:url("./icons/backgrounds%20with%20monsters/lord%20of%20the%20forest%20in%20the%20forest.jpg")}
-#events .screen-title{background-image:linear-gradient(90deg,#17232bee,#17232b99),url("./icons/backgrounds%20with%20monsters/troll%20in%20the%20cave.jpg");background-size:cover}
-#hero .hero-portrait img{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 6px 10px #000)}
+#home .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;border:0;background:transparent}
+#home .menu button{width:100%;min-height:92px;display:grid;grid-template-columns:54px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;padding:12px 14px;text-align:left;border:0;border-radius:0;background:linear-gradient(#1c2a32aa,#0d171fcc);color:#f0dfba;font:700 15px Georgia,serif;box-shadow:0 4px 12px #0007; border-image-source:url("./icons/ui%20textures/button.png");border-image-slice:22% 7% 14% 7% fill;border-image-width:13px 13px 13px 13px;border-image-repeat:stretch}
+#home .menu button:hover,#home .menu button.active{filter:brightness(1.22);transform:translateY(-2px);color:#fff0c8}
+#home .menu button .mi{grid-row:1/3;width:50px;height:50px;display:grid;place-items:center;border:1px solid #71838a;border-radius:6px;background:linear-gradient(145deg,#0b151c,#30434b);box-shadow:inset 0 1px #ffffff22,0 3px 8px #0008}
+#home .menu button .mi img{width:42px;height:42px;object-fit:contain}
+#home .menu button .sub{grid-column:2;margin:3px 0 0;color:#b8c2c0;font:11px Arial,sans-serif}
+.card{margin:13px 0;padding:16px;border:1px solid #637780;border-radius:8px;background:linear-gradient(145deg,#293b43ed,#111d24f2);box-shadow:0 6px 18px #0006,inset 0 1px #ffffff16}
+.card h3{margin:0 0 9px;color:#f0d9a5;font:700 17px Georgia,serif}
+.statgrid{gap:10px}.stat{padding:11px;border:1px solid #52666f;border-radius:6px;background:linear-gradient(#1c2b33,#101a20)}
+.btn{min-height:40px;padding:9px 16px;border:0;border-radius:0;background:linear-gradient(#1d2c35aa,#0d171fcc);color:#f2e5c7;box-shadow:0 3px 10px #0007;border-image-source:url("./icons/ui%20textures/button.png");border-image-slice:22% 7% 14% 7% fill;border-image-width:12px;border-image-repeat:stretch}
+.btn.primary{color:#fff0c9;filter:sepia(.25) brightness(1.12)}
+.btn:hover{filter:brightness(1.2)}
+.listrow{padding:11px 4px;border-bottom:1px solid #40545d}
+.itemicon,.equipment .slot{border:1px solid #60747d;border-radius:6px;background:linear-gradient(145deg,#1d2d35,#0d171d)}
+.tabs button{padding:8px 12px;border:1px solid #60747d;border-radius:4px;background:linear-gradient(#2c4049,#15232b);color:#e6d3a6}
+.tabs button.active{border-color:#d4b36c;background:linear-gradient(#685637,#302619);color:#ffebbd}
+.fighter{padding:12px 7px;border:1px solid #6a7c84;border-radius:7px;background:#101b22d9}
+.fighter .portrait{font-size:52px}
+.log{padding:12px;border:1px solid #566b74;border-radius:6px;background:#0c161c;color:#cbd1ce}
+.bottom{padding:14px;background:#101a20;border-top:1px solid #52656e;color:#aab5b6}
+#hero .hero-portrait img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 6px 10px #000)}
 @media(max-width:900px){#home .menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
- body{padding:10px 8px 20px}
- .app{width:100%;margin:0 auto;border-radius:9px;box-shadow:0 12px 35px #000b}
- .top{padding:10px}.brand strong{font-size:14px;letter-spacing:.8px}.brand-emblem{width:29px;height:29px}
- .resources{font-size:10px;gap:4px}.res{padding:3px 5px}
- main{padding:12px 10px 16px}.banner{height:175px}
- .banner .bannertext{font-size:17px;padding:12px}
+ body{padding:8px 6px 18px;background-attachment:scroll}
+ .app{width:100%;border-radius:8px}
+ .top{padding:10px}.brand strong{font-size:14px;letter-spacing:.7px}.brand-emblem{width:30px;height:30px}
+ .resources{gap:4px;font-size:10px}.res{padding:3px 5px}
+ main{padding:12px 10px 16px}.banner{height:178px;padding:12px 14px}
+ .banner .bannertext{font-size:17px}
  #home .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- #home .menu button{grid-template-columns:40px minmax(0,1fr);min-height:68px;padding:7px 8px;gap:7px;font-size:12px}
+ #home .menu button{min-height:72px;grid-template-columns:40px minmax(0,1fr);column-gap:7px;padding:8px;font-size:12px}
  #home .menu button .mi{width:38px;height:38px}
- #home .menu button .mi img{width:31px;height:31px}
+ #home .menu button .mi img{width:32px;height:32px}
  #home .menu button .sub{font-size:9px}
- .screen-title{font-size:17px;padding:10px 12px}
- .card{padding:11px}
- .fighter .portrait{height:105px}
+ .screen-title{font-size:17px;padding:10px 12px}.card{padding:11px}
 }
 @media(max-width:360px){#home .menu{grid-template-columns:1fr}}
 
