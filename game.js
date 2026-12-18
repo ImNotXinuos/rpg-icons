@@ -37,7 +37,7 @@
   const oldHunt=$("hunt").onclick;
   const shopCard=document.querySelector("#shop .card");
   if(shopCard){const rows=shopCard.querySelectorAll(".listrow");const offers=[{name:"Шлем дозорного",cost:450,power:8,img:"EnclosedHelmet",slot:"helmet"},{name:"Клинок наёмника",cost:620,power:12,img:"Broadsword",slot:"weapon"},{name:"Щит бастиона",cost:540,power:10,img:"RoundShield",slot:"shield"}];rows.forEach((row,i)=>{const offer=offers[i];if(!offer)return;const price=row.querySelector(".gold");const btn=document.createElement("button");btn.className="btn";btn.textContent="Купить";btn.onclick=()=>{if(state.silver<offer.cost){alert("Недостаточно серебра");return;}state.silver-=offer.cost;state.inventory.push(offer.name);state.power+=offer.power;state.equipped[offer.slot]=offer.name;sync();alert(offer.name+" куплен и экипирован.");};price.replaceWith(btn);});}
-  const tickEnergy=()=>{const now=Date.now(),elapsed=Math.floor((now-(state.lastEnergy||now))/300000);if(elapsed>0){state.energy=Math.min(12,state.energy+elapsed);state.lastEnergy=(state.lastEnergy||now)+elapsed*300000;sync();}};
+  const tickEnergy=()=>{const now=Date.now();if(state.energy>=12){state.energy=12;state.lastEnergy=now;return;}const elapsed=Math.floor((now-(state.lastEnergy||now))/300000);if(elapsed>0){state.energy=Math.min(12,state.energy+elapsed);state.lastEnergy=(state.lastEnergy||now)+elapsed*300000;sync();}};
   tickEnergy();setInterval(tickEnergy,30000);
   const caveOriginal=$("mine").onclick;
   $("mine").addEventListener("click",()=>{state.materials.herb++;state.materials.bone++;saveGame();});
