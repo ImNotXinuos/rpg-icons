@@ -67,8 +67,8 @@ function showError(err){alert(err.message||"Не удалось выполнит
 window.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
   let task=null;
-  if(b.id==="attack")task=()=>act("/api/battle",{battle_type:"arena",opponent_code:"dark_wanderer",opponent_power:1180});
-  else if(b.id==="hunt")task=()=>act("/api/battle",{battle_type:"hunt",opponent_code:"ancient_beast",opponent_power:1320});
+  if(b.id==="attack")task=()=>act("/api/battle",{battle_type:"arena",opponent_code:"dark_wanderer"});
+  else if(b.id==="hunt")task=()=>act("/api/battle",{battle_type:"hunt",opponent_code:"ancient_beast"});
   else if(b.id==="mine")task=async()=>{
     await act("/api/mine/start");
     b.disabled=true;const status=$("caveStatus");if(status)status.textContent="Добыча завершится через 8 секунд";
@@ -86,7 +86,7 @@ window.addEventListener("click",async e=>{
   else if(b.closest("#league .listrow")&&b.dataset.league){
     const rows=[...document.querySelectorAll("#league .listrow")],idx=rows.indexOf(b.closest(".listrow"));
     const opponents=[["league_wolf",1100],["league_blade",1250],["league_mage",1450]];
-    const o=opponents[idx];if(o)task=()=>act("/api/battle",{battle_type:"league",opponent_code:o[0],opponent_power:o[1]});
+    const o=opponents[idx];if(o)task=()=>act("/api/battle",{battle_type:"league",opponent_code:o[0]});
   }
   if(!task)return;
   stop(e);
