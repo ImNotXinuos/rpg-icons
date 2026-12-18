@@ -81,4 +81,5 @@ $('upgrade').addEventListener('click',()=>upgrade(120));$('upgrade2').addEventLi
 function upgrade(cost){if(state.silver<cost){alert('Недостаточно серебра');return}state.silver-=cost;state.power+=12;$('battlelog').textContent='Экипировка улучшена. Мощь героя увеличилась.';sync()}
 sync();
 </script><script src="game.js"></script>
+<script src="game-enhancements.js"></script>
 </body></html>
