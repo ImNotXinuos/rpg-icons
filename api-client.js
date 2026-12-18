@@ -17,7 +17,7 @@ async function request(path,method="GET",body){
 }
 function apply(s){
   if(!s)return;
-  state.silver=s.silver;state.gold=s.gold;state.energy=s.energy;state.xp=s.xp;state.level=s.level;state.power=s.power;state.wins=s.wins;state.upgrades=s.upgrades;state.chapter=s.chapter;
+  state.nickname=s.nickname;const name=document.querySelector(".playername");if(name)name.textContent=s.nickname;state.silver=s.silver;state.gold=s.gold;state.energy=s.energy;state.xp=s.xp;state.level=s.level;state.power=s.power;state.wins=s.wins;state.upgrades=s.upgrades;state.chapter=s.chapter;
   state.materials=s.materials||{};
   state.inventory=(s.inventory||[]).map(x=>({...x,desc:x.desc||("+"+x.power_bonus+" к мощи")}));
   state.equipped={weapon:"",helmet:"",shield:"",boots:"",gloves:"",amulet:"",ring:"",...(s.equipped||{})};
