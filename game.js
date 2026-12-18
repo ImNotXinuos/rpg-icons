@@ -43,7 +43,7 @@
   $("mine").addEventListener("click",()=>{state.materials.herb++;state.materials.bone++;saveGame();});
 
   const assetRoot="/icons/";
-  const setIcon=(node,path)=>{if(!node)return;const map={"equipment/Broadsword":"swords/icon_ironblade","equipment/RoundShield":"ui icons/icon_equipment","system/QuestLog":"ui icons/icon_tasks","system/Codex":"ui icons/icon_bookofknowledge","system/Loot":"ui icons/icon_bag","system/Inspect":"ui icons/icon_trophies","item,res/HealthPotion":"buffs/cell_r22_c5","item,res/BurningOilFlask":"buffs/cell_r22_c3"};const p=map[path]||path;node.innerHTML='<img loading="lazy" src="'+assetRoot+encodeURI(p)+'.png" alt="">';};
+  const setIcon=(node,path)=>{if(!node)return;const map={"equipment/Broadsword":"swords/icon_ironblade","equipment/RoundShield":"ui icons/icon_equipment","system/QuestLog":"ui icons/icon_tasks","system/Codex":"ui icons/icon_bookofknowledge","system/Loot":"ui icons/icon_bag","system/Inspect":"ui icons/icon_trophies","item,res/HealthPotion":"buffs/icon_blessing","item,res/BurningOilFlask":"buffs/icon_fireball"};const p=map[path]||path;node.innerHTML='<img loading="lazy" src="'+assetRoot+encodeURI(p)+'.png" alt="">';};
   const labRows=document.querySelectorAll("#lab .listrow");
   setIcon(labRows[0]?.querySelector(".itemicon"),"item,res/HealthPotion");
   setIcon(labRows[1]?.querySelector(".itemicon"),"item,res/BurningOilFlask");
