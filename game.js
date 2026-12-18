@@ -12,8 +12,8 @@
   window.sync = function(){ originalSync(); saveGame(); };
   function addMenu(id,label,sub,icon){const menu=document.querySelector("#home .menu");if(!menu || menu.querySelector('[data-go="'+id+'"]'))return;const b=document.createElement("button");b.dataset.go=id;b.innerHTML='<span class="mi">'+icon+'</span>'+label+' <span class="sub">'+sub+'</span>';menu.append(b);b.addEventListener("click",()=>go(id));}
   function addScreen(id,title,html){if($(id))return;const s=document.createElement("section");s.id=id;s.className="screen hidden";s.innerHTML='<div class="screen-title">'+title+'</div>'+html+'<button class="btn" data-go="home">← На главную</button>';document.querySelector("main").append(s);s.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));}
-  addMenu("inventory","Инвентарь","предметы и материалы","<img src='/icons/ui%20icons/cell_r3_c9.png' alt=''>");
-  addMenu("tasks","Задания","ежедневные поручения","<img src='/icons/ui%20icons/cell_r3_c11.png' alt=''>");
+  addMenu("inventory","Инвентарь","предметы и материалы","<img src='/icons/ui%20icons/icon_bag.png' alt=''>");
+  addMenu("tasks","Задания","ежедневные поручения","<img src='/icons/ui%20icons/icon_tasks.png' alt=''>");
   addMenu("daily","Ежедневная награда","получи серебро и энергию","🎁");
   addScreen("inventory","Инвентарь",'<div class="card"><h3>Экипировка</h3><div id="gear-list"></div></div><div class="card"><h3>Материалы</h3><div id="mat-list" class="statgrid"></div></div><div class="card"><h3>Предметы</h3><div id="bag-list"></div></div>');
   addScreen("tasks","Задания",'<div class="card"><h3>Ежедневные поручения</h3><div id="quest-list"></div></div><div class="card"><h3>Прогресс героя</h3><p class="muted">Победы на арене, добыча и походы учитываются в заданиях автоматически.</p><div id="progress-summary"></div></div>');
@@ -21,7 +21,7 @@
   const oldGo=go;window.go=function(id){oldGo(id);if(id==="inventory")renderInventory();if(id==="tasks")renderTasks();if(id==="daily")renderDaily();};
   function renderInventory(){
     $("gear-list").innerHTML=Object.entries(state.equipped).map(([slot,name])=>'<div class="listrow"><div class="itemicon">⚔️</div><div class="grow"><b>'+name+'</b><div class="muted">'+slot+'</div></div><span class="green">Надето</span></div>').join("")||'<p class="muted">Экипировка пока не собрана.</p>';
-    $("mat-list").innerHTML=[["ore","Железная руда","ui icons/icon_moss"],["crystal","Кристалл","ui icons/icon_mana"],["herb","Травы","ui icons/icon_chamomile"],["bone","Костные осколки","ui icons/icon_fern"]].map(([k,n,img])=>'<div class="stat"><div class="row"><img width="28" height="28" src="/icons/'+img+'.png" alt=""><b>'+n+'</b></div><strong>'+state.materials[k]+'</strong></div>').join("");
+    $("mat-list").innerHTML=[["ore","Железная руда",""],["crystal","Кристалл","ui icons/icon_mana"],["herb","Травы","ui icons/icon_chamomile"],["bone","Костные осколки",""]].map(([k,n,img])=>'<div class="stat"><div class="row">'+(img?'<img width="28" height="28" src="/icons/'+img+'.png" alt="">':'')+'<b>'+n+'</b></div><strong>'+state.materials[k]+'</strong></div>').join("");
     $("bag-list").innerHTML=state.inventory.length?state.inventory.map(x=>'<div class="listrow">🎒 <b>'+x+'</b><span class="sub">в сумке</span></div>').join(""):'<p class="muted">Сумка пуста. Предметы можно получать в походах и событиях.</p>';
   }
   const questDefs=[["arena","Победы на арене",3,"120 серебра"],["mine","Добыть материалы",2,"2 железные руды"],["hunt","Победить монстров",2,"100 серебра"]];
@@ -43,7 +43,7 @@
   $("mine").addEventListener("click",()=>{state.materials.herb++;state.materials.bone++;saveGame();});
 
   const assetRoot="/icons/";
-  const setIcon=(node,path)=>{if(!node)return;const map={"equipment/Broadsword":"swords/icon_ironblade","equipment/RoundShield":"ui icons/icon_equipment","system/QuestLog":"ui icons/icon_tasks","system/Codex":"ui icons/icon_bookofknowledge","system/Loot":"ui icons/icon_bag","system/Inspect":"ui icons/icon_trophies","item,res/HealthPotion":"buffs/icon_blessing","item,res/BurningOilFlask":"buffs/icon_fireball"};const p=map[path]||path;node.innerHTML='<img loading="lazy" src="'+assetRoot+encodeURI(p)+'.png" alt="">';};
+  const setIcon=(node,path)=>{if(!node)return;const map={"equipment/Broadsword":"swords/icon_ironblade","equipment/RoundShield":"ui icons/icon_equipment","system/QuestLog":"ui icons/icon_tasks","system/Codex":"ui icons/icon_bookofknowledge","system/Loot":"ui icons/icon_bag","system/Inspect":"ui icons/icon_trophies","item,res/HealthPotion":"ui icons/icon_chamomile","item,res/BurningOilFlask":"buffs/icon_fireball"};const p=map[path]||path;node.innerHTML='<img loading="lazy" src="'+assetRoot+encodeURI(p)+'.png" alt="">';};
   const labRows=document.querySelectorAll("#lab .listrow");
   setIcon(labRows[0]?.querySelector(".itemicon"),"item,res/HealthPotion");
   setIcon(labRows[1]?.querySelector(".itemicon"),"item,res/BurningOilFlask");
