@@ -28,11 +28,11 @@ CATALOG = {
 }
 MATERIALS = {"ore": "Железная руда", "crystal": "Кристалл крови", "herb": "Лечебные травы", "bone": "Костные осколки"}
 QUESTS = {"arena": (3, 120), "mine": (2, 2), "hunt": (2, 100)}
+OPPONENTS = {"dark_wanderer":1180,"ancient_beast":1320,"league_wolf":1100,"league_blade":1250,"league_mage":1450}
 
 class BattleRequest(BaseModel):
     battle_type: str = Field(pattern="^(arena|league|hunt)$")
-    opponent_code: str = "wanderer"
-    opponent_power: int = Field(default=1100, ge=1, le=1000000)
+    opponent_code: str
 
 class ShopRequest(BaseModel):
     item_code: str
@@ -160,6 +160,11 @@ async def get_state(player=Depends(get_player)):
 @app.post("/api/battle")
 async def battle(body: BattleRequest, player=Depends(get_player)):
     pid = player["id"]
+    opponent_power = OPPONENTS.get(body.opponent_code)
+    if opponent_power is None: raise HTTPException(404,"Противник не найден")
+    if body.battle_type == "hunt" and body.opponent_code != "ancient_beast": raise HTTPException(400,"Неверный противник для похода")
+    if body.battle_type == "arena" and body.opponent_code != "dark_wanderer": raise HTTPException(400,"Неверный противник арены")
+    if body.battle_type == "league" and not body.opponent_code.startswith("league_"): raise HTTPException(400,"Неверный противник лиги")
     async with pool.acquire() as conn:
       async with conn.transaction():
         energy = await energy_refresh(conn,pid)
@@ -167,7 +172,7 @@ async def battle(body: BattleRequest, player=Depends(get_player)):
             raise HTTPException(409,"Недостаточно энергии")
         await conn.execute("UPDATE players SET energy=energy-1 WHERE id=$1",pid)
         p = await conn.fetchrow("SELECT power FROM players WHERE id=$1 FOR UPDATE",pid)
-        won = p["power"] >= body.opponent_power or random.random() < min(.9,.35+p["power"]/(body.opponent_power*2.5))
+        won = p["power"] >= opponent_power or random.random() < min(.9,.35+p["power"]/(opponent_power*2.5))
         silver = (70 if body.battle_type=="league" else 90) if won else 0
         exp = (80 if body.battle_type=="hunt" else 120) if won else 25
         if won:
