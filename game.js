@@ -8,7 +8,7 @@
   const data = {...defaults,...saved,materials:{...defaults.materials,...saved.materials},inventory:Array.isArray(saved.inventory)?saved.inventory:[],equipped:{...defaults.equipped,...saved.equipped},quests:{...defaults.quests,...saved.quests}};
   Object.assign(state,data);
   const originalSync = sync;
-  window.saveGame = () => { state.lastEnergy = data.lastEnergy; try { localStorage.setItem(STORE,JSON.stringify(state)); } catch {} };
+  window.saveGame = () => { try { localStorage.setItem(STORE,JSON.stringify(state)); } catch {} };
   window.sync = function(){ originalSync(); saveGame(); };
   function addMenu(id,label,sub,icon){const menu=document.querySelector("#home .menu");if(!menu || menu.querySelector('[data-go="'+id+'"]'))return;const b=document.createElement("button");b.dataset.go=id;b.innerHTML='<span class="mi">'+icon+'</span>'+label+' <span class="sub">'+sub+'</span>';menu.append(b);b.addEventListener("click",()=>go(id));}
   function addScreen(id,title,html){if($(id))return;const s=document.createElement("section");s.id=id;s.className="screen hidden";s.innerHTML='<div class="screen-title">'+title+'</div>'+html+'<button class="btn" data-go="home">← На главную</button>';document.querySelector("main").append(s);s.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));}
@@ -30,9 +30,9 @@
   $("claim-daily").onclick=()=>{const today=new Date().toISOString().slice(0,10);if(state.dailyClaimed===today)return;state.dailyClaimed=today;state.silver+=500;state.xp+=150;state.energy=Math.min(12,state.energy+3);state.materials.crystal++;if(state.xp>=1000){state.xp-=1000;state.level++;state.power+=35;}sync();renderDaily();};
   document.addEventListener("click",e=>{const b=e.target.closest("[data-quest]");if(b){}});
   const oldAttack=$("attack").onclick;
-  $("attack").addEventListener("click",()=>{state.quests.arena=Math.min(3,state.quests.arena+1);});
-  $("mine").addEventListener("click",()=>{state.quests.mine=Math.min(2,state.quests.mine+1);state.materials.ore++;});
-  $("hunt").addEventListener("click",()=>{state.quests.hunt=Math.min(2,state.quests.hunt+1);state.materials.bone++;});
+  $("attack").addEventListener("click",()=>{state.quests.arena=Math.min(3,state.quests.arena+1);saveGame();});
+  $("mine").addEventListener("click",()=>{state.quests.mine=Math.min(2,state.quests.mine+1);state.materials.ore++;saveGame();});
+  $("hunt").addEventListener("click",()=>{state.quests.hunt=Math.min(2,state.quests.hunt+1);state.materials.bone++;saveGame();});
   const oldMine=$("mine").onclick;
   const oldHunt=$("hunt").onclick;
   const shopCard=document.querySelector("#shop .card");
