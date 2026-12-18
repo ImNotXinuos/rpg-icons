@@ -19,6 +19,14 @@ main{padding:10px}.screen-title{margin:2px 0 10px;padding:8px 10px;background:#2
 .tabs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.tabs button{background:#24262a;border:1px solid #44474d;padding:6px 9px;color:#d9bd75}.tabs button.active{background:#51432b;color:#ffe7a7;border-color:#927541}
 .hidden{display:none!important}.note{font-size:12px;color:#a6a9af}.equipment{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}.slot{min-height:65px;background:#131417;border:1px solid #494c52;text-align:center;padding:7px 2px}.slot b{display:grid;place-items:center;font-size:22px}.slot b img{width:36px;height:36px;object-fit:contain}.slot small{color:#aaa;font-size:10px}
 @media(min-width:650px){main{padding:14px 18px}.banner{height:185px}.menu button{padding:12px 14px}.statgrid{grid-template-columns:repeat(4,1fr)}}
+
+#inventory .stat img{object-fit:contain;vertical-align:middle}#inventory .listrow .itemicon{font-size:20px}
+#tasks .progress{height:8px}#tasks .progress span{transition:width .25s ease}
+#daily .banner{margin-bottom:12px}
+#home .menu button .mi img{width:26px;height:26px;object-fit:contain}
+button:focus-visible{outline:2px solid #e4b84e;outline-offset:2px}
+@media(max-width:380px){.resources{gap:6px;font-size:11px}.equipment{grid-template-columns:repeat(4,minmax(0,1fr))}.screen-title{font-size:15px}}
+
 </style></head>
 <body><div class="app">
 <header class="top">
@@ -72,4 +80,5 @@ $('hunt').addEventListener('click',()=>{$('huntlog').textContent='Ты одол�
 $('upgrade').addEventListener('click',()=>upgrade(120));$('upgrade2').addEventListener('click',()=>upgrade(90));
 function upgrade(cost){if(state.silver<cost){alert('Недостаточно серебра');return}state.silver-=cost;state.power+=12;$('battlelog').textContent='Экипировка улучшена. Мощь героя увеличилась.';sync()}
 sync();
-</script></body></html>
+</script><script src="game.js"></script>
+</body></html>
