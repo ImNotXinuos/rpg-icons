@@ -16,7 +16,7 @@ async function request(path,method="GET",body){
   return data;
 }
 function apply(s){
-  if(!s||!window.state)return;
+  if(!s)return;
   state.silver=s.silver;state.gold=s.gold;state.energy=s.energy;state.xp=s.xp;state.level=s.level;state.power=s.power;state.wins=s.wins;state.upgrades=s.upgrades;state.chapter=s.chapter;
   state.materials=s.materials||{};
   state.inventory=(s.inventory||[]).map(x=>({...x,desc:x.desc||("+"+x.power_bonus+" к мощи")}));
@@ -64,7 +64,7 @@ async function act(path,body){
 window.titansOnline={ensureSession,act,refresh:async()=>{await ensureSession();apply(await request("/api/state"));}};
 function stop(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
 function showError(err){alert(err.message||"Не удалось выполнить действие");}
-document.addEventListener("click",async e=>{
+window.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
   let task=null;
   if(b.id==="attack")task=()=>act("/api/battle",{battle_type:"arena",opponent_code:"dark_wanderer",opponent_power:1180});
@@ -77,7 +77,7 @@ document.addEventListener("click",async e=>{
   else if(b.id==="upgrade"||b.id==="upgrade2")task=()=>act("/api/forge/upgrade");
   else if(b.id==="claim-daily")task=async()=>{const r=await act("/api/daily/claim");b.disabled=true;b.textContent="Получено";const status=$("daily-status");if(status)status.textContent=r.message;};
   else if(b.dataset.reward)task=()=>act("/api/quests/"+encodeURIComponent(b.dataset.reward)+"/claim");
-  else if(b.dataset.equip!==undefined){const it=window.state?.inventory?.[Number(b.dataset.equip)];if(it?.id)task=()=>act("/api/inventory/equip",{inventory_id:it.id});}
+  else if(b.dataset.equip!==undefined){const it=state?.inventory?.[Number(b.dataset.equip)];if(it?.id)task=()=>act("/api/inventory/equip",{inventory_id:it.id});}
   else if(b.closest("#shop .listrow")&&b.dataset.newshop){
     const row=b.closest("#shop .listrow"),rows=[...document.querySelectorAll("#shop .listrow")],idx=rows.indexOf(row);
     const codes=["watcher_helm","mercenary_blade","bastion_shield"];
