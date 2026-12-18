@@ -41,6 +41,24 @@
   tickEnergy();setInterval(tickEnergy,30000);
   const caveOriginal=$("mine").onclick;
   $("mine").addEventListener("click",()=>{state.materials.herb++;state.materials.bone++;saveGame();});
+
+  const assetRoot="https://raw.githubusercontent.com/ImNotXinuos/rpg-icons/main/icons/func/";
+  const setIcon=(node,path)=>{if(!node)return;node.innerHTML='<img loading="lazy" src="'+assetRoot+path+'.png" alt="">';};
+  const labRows=document.querySelectorAll("#lab .listrow");
+  setIcon(labRows[0]?.querySelector(".itemicon"),"item,res/HealthPotion");
+  setIcon(labRows[1]?.querySelector(".itemicon"),"item,res/BurningOilFlask");
+  labRows.forEach((row,i)=>{const b=row.querySelector("button");if(!b)return;b.textContent="Использовать";b.onclick=()=>{const cost= i===0?80:120;if(state.silver<cost){alert("Не хватает серебра на эликсир.");return;}state.silver-=cost;if(i===0){state.inventory.push("Эликсир жизни");alert("Эликсир жизни использован. Запас здоровья восстановлен.");}else{state.power+=8;state.inventory.push("Эликсир силы");alert("Сила героя увеличена на 8.");}sync();};});
+  const shopIcons=document.querySelectorAll("#shop .itemicon");
+  setIcon(shopIcons[1],"equipment/Broadsword");setIcon(shopIcons[2],"equipment/RoundShield");
+  const sageRows=document.querySelectorAll("#sage .menu button");
+  ["system/QuestLog","system/Codex","system/Loot","system/Inspect"].forEach((p,i)=>{const m=sageRows[i]?.querySelector(".mi");if(m)setIcon(m,p);});
+  document.querySelectorAll("#forge .tabs button,#shop .tabs button").forEach(btn=>btn.addEventListener("click",()=>{btn.parentElement.querySelectorAll("button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");}));
+  document.querySelectorAll("#league .listrow button").forEach((btn,i)=>btn.addEventListener("click",()=>{if(state.energy<1){alert("Недостаточно энергии.");return;}state.energy--;state.silver+=60+i*20;state.xp+=50;state.wins++;state.quests.arena=Math.min(3,state.quests.arena+1);sync();btn.textContent="Победа";btn.disabled=true;}));
+  const clanButtons=document.querySelectorAll("#clan .card button");
+  clanButtons.forEach((btn,i)=>btn.addEventListener("click",()=>alert(i===0?"Список кланов будет доступен после подключения серверной части.":"Создание клана появится в следующем этапе развития проекта.")));
+  const eventRows=document.querySelectorAll("#events .listrow");
+  eventRows.forEach((row,i)=>{row.tabIndex=0;row.style.cursor="pointer";row.title="Нажми, чтобы посмотреть событие";row.addEventListener("click",()=>{const messages=["Событие «Долина бессмертных»: командный бой с монстрами. Подготовка к запуску.","Рейд на Короля бессмертных: общий урон игроков и награды за вклад.","Клановый турнир: сражения между кланами.","Древние алтари: временные точки контроля и награды."];alert(messages[i]);});});
+
   const baseFooter=document.querySelector(".bottom");if(baseFooter)baseFooter.textContent="Хроники титанов · сохранение прогресса на этом устройстве";
   const oldSyncRef=sync;sync();renderInventory();
 })();
