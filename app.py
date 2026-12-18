@@ -19,12 +19,12 @@ pool: Optional[asyncpg.Pool] = None
 app = FastAPI(title="Titans RPG API", version="1.0.0")
 
 CATALOG = {
-    "watcher_helm": ("Шлем дозорного", "helmet", 450, 18, "equipment/EnclosedHelmet"),
-    "mercenary_blade": ("Клинок наёмника", "weapon", 620, 24, "equipment/Broadsword"),
-    "bastion_shield": ("Щит бастиона", "shield", 540, 20, "equipment/RoundShield"),
-    "heavy_boots": ("Тяжёлые сапоги", "boots", 390, 12, "equipment/HeavyBoots"),
-    "bone_gauntlets": ("Костяные перчатки", "gloves", 420, 14, "equipment/BoneScaleGauntlets"),
-    "blood_ring": ("Кольцо крови", "ring", 700, 22, "equipment/GemstoneRing"),
+    "watcher_helm": ("Шлем дозорного", "helmet", 450, 18, "armor/cell_r6_c6"),
+    "mercenary_blade": ("Клинок наёмника", "weapon", 620, 24, "swords/cell_r1_c3"),
+    "bastion_shield": ("Щит бастиона", "shield", 540, 20, "ui icons/cell_r3_c10"),
+    "heavy_boots": ("Тяжёлые сапоги", "boots", 390, 12, "armor/cell_r7_c3"),
+    "bone_gauntlets": ("Костяные перчатки", "gloves", 420, 14, "armor/cell_r9_c3"),
+    "blood_ring": ("Кольцо крови", "ring", 700, 22, "amulets/cell_r14_c4"),
 }
 MATERIALS = {"ore": "Железная руда", "crystal": "Кристалл крови", "herb": "Лечебные травы", "bone": "Костные осколки"}
 QUESTS = {"arena": (3, 120), "mine": (2, 2), "hunt": (2, 100)}
