@@ -46,11 +46,11 @@ energyTick();setInterval(energyTick,30000);shop();league();refresh();
 
 const paperSlots=[["helmet","Шлем","armor/cell_r6_c6"],["armor","Мантия / броня","armor/cell_r9_c3"],["legs","Поножи","armor/cell_r7_c3"],["weapon","Оружие","swords/icon_ironblade"],["shield","Щит","ui icons/icon_equipment"],["boots","Обувь","armor/cell_r7_c3"],["gloves","Перчатки","armor/cell_r9_c3"],["amulet","Амулет","amulets/cell_r14_c3"],["ring","Кольцо","amulets/cell_r14_c4"]];
 const paperLayerMap={
-  voidwalker_hood:{slot:"helmet",src:"assets/equipment-layers/voidwalker_hood.png",z:60},
-  voidwalker_mantie:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantle.png",z:40},
-  voidwalker_mantle:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantle.png",z:40},
-  voidwalker_leggings:{slot:"legs",src:"assets/equipment-layers/voidwalker_leggings.png",z:20},
-  voidwalker_boots:{slot:"boots",src:"assets/equipment-layers/voidwalker_boots.png",z:25}
+  voidwalker_hood:{slot:"helmet",src:"assets/equipment-layers/voidwalker_hood.png",z:50,rect:[0,0,100,54]},
+  voidwalker_mantie:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantle.png",z:35,rect:[0,17,100,58]},
+  voidwalker_mantle:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantle.png",z:35,rect:[0,17,100,58]},
+  voidwalker_leggings:{slot:"legs",src:"assets/equipment-layers/voidwalker_leggings.png",z:25,rect:[8,48,84,38]},
+  voidwalker_boots:{slot:"boots",src:"assets/equipment-layers/voidwalker_boots.png",z:20,rect:[8,76,84,24]}
 };
 function paperName(value){return typeof value==="string"?value:(value?.name||"");}
 function paperItem(slot,name){return s.inventory.find(x=>x&&x.slot===slot&&paperName(x)===name)||s.inventory.find(x=>x&&x.slot===slot&&x.equipped)||s.inventory.find(x=>x&&paperName(x)===name)||null;}
@@ -96,7 +96,7 @@ function renderPaperdoll(){
    const item=paperItem(key,name);
    const src=iconFor(key,item,fallback);
    const hasLayer=!!paperLayerFor(item);
-   const layerState=hasLayer?"PNG не добавлен":"Надето";
+   const layerState=hasLayer?"Слой экипировки":"Надето";
    return '<div class="paper-slot">'+(src?'<img loading="lazy" src="'+src+'" alt="">':'<span class="paper-slot-empty">◇</span>')+'<div class="meta"><b>'+label+'</b><small>'+ (name||"Пусто") +'</small></div><span class="pill paper-layer-status" '+(hasLayer?'data-layer-code="'+String(item?.code||"")+'"':'')+'>'+(name?layerState:"—")+'</span></div>';
  }).join("");
  slots.innerHTML=rows;
