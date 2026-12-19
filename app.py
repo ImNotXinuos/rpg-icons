@@ -305,3 +305,4 @@ async def root_files(filename: str):
 
 app.mount("/icons", StaticFiles(directory=ROOT/"icons"), name="icons")
 app.mount("/data", StaticFiles(directory=ROOT/"data"), name="data")
+app.mount("/assets", StaticFiles(directory=ROOT/"assets"), name="assets")
