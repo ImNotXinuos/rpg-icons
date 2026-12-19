@@ -67,6 +67,7 @@ window.addEventListener("click",async e=>{
   else if(b.id==="claim-daily")task=async()=>{const r=await act("/api/daily/claim");b.disabled=true;b.textContent="Получено";const status=$("daily-status");if(status)status.textContent=r.message;};
   else if(b.dataset.reward)task=()=>act("/api/quests/"+encodeURIComponent(b.dataset.reward)+"/claim");
   else if(b.dataset.equip!==undefined){const it=state?.inventory?.[Number(b.dataset.equip)];if(it?.id)task=()=>act("/api/inventory/equip",{inventory_id:it.id});}
+  else if(b.dataset.buy)task=()=>act("/api/shop/buy",{item_code:b.dataset.buy});
   else if(b.closest("#shop .listrow")&&b.closest("#shop .listrow").dataset.newshop){
     const row=b.closest("#shop .listrow"),rows=[...document.querySelectorAll("#shop .listrow")],idx=rows.indexOf(row);
     const codes=["watcher_helm","mercenary_blade","bastion_shield"];
