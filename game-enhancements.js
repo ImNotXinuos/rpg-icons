@@ -90,7 +90,20 @@ function renderPaperdoll(){
  });
  const activeLayers=equippedItems.map(item=>({item,layer:paperLayerFor(item)})).filter(x=>x.layer);
  if(character){
-   character.classList.toggle("is-voidwalker",equippedItems.some(item=>String(item.code||"").startsWith("voidwalker_")));
+   const voidwalker=equippedItems.some(item=>String(item.code||"").startsWith("voidwalker_"));
+   character.classList.toggle("is-voidwalker",voidwalker);
+   // Use a real image element instead of CSS background sprites: this makes missing
+   // character artwork detectable and avoids background-position/cache rendering issues.
+   let baseImage=character.querySelector(".paperdoll-base-image");
+   if(!baseImage){
+     baseImage=document.createElement("img");
+     baseImage.className="paperdoll-base-image";
+     baseImage.alt="";
+     baseImage.draggable=false;
+     baseImage.src="/assets/characters/hero_states.webp";
+     baseImage.addEventListener("error",()=>{character.dataset.baseImageError="1";console.error("Не загрузился спрайт персонажа: /assets/characters/hero_states.webp");},{once:true});
+     character.prepend(baseImage);
+   }
    character.querySelectorAll(".paperdoll-layer").forEach(node=>node.remove());
    activeLayers.sort((a,b)=>a.layer.z-b.layer.z).forEach(({item,layer})=>{
      const img=document.createElement("img");
