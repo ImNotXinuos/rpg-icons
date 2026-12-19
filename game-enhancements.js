@@ -62,7 +62,7 @@ const paperLayerMap={
   voidwalker_mantie:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantle.png",z:30,rect:[0,17,100,56]},
   voidwalker_mantle:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantle.png",z:30,rect:[0,17,100,56]},
   voidwalker_leggings:{slot:"legs",src:"assets/equipment-layers/voidwalker_leggings.png",z:20,rect:[12,48,76,39]},
-  voidwalker_boots:{slot:"boots",src:"assets/equipment-layers/voidwalker_boots.png",z:10,rect:[20,75,60,25]}
+  // The leggings artwork already includes the matching boots; do not stack a second boot layer.
 };
 function paperName(value){return typeof value==="string"?value:(value?.name||"");}
 function paperItem(slot,name){const inv=Array.isArray(s.inventory)?s.inventory:[];return inv.find(x=>x&&x.slot===slot&&x.equipped===true)||inv.find(x=>x&&x.slot===slot&&paperName(x)===name)||inv.find(x=>x&&paperName(x)===name)||null;}
@@ -98,8 +98,12 @@ function renderPaperdoll(){
      baseImage.className="paperdoll-base-image";
      baseImage.alt="";
      baseImage.draggable=false;
-     baseImage.src="/assets/characters/hero_states.webp";
+     baseImage.width=420;
+     baseImage.height=280;
+     baseImage.style.cssText="position:absolute!important;display:block!important;visibility:visible!important;opacity:1!important;left:0!important;top:0!important;width:200%!important;height:100%!important;max-width:none!important;object-fit:fill!important;z-index:0!important;pointer-events:none!important;user-select:none!important";
+     baseImage.addEventListener("load",()=>{character.dataset.baseImageLoaded="1";character.dataset.baseImageError="";},{once:true});
      baseImage.addEventListener("error",()=>{character.dataset.baseImageError="1";console.error("Не загрузился спрайт персонажа: /assets/characters/hero_states.webp");},{once:true});
+     baseImage.src="/assets/characters/hero_states.webp?v=20261219-7";
      character.prepend(baseImage);
    }
    character.querySelectorAll(".paperdoll-layer").forEach(node=>node.remove());
