@@ -75,7 +75,7 @@ function paperLayerFor(item){
 }
 function renderPaperdoll(){
  const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped"),character=$("paperdoll-base");
- if(!slots||!equipped)return;
+ // Keep the character sprite independent from the optional equipment list containers.
  const iconFor=(slot,item,fallback)=>{const p=item?.icon||fallback;return p?(p.startsWith("/")||p.startsWith("./")?p:asset+encodeURI(p)+(p.endsWith(".png")?"":".png")):"";};
  const inventory=Array.isArray(s.inventory)?s.inventory:[];
  const equippedMap=s.equipped&&typeof s.equipped==="object"?s.equipped:{};
@@ -164,6 +164,7 @@ function renderPaperdoll(){
    character.setAttribute("aria-label",activeLayers.length?"Персонаж с надетыми визуальными слоями":"Базовый вид персонажа; визуальные слои предметов ещё не подготовлены");
  }
  const badge=$("paperdoll-name");if(badge)badge.textContent=s.nickname||"Воитель";
+ if(!slots||!equipped)return;
  const rows=paperSlots.map(([key,label,fallback])=>{
    const item=paperItem(key,s.equipped[key]||"");
    const name=item?paperName(item):paperName(s.equipped[key]);
