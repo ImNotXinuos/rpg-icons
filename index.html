@@ -205,6 +205,10 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 .topbar [data-go="home"]{cursor:pointer}
 
 
+/* Independent paper-doll layers: every garment uses the exact same transparent canvas as the base sprite. */
+#paperdoll-base{isolation:isolate;overflow:visible}
+#paperdoll-base .paperdoll-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 3px #0008)}
+
 /* Paper-doll equipment panel */
 .paperdoll-card{display:grid;grid-template-columns:minmax(150px, .9fr) minmax(0,1.1fr);gap:14px;align-items:center;padding:12px!important}
 .paperdoll-stage{position:relative;min-height:290px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #554b39;border-radius:8px;background:radial-gradient(ellipse at 50% 38%,#473b2c 0,#211d19 48%,#11100f 100%)}
