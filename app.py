@@ -71,6 +71,22 @@ async def startup():
     pool = await asyncpg.create_pool(DATABASE_URL, min_size=1, max_size=5, command_timeout=15, ssl="require")
     async with pool.acquire() as conn:
         await conn.execute("SELECT 1")
+        # Extend the live catalog to support body armor and leg armor slots.
+        await conn.execute("ALTER TABLE item_catalog DROP CONSTRAINT IF EXISTS item_catalog_slot_check")
+        await conn.execute("""
+          ALTER TABLE item_catalog ADD CONSTRAINT item_catalog_slot_check
+          CHECK(slot IN ('weapon','helmet','armor','legs','shield','boots','gloves','amulet','ring'))
+        """)
+        await conn.executemany("""
+          INSERT INTO item_catalog(code,title,slot,price,power_bonus,icon_path,rarity)
+          VALUES($1,$2,$3,$4,$5,$6,$7)
+          ON CONFLICT(code) DO UPDATE SET title=EXCLUDED.title,slot=EXCLUDED.slot,
+            price=EXCLUDED.price,power_bonus=EXCLUDED.power_bonus,icon_path=EXCLUDED.icon_path,
+            rarity=EXCLUDED.rarity
+        """, [
+          (code, item[0], item[1], item[2], item[3], item[4], "epic")
+          for code,item in CATALOG.items() if code.startswith("voidwalker_")
+        ])
 
 @app.on_event("shutdown")
 async def shutdown():
