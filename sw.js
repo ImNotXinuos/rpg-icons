@@ -1,4 +1,4 @@
-const CACHE="titans-rpg-shell-v12";
+const CACHE="titans-rpg-tiwar-v13";
 const SHELL=["./","./index.html","./game.js","./game-enhancements.js","./api-client.js","./data/game-config.json","./manifest.webmanifest"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
