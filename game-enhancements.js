@@ -102,8 +102,56 @@ function renderPaperdoll(){
      baseImage.height=280;
      baseImage.style.cssText="position:absolute!important;display:block!important;visibility:visible!important;opacity:1!important;left:0!important;top:0!important;width:200%!important;height:100%!important;max-width:none!important;object-fit:fill!important;z-index:0!important;pointer-events:none!important;user-select:none!important";
      baseImage.addEventListener("load",()=>{character.dataset.baseImageLoaded="1";character.dataset.baseImageError="";},{once:true});
-     baseImage.addEventListener("error",()=>{character.dataset.baseImageError="1";console.error("Не загрузился спрайт персонажа: /assets/characters/hero_states.webp");},{once:true});
-     baseImage.src="/assets/characters/hero_states.webp?v=20261219-7";
+     baseImage.addEventListener("error",()=>{
+       character.dataset.baseImageError="1";
+       console.error("Не загрузился спрайт персонажа: /assets/characters/hero_states.webp — включён встроенный резервный персонаж");
+       const armorSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="384" height="256" viewBox="0 0 384 256">
+       <defs>
+        <linearGradient id="steel" x2="1" y2="1"><stop stop-color="#e0d4b8"/><stop offset=".45" stop-color="#766f68"/><stop offset="1" stop-color="#25272d"/></linearGradient>
+        <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#604b7b"/><stop offset="1" stop-color="#211a30"/></linearGradient>
+        <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f4d98d"/><stop offset="1" stop-color="#805c2b"/></linearGradient>
+       </defs>
+       <g stroke="#17171b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="translate(0 0)">
+         <path fill="#29232d" d="M75 92 57 126 67 179 82 188 110 188 125 179 135 126 117 92Z"/>
+         <path fill="url(#steel)" d="m75 83 21-12 21 12 12 34-15 28H78l-15-28Z"/>
+         <path fill="url(#gold)" d="m96 75 7 28-7 14-7-14Z"/>
+         <path fill="url(#steel)" d="m72 89-22 8-14 32 18 13 24-28Zm48 0 22 8 14 32-18 13-24-28Z"/>
+         <path fill="#34313a" d="m82 137 14 9 14-9 10 39-10 34H82l-10-34Z"/>
+         <path fill="url(#steel)" d="m82 139 14 8 14-8 7 34-21 13-21-13Z"/>
+         <path fill="url(#cloth)" d="m78 180 18 8 18-8 9 50-27 13-27-13Z"/>
+         <path fill="url(#steel)" d="m70 220 20 5-2 23H63Zm32 5 20-5 7 28h-25Z"/>
+         <path fill="url(#steel)" d="m77 39 7-20 12-9 12 9 7 20-7 32H84Z"/>
+         <path fill="#c6b99f" d="m82 42 14-8 14 8-4 22-10 9-10-9Z"/>
+         <path fill="url(#steel)" d="m75 42 21-31 21 31-8-4-13 8-13-8Z"/>
+         <path fill="url(#gold)" d="m96 12 0-9 5 11Z"/>
+         <path fill="#3c3545" d="m84 54 12 4 12-4-4 12-8 7-8-7Z"/>
+         <path fill="url(#steel)" d="m55 126-9 38 9 9 13-8-3-31Zm82 0 9 38-9 9-13-8 3-31Z"/>
+         <path fill="url(#steel)" d="m42 165-4 29 13 7 9-29Zm108 0 4 29-13 7-9-29Z"/>
+         <path fill="url(#gold)" d="M86 147h20v7H86Z"/>
+        </g>
+        <g transform="translate(192 0)">
+         <path fill="#171522" d="M75 92 57 126 67 179 82 188 110 188 125 179 135 126 117 92Z"/>
+         <path fill="url(#cloth)" d="m75 83 21-12 21 12 12 34-15 28H78l-15-28Z"/>
+         <path fill="url(#gold)" d="m96 75 7 28-7 14-7-14Z"/>
+         <path fill="#342b48" d="m72 89-22 8-14 32 18 13 24-28Zm48 0 22 8 14 32-18 13-24-28Z"/>
+         <path fill="#29243a" d="m82 137 14 9 14-9 10 39-10 34H82l-10-34Z"/>
+         <path fill="url(#steel)" d="m82 139 14 8 14-8 7 34-21 13-21-13Z"/>
+         <path fill="#211a30" d="m78 180 18 8 18-8 9 50-27 13-27-13Z"/>
+         <path fill="url(#steel)" d="m70 220 20 5-2 23H63Zm32 5 20-5 7 28h-25Z"/>
+         <path fill="#2b253a" d="m77 39 7-20 12-9 12 9 7 20-7 32H84Z"/>
+         <path fill="#c6b99f" d="m82 42 14-8 14 8-4 22-10 9-10-9Z"/>
+         <path fill="url(#steel)" d="m75 42 21-31 21 31-8-4-13 8-13-8Z"/>
+         <path fill="url(#gold)" d="m96 12 0-9 5 11Z"/>
+         <path fill="#211a30" d="m84 54 12 4 12-4-4 12-8 7-8-7Z"/>
+         <path fill="url(#steel)" d="m55 126-9 38 9 9 13-8-3-31Zm82 0 9 38-9 9-13-8 3-31Z"/>
+         <path fill="url(#steel)" d="m42 165-4 29 13 7 9-29Zm108 0 4 29-13 7-9-29Z"/>
+         <path fill="url(#gold)" d="M86 147h20v7H86Z"/>
+        </g>
+       </g></svg>`;
+       baseImage.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(armorSvg);
+     },{once:true});
+     baseImage.src="/assets/characters/hero_states.webp?v=20261219-8";
      character.prepend(baseImage);
    }
    character.querySelectorAll(".paperdoll-layer").forEach(node=>node.remove());
