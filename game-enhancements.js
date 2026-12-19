@@ -75,6 +75,11 @@ function renderPaperdoll(){
      img.draggable=false;
      img.dataset.itemCode=item.code;
      img.style.zIndex=String(layer.z);
+     const [left,top,width,height]=layer.rect||[0,0,100,100];
+     img.style.inset="auto";
+     img.style.left=left+"%";img.style.top=top+"%";
+     img.style.width=width+"%";img.style.height=height+"%";
+     img.style.objectFit="fill";
      img.src="/"+layer.src;
      img.addEventListener("load",()=>{
        const badge=slots.querySelector('[data-layer-code="'+CSS.escape(String(item.code||""))+'"]');
