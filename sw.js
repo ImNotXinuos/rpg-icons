@@ -1,5 +1,5 @@
-const CACHE="titans-rpg-tiwar-v22";
-const SHELL=["./","./index.html","./game.js","./game-enhancements.js","./api-client.js","./data/game-config.json","./manifest.webmanifest","./assets/characters/hero_states.webp"];
+const CACHE="titans-rpg-tiwar-v23";
+const SHELL=["./","./index.html","./game.js","./game-enhancements.js","./api-client.js","./data/game-config.json","./manifest.webmanifest","./assets/characters/hero_states.webp","./assets/equipment-layers/manifest.json"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
