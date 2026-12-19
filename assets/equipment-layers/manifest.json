@@ -1,0 +1,35 @@
+{
+  "format": "paperdoll-layer-v1",
+  "canvas": {
+    "width": 210,
+    "height": 280,
+    "background": "transparent"
+  },
+  "alignment": "Every layer must use the exact same canvas and character anchor as assets/characters/hero_states.webp left-hand/base frame.",
+  "layers": [
+    {
+      "code": "voidwalker_leggings",
+      "slot": "legs",
+      "file": "voidwalker_leggings.png",
+      "z": 20
+    },
+    {
+      "code": "voidwalker_boots",
+      "slot": "boots",
+      "file": "voidwalker_boots.png",
+      "z": 25
+    },
+    {
+      "code": "voidwalker_mantie",
+      "slot": "armor",
+      "file": "voidwalker_mantie.png",
+      "z": 40
+    },
+    {
+      "code": "voidwalker_hood",
+      "slot": "helmet",
+      "file": "voidwalker_hood.png",
+      "z": 60
+    }
+  ]
+}
