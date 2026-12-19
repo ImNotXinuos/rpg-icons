@@ -47,8 +47,8 @@ energyTick();setInterval(energyTick,30000);shop();league();refresh();
 const paperSlots=[["helmet","Шлем","armor/cell_r6_c6"],["armor","Мантия / броня","armor/cell_r9_c3"],["legs","Поножи","armor/cell_r7_c3"],["weapon","Оружие","swords/icon_ironblade"],["shield","Щит","ui icons/icon_equipment"],["boots","Обувь","armor/cell_r7_c3"],["gloves","Перчатки","armor/cell_r9_c3"],["amulet","Амулет","amulets/cell_r14_c3"],["ring","Кольцо","amulets/cell_r14_c4"]];
 const paperLayerMap={
   voidwalker_hood:{slot:"helmet",src:"assets/equipment-layers/voidwalker_hood.png",z:60},
-  voidwalker_mantie:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantie.png",z:40},
-  voidwalker_mantle:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantie.png",z:40},
+  voidwalker_mantie:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantle.png",z:40},
+  voidwalker_mantle:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantle.png",z:40},
   voidwalker_leggings:{slot:"legs",src:"assets/equipment-layers/voidwalker_leggings.png",z:20},
   voidwalker_boots:{slot:"boots",src:"assets/equipment-layers/voidwalker_boots.png",z:25}
 };
