@@ -1,35 +1,43 @@
 {
   "format": "paperdoll-layer-v1",
-  "canvas": {
-    "width": 210,
-    "height": 280,
-    "background": "transparent"
-  },
-  "alignment": "Every layer must use the exact same canvas and character anchor as assets/characters/hero_states.webp left-hand/base frame.",
+  "source": "Фиолетовый комплект доспехов мага Бездны.png",
+  "note": "Transparent cutouts extracted from 2x2 sheet. These are isolated item images, not yet body-aligned paper-doll layers. Align each to the base character canvas before enabling in-game overlay.",
   "layers": [
     {
+      "code": "voidwalker_hood",
+      "file": "voidwalker_hood.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "requires_body_alignment": true
+    },
+    {
+      "code": "voidwalker_mantle",
+      "file": "voidwalker_mantle.png",
+      "canvas": [
+        512,
+        512
+      ],
+      "requires_body_alignment": true
+    },
+    {
       "code": "voidwalker_leggings",
-      "slot": "legs",
       "file": "voidwalker_leggings.png",
-      "z": 20
+      "canvas": [
+        512,
+        512
+      ],
+      "requires_body_alignment": true
     },
     {
       "code": "voidwalker_boots",
-      "slot": "boots",
       "file": "voidwalker_boots.png",
-      "z": 25
-    },
-    {
-      "code": "voidwalker_mantie",
-      "slot": "armor",
-      "file": "voidwalker_mantle.png",
-      "z": 40
-    },
-    {
-      "code": "voidwalker_hood",
-      "slot": "helmet",
-      "file": "voidwalker_hood.png",
-      "z": 60
+      "canvas": [
+        512,
+        512
+      ],
+      "requires_body_alignment": true
     }
   ]
 }
