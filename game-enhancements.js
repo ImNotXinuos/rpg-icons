@@ -53,7 +53,7 @@ const paperLayerMap={
   voidwalker_boots:{slot:"boots",src:"assets/equipment-layers/voidwalker_boots.png",z:25}
 };
 function paperName(value){return typeof value==="string"?value:(value?.name||"");}
-function paperItem(slot,name){return s.inventory.find(x=>x&&x.equipped&&x.slot===slot)||s.inventory.find(x=>x&&x.slot===slot&&paperName(x)===name)||s.inventory.find(x=>x&&paperName(x)===name)||null;}
+function paperItem(slot,name){return s.inventory.find(x=>x&&x.slot===slot&&paperName(x)===name)||s.inventory.find(x=>x&&x.slot===slot&&x.equipped)||s.inventory.find(x=>x&&paperName(x)===name)||null;}
 function paperLayerFor(item){
  if(!item)return null;
  const code=String(item.code||"").toLowerCase();
@@ -63,7 +63,7 @@ function renderPaperdoll(){
  const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped"),character=$("paperdoll-base");
  if(!slots||!equipped)return;
  const iconFor=(slot,item,fallback)=>{const p=item?.icon||fallback;return p?(p.startsWith("/")||p.startsWith("./")?p:asset+encodeURI(p)+(p.endsWith(".png")?"":".png")):"";};
- const equippedItems=s.inventory.filter(x=>x&&x.equipped);
+ const equippedItems=paperSlots.map(([slot])=>{const value=s.equipped[slot];return value&&typeof value==="object"?value:paperItem(slot,paperName(value));}).filter(Boolean);
  const activeLayers=equippedItems.map(item=>({item,layer:paperLayerFor(item)})).filter(x=>x.layer);
  if(character){
    character.classList.remove("is-voidwalker");
