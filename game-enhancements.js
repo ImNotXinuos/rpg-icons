@@ -77,10 +77,20 @@ function renderPaperdoll(){
  const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped"),character=$("paperdoll-base");
  if(!slots||!equipped)return;
  const iconFor=(slot,item,fallback)=>{const p=item?.icon||fallback;return p?(p.startsWith("/")||p.startsWith("./")?p:asset+encodeURI(p)+(p.endsWith(".png")?"":".png")):"";};
- const equippedItems=(Array.isArray(s.inventory)?s.inventory:[]).filter(item=>item&&item.equipped===true);
+ const inventory=Array.isArray(s.inventory)?s.inventory:[];
+ const equippedMap=s.equipped&&typeof s.equipped==="object"?s.equipped:{};
+ const norm=v=>String(v??"").trim().toLowerCase();
+ // The server exposes both inventory[].equipped and an equipped slot->item-name map.
+ // Use either source so the paper-doll does not disappear when one is stale/missing.
+ const equippedItems=inventory.filter(item=>{
+   if(!item)return false;
+   if(item.equipped===true)return true;
+   const worn=equippedMap[item.slot];
+   return !!worn && [item.name,item.code,String(item.id??"")].some(v=>norm(v)===norm(worn));
+ });
  const activeLayers=equippedItems.map(item=>({item,layer:paperLayerFor(item)})).filter(x=>x.layer);
  if(character){
-   character.classList.remove("is-voidwalker");
+   character.classList.toggle("is-voidwalker",equippedItems.some(item=>String(item.code||"").startsWith("voidwalker_")));
    character.querySelectorAll(".paperdoll-layer").forEach(node=>node.remove());
    activeLayers.sort((a,b)=>a.layer.z-b.layer.z).forEach(({item,layer})=>{
      const img=document.createElement("img");
