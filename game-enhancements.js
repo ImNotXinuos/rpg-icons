@@ -45,19 +45,51 @@ function energyTick(){const now=Date.now();if(s.energy>=12){s.energy=12;s.lastEn
 energyTick();setInterval(energyTick,30000);shop();league();refresh();
 
 const paperSlots=[["helmet","Шлем","armor/cell_r6_c6"],["armor","Мантия / броня","armor/cell_r9_c3"],["legs","Поножи","armor/cell_r7_c3"],["weapon","Оружие","swords/icon_ironblade"],["shield","Щит","ui icons/icon_equipment"],["boots","Обувь","armor/cell_r7_c3"],["gloves","Перчатки","armor/cell_r9_c3"],["amulet","Амулет","amulets/cell_r14_c3"],["ring","Кольцо","amulets/cell_r14_c4"]];
+const paperLayerMap={
+  voidwalker_hood:{slot:"helmet",src:"assets/equipment-layers/voidwalker_hood.png",z:60},
+  voidwalker_mantie:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantie.png",z:40},
+  voidwalker_mantle:{slot:"armor",src:"assets/equipment-layers/voidwalker_mantie.png",z:40},
+  voidwalker_leggings:{slot:"legs",src:"assets/equipment-layers/voidwalker_leggings.png",z:20},
+  voidwalker_boots:{slot:"boots",src:"assets/equipment-layers/voidwalker_boots.png",z:25}
+};
 function paperName(value){return typeof value==="string"?value:(value?.name||"");}
 function paperItem(slot,name){return s.inventory.find(x=>x&&x.equipped&&x.slot===slot)||s.inventory.find(x=>x&&x.slot===slot&&paperName(x)===name)||s.inventory.find(x=>x&&paperName(x)===name)||null;}
+function paperLayerFor(item){
+ if(!item)return null;
+ const code=String(item.code||"").toLowerCase();
+ return paperLayerMap[code]||null;
+}
 function renderPaperdoll(){
- const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped");if(!slots||!equipped)return;
+ const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped"),character=$("paperdoll-base");
+ if(!slots||!equipped)return;
  const iconFor=(slot,item,fallback)=>{const p=item?.icon||fallback;return p?(p.startsWith("/")||p.startsWith("./")?p:asset+encodeURI(p)+(p.endsWith(".png")?"":".png")):"";};
  const equippedItems=s.inventory.filter(x=>x&&x.equipped);
- const tokens=[...equippedItems.flatMap(x=>[x.code,x.name,x.icon]),...Object.values(s.equipped||{})].map(v=>String(v||"").toLowerCase());
- const hasPart=(words)=>tokens.some(v=>v.includes("voidwalker")&&words.some(w=>v.includes(w)));
- const fullVoidwalker=hasPart(["mantle","mantie","cloak","robe"])&&hasPart(["hood","helmet"])&&hasPart(["legging","legs"])&&hasPart(["boots"]);
- const character=$("paperdoll-base");
- if(character){character.classList.toggle("is-voidwalker",fullVoidwalker);character.setAttribute("aria-label",fullVoidwalker?"Персонаж в полном комплекте Voidwalker":"Персонаж без полного комплекта Voidwalker");}
- const badge=$("paperdoll-name");if(badge)badge.textContent=(s.nickname||"Воитель")+(fullVoidwalker?" · Voidwalker":"");
- const rows=paperSlots.map(([key,label,fallback])=>{const value=s.equipped[key]||"";const name=paperName(value);const item=paperItem(key,name);const src=iconFor(key,item,fallback);return '<div class="paper-slot">'+(src?'<img loading="lazy" src="'+src+'" alt="">':'<span class="paper-slot-empty">◇</span>')+'<div class="meta"><b>'+label+'</b><small>'+ (name||"Пусто") +'</small></div><span class="pill">'+(name?"Надето":"—")+'</span></div>';}).join("");
+ const activeLayers=equippedItems.map(item=>({item,layer:paperLayerFor(item)})).filter(x=>x.layer);
+ if(character){
+   character.classList.remove("is-voidwalker");
+   character.querySelectorAll(".paperdoll-layer").forEach(node=>node.remove());
+   activeLayers.sort((a,b)=>a.layer.z-b.layer.z).forEach(({item,layer})=>{
+     const img=document.createElement("img");
+     img.className="paperdoll-layer";
+     img.alt="";
+     img.draggable=false;
+     img.dataset.itemCode=item.code;
+     img.style.zIndex=String(layer.z);
+     img.src="/"+layer.src;
+     img.addEventListener("error",()=>img.remove(),{once:true});
+     character.append(img);
+   });
+   character.setAttribute("aria-label",activeLayers.length?"Персонаж с надетыми визуальными слоями":"Базовый вид персонажа; визуальные слои предметов ещё не подготовлены");
+ }
+ const badge=$("paperdoll-name");if(badge)badge.textContent=s.nickname||"Воитель";
+ const rows=paperSlots.map(([key,label,fallback])=>{
+   const value=s.equipped[key]||"";
+   const name=paperName(value);
+   const item=paperItem(key,name);
+   const src=iconFor(key,item,fallback);
+   const hasLayer=!!paperLayerFor(item);
+   return '<div class="paper-slot">'+(src?'<img loading="lazy" src="'+src+'" alt="">':'<span class="paper-slot-empty">◇</span>')+'<div class="meta"><b>'+label+'</b><small>'+ (name||"Пусто") +'</small></div><span class="pill">'+(name?(hasLayer?"Слой":"Надето"):"—")+'</span></div>';
+ }).join("");
  slots.innerHTML=rows;
  const worn=paperSlots.filter(([key])=>s.equipped[key]).map(([key,label])=>'<div class="listrow"><div class="grow"><b>'+label+'</b><small class="muted">'+paperName(s.equipped[key])+'</small></div><span class="pill">Надето</span></div>').join("");
  equipped.innerHTML=worn||'<p class="muted">Пока нет надетых предметов.</p>';
