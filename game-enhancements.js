@@ -45,11 +45,7 @@ function energyTick(){const now=Date.now();if(s.energy>=12){s.energy=12;s.lastEn
 const paperSlots=[["helmet","Шлем","armor/cell_r6_c6"],["armor","Мантия / броня","armor/cell_r9_c3"],["legs","Поножи","armor/cell_r7_c3"],["weapon","Оружие","swords/icon_ironblade"],["shield","Щит","ui icons/icon_equipment"],["boots","Обувь","armor/cell_r7_c3"],["gloves","Перчатки","armor/cell_r9_c3"],["amulet","Амулет","amulets/cell_r14_c3"],["ring","Кольцо","amulets/cell_r14_c4"]];
 function paperName(value){return typeof value==="string"?value:(value?.name||"");}
 function renderPaperdoll(){
- const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped"),character=$("paperdoll-base");
- if(character&&!character.querySelector(".paperdoll-base-image")){
-  const img=document.createElement("img");img.className="paperdoll-base-image";img.alt="";img.draggable=false;
-  img.src="/assets/characters/hero_states.webp?v=20261219-9";character.append(img);
- }
+ const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped");
  const inventory=Array.isArray(s.inventory)?s.inventory:[],equippedMap=s.equipped&&typeof s.equipped==="object"?s.equipped:{};
  const norm=v=>String(v??"").trim().toLowerCase();
  const equippedItems=inventory.filter(item=>item&&(item.equipped===true||(equippedMap[item.slot]&&[item.name,item.code,String(item.id??"")].some(v=>norm(v)===norm(equippedMap[item.slot])))));
