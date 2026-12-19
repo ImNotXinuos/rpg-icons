@@ -76,7 +76,15 @@ function renderPaperdoll(){
      img.dataset.itemCode=item.code;
      img.style.zIndex=String(layer.z);
      img.src="/"+layer.src;
-     img.addEventListener("error",()=>img.remove(),{once:true});
+     img.addEventListener("load",()=>{
+       const badge=slots.querySelector('[data-layer-code="'+CSS.escape(String(item.code||""))+'"]');
+       if(badge)badge.textContent="Слой готов";
+     },{once:true});
+     img.addEventListener("error",()=>{
+       img.remove();
+       const badge=slots.querySelector('[data-layer-code="'+CSS.escape(String(item.code||""))+'"]');
+       if(badge)badge.textContent="PNG не загружен";
+     },{once:true});
      character.append(img);
    });
    character.setAttribute("aria-label",activeLayers.length?"Персонаж с надетыми визуальными слоями":"Базовый вид персонажа; визуальные слои предметов ещё не подготовлены");
@@ -88,7 +96,8 @@ function renderPaperdoll(){
    const item=paperItem(key,name);
    const src=iconFor(key,item,fallback);
    const hasLayer=!!paperLayerFor(item);
-   return '<div class="paper-slot">'+(src?'<img loading="lazy" src="'+src+'" alt="">':'<span class="paper-slot-empty">◇</span>')+'<div class="meta"><b>'+label+'</b><small>'+ (name||"Пусто") +'</small></div><span class="pill">'+(name?(hasLayer?"Слой":"Надето"):"—")+'</span></div>';
+   const layerState=hasLayer?"PNG не добавлен":"Надето";
+   return '<div class="paper-slot">'+(src?'<img loading="lazy" src="'+src+'" alt="">':'<span class="paper-slot-empty">◇</span>')+'<div class="meta"><b>'+label+'</b><small>'+ (name||"Пусто") +'</small></div><span class="pill paper-layer-status" '+(hasLayer?'data-layer-code="'+String(item?.code||"")+'"':'')+'>'+(name?layerState:"—")+'</span></div>';
  }).join("");
  slots.innerHTML=rows;
  const worn=paperSlots.filter(([key])=>s.equipped[key]).map(([key,label])=>'<div class="listrow"><div class="grow"><b>'+label+'</b><small class="muted">'+paperName(s.equipped[key])+'</small></div><span class="pill">Надето</span></div>').join("");
