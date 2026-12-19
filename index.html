@@ -71,9 +71,83 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}button:disabled{op
 @media(max-width:760px){body{padding:10px 0 20px}.app{width:min(100%,680px);border-left:0;border-right:0;box-shadow:0 8px 28px #0009}.topbar{grid-template-columns:1fr;gap:8px}.playerbar{justify-content:flex-start}.layout{display:flex;flex-direction:column;min-height:0}.sidebar{order:0;padding:7px 8px;border-right:0;border-bottom:1px solid #705936}.side-label,.side-foot{display:none}.menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.menu button{min-height:57px;flex-direction:column;justify-content:center;gap:2px;padding:4px 2px;text-align:center;font-size:10px;line-height:1.2}.sub{display:none}.content{min-height:0;padding:10px;background-attachment:scroll}.dashboard{grid-template-columns:1fr}.hero-banner{min-height:190px}.hero-copy{padding:17px}.hero-copy h1{font-size:22px}}
 @media(max-width:420px){body{padding-top:0}.topbar{grid-template-columns:1fr;padding:8px}.brandmark{width:42px;height:42px}.brand{font-size:15px;letter-spacing:.5px}.subtitle{font-size:8px;letter-spacing:.5px}.resource{min-width:64px;padding:4px 6px;font-size:12px}.menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.menu button{min-height:53px;font-size:9px}.content{padding:8px}.card{padding:9px}.equipment{gap:4px}.slot small{font-size:9px}.battle-art{gap:5px}.fighter{padding:8px;min-height:140px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Tiwar interface port: narrow centered mobile game frame, textured panels,
+   dotted menu rows and original Tiwar sprite buttons. Gameplay DOM/IDs stay intact. */
+:root{color-scheme:dark;--gold:#ffdf91;--edge:#5c5853;--ink:#212121;--muted:#999;--panel:#302e2e}
+html{background:#151515;scroll-behavior:auto}
+body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:#303030;color:#fff;font:14px/1.35 Verdana,Arial,sans-serif;text-shadow:#000 0 -1px 1px}
+.app{width:100%;max-width:550px;margin:0 auto;border:0;background:#212121 url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/bg.png") repeat;box-shadow:none;overflow:hidden}
+.topbar{min-height:0;padding:5px 7px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;background:#141111;border:0;border-bottom:1px solid #3e3d36;box-shadow:none;font-size:13px}
+.topbar>div:first-of-type{display:flex;align-items:center;gap:7px;min-width:0}
+.brandmark{width:34px;height:34px;object-fit:contain;filter:none}
+.brand{font: bold 14px Verdana,Arial,sans-serif;letter-spacing:0;color:#ff9;text-shadow:#000 0 -1px 1px}
+.subtitle{font:9px Verdana,Arial,sans-serif;letter-spacing:.3px;color:#aaa;text-transform:none;margin-top:1px}
+.playerbar{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.resource{min-width:0;padding:3px 5px;text-align:center;border:1px solid #3e3d36;background:#252525;box-shadow:none;color:#fc6;font-size:12px}
+.resource:after{font-size:8px;letter-spacing:0;color:#aaa}
+.layout{display:flex;flex-direction:column;min-height:0}
+.content{order:1;min-width:0;min-height:0;padding:7px 6px 9px;background:#212121 url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/bg.png") repeat; background-attachment:scroll}
+.sidebar{order:2;padding:0 6px 7px;background:#212121 url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/bg.png") repeat;border:0}
+.side-label,.side-foot{display:none}
+.menu{display:block;gap:0;border-top:2px solid #3e3d36;border-bottom:1px solid #141111;background:#212121}
+.menu button{width:100%;min-height:0;display:flex;align-items:center;gap:7px;padding:5px 6px;text-align:left;border:0;border-bottom:1px dotted #5c5853;background:transparent;box-shadow:none;color:#f4d06e;font:14px/1.35 Verdana,Arial,sans-serif;text-shadow:#000 0 -1px 1px;transition:background .12s}
+.menu button:last-child{border-bottom:0}
+.menu button:hover,.menu button:focus-visible{background:#323232;border-color:#5c5853;filter:none;outline:none}
+.mi{width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;background:transparent;border:0;box-shadow:none}
+.mi img{display:block;width:22px;height:22px;object-fit:contain}
+.sub{display:block;margin-left:auto;color:#999;font-size:10px}
+.screen-title{margin:0 0 7px;padding:5px;text-align:center;color:#ff9;font:bold 16px Verdana,Arial,sans-serif;text-shadow:#000 0 -1px 1px;border:0;background:#141111 url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/line.png") repeat-x left bottom}
+.hero-banner{min-height:0;margin:5px 0 7px;overflow:hidden;border:0;background:#141111;box-shadow:none}
+.hero-banner>img{position:relative;display:block;width:100%;height:auto;max-height:210px;object-fit:cover;opacity:1;z-index:0}
+.hero-banner:before{display:none}
+.hero-copy{max-width:none;padding:8px;background:#212121 url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/bg.png") repeat}
+.eyebrow{font-size:10px;color:#9c9;text-transform:none;letter-spacing:.4px}
+.hero-copy h1{margin:4px 0;color:#ff9;font:bold 16px Verdana,Arial,sans-serif;text-shadow:#000 0 -1px 1px}
+.hero-copy p{max-width:none;margin:4px 0;color:#ddd;font-size:12px;line-height:1.45}
+.hero-actions{gap:4px;margin-top:6px}
+.card{margin:0 0 7px;padding:7px 6px;background:#212121 url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/bg.png") repeat;border:0;border-top:1px solid #5c5853;border-bottom:1px solid #141111;box-shadow:none}
+.card h3{margin:0 0 6px;padding:4px;color:#ff9;font:bold 14px Verdana,Arial,sans-serif;border:0;border-bottom:1px solid #3e3d36}
+.card p{color:#ddd}
+.dashboard{grid-template-columns:1fr;gap:6px}
+.statgrid{gap:4px}
+.stat{padding:5px;background:#303030;border:1px solid #3e3d36;color:#ccc;font-size:11px}
+.stat b,.stat strong{margin-top:2px;color:#fc6;font-size:13px}
+.row{gap:6px}
+.btn,.btn.primary,.btn.ghost{position:relative;display:inline-block;min-height:24px;margin:3px 3px 3px 0;padding:5px 12px;color:#fff;text-decoration:none;text-align:center;font:12px/1.2 Verdana,Arial,sans-serif;font-weight:normal;text-shadow:none;border:0;border-radius:0;background:#40414a url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/block/bg-btn.png") repeat-x 0 0;box-shadow:none}
+.btn:before,.btn:after{content:"";position:absolute;top:0;width:4px;height:24px;background-image:url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/block/bg-btn.png");background-repeat:no-repeat;pointer-events:none}
+.btn:before{left:0;background-position:0 -26px}
+.btn:after{right:0;background-position:100% -52px}
+.btn.primary{color:#dfffbd;background-position:0 0}
+.btn.ghost{color:#ddd;background-color:#40414a}
+.progress{height:6px;margin:5px 0 3px;border:1px solid #000;background:#707070;padding:0}
+.progress span{background:#6c6;box-shadow:none}
+.listrow{gap:7px;padding:5px 1px;border-bottom:1px dotted #5c5853;background:none}
+.listrow:last-child{border:0}
+.itemicon{width:38px;height:38px;flex:0 0 38px;border:1px solid #3e3d36;background:#303030}
+.itemicon img{width:32px;height:32px}
+.tabs{gap:3px;margin:0 0 7px}
+.tabs button{padding:5px 7px;border:1px solid #3e3d36;background:#303030;color:#ddd;font-size:11px}
+.tabs button.active{border-color:#9c9;color:#9c9;background:#383838}
+.battle-art{gap:5px}
+.fighter{min-height:130px;padding:7px;background-color:#212121;border:1px solid #5c5853}
+.fighter:nth-child(2){background-color:#212121}
+.portrait{font-size:25px;margin-bottom:3px}
+.hero-portrait{width:76px;height:76px;margin:0 auto 6px;border:1px solid #5c5853;background:#303030}
+.hero-portrait img{width:66px;height:66px}
+.equipment{gap:4px;margin-top:8px}
+.slot{padding:5px 2px;background:#303030;border:1px solid #5c5853}
+.slot b{height:42px}
+.slot img{max-width:38px;max-height:38px}
+.slot small{font-size:9px;color:#ccc}
+.log{padding:7px;margin:7px 0;background:#303030;border:1px solid #3e3d36;color:#ddd;min-height:32px}
+.bottom{padding:7px;text-align:center;color:#999;background:#141111;border-top:1px solid #3e3d36;font-size:10px}
+@media(max-width:550px){body{padding:0 0 12px}.app{width:100%;border:0}.topbar{padding:5px 6px}.content{padding:6px 5px}.sidebar{padding:0 5px 6px}.hero-banner>img{max-height:180px}.dashboard{grid-template-columns:1fr}}
+@media(max-width:380px){.topbar{align-items:flex-start}.playerbar{width:100%;justify-content:space-between}.resource{flex:1}.equipment{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 </style></head>
 <body><div class="app">
-<header class="topbar"><div><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Земли древних · путь начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
+<header class="topbar head"><div><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Земли древних · путь начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
 <div class="layout"><aside class="sidebar"><div class="side-label">Мир и приключения</div><nav class="menu">
 <button data-go="home"><span class="mi"><img src="./icons/ui%20icons/icon_forest.png" alt=""></span>Главная</button>
 <button data-go="arena"><span class="mi"><img src="./icons/ui%20icons/icon_arena.png" alt=""></span>Арена</button>
