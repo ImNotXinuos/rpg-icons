@@ -183,6 +183,20 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 #hero .slot b{width:42px;height:42px;flex:0 0 42px}
 #hero .slot small{font-size:11px}
 @media(max-width:550px){.home-links button{padding:5px 4px}#home .dashboard{display:block}}
+
+/* Strict Tiwar home markup: real li/a menu rows, not flex buttons or dashboard tiles. */
+.tiwar-location{padding:6px 0 3px;text-align:center;margin:0}
+.tiwar-location img{display:block;width:98%;height:auto;max-height:190px;object-fit:cover;margin:0 auto}
+.tiwar-menu{display:block!important;margin:0!important;padding:0!important;background:#212121 url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/bg.png") repeat!important;border:0!important}
+.tiwar-menu li{list-style:none!important;display:block;margin:0!important;padding:0!important;border-bottom:1px dotted #5c5853!important}
+.tiwar-menu li:last-child{border-bottom:0!important}
+.tiwar-menu a{display:block!important;min-height:0!important;padding:5px!important;text-decoration:none!important;color:#f4d06e!important;font:14px/1.35 Verdana,Arial,sans-serif!important;text-align:left!important;background:transparent!important;box-shadow:none!important}
+.tiwar-menu a:hover{background:#323232!important}
+.tiwar-menu img{width:24px;height:24px;object-fit:contain;margin-right:5px;vertical-align:middle}
+.tiwar-player{padding:5px!important;margin:0!important;background:#212121 url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/bg.png") repeat!important;border:0!important}
+#home .hero-banner,#home .dashboard{display:none!important}
+#home .mini-line{height:0!important;margin:0!important;border:0!important;border-top:2px solid #3e3d36!important;background:none!important}
+
 </style></head>
 <body><div class="app">
 <header class="topbar head"><div><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Земли древних · путь начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
@@ -202,24 +216,29 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 </nav><div class="side-foot">Исследуй древние земли, собирай экипировку и становись сильнее.<br>Прогресс синхронизируется с сервером.</div></aside>
 <main class="content main">
 <section id="home" class="screen">
-<div class="hero-banner"><img src="./icons/backgrounds%20with%20monsters/lord%20of%20the%20forest%20in%20the%20forest.jpg" alt="Владыка леса"><div class="hero-copy"><div class="eyebrow">Глава I · Зов древних земель</div><h1>Твой путь к титулу начинается</h1><p>Сразись с чудовищами, исследуй забытые места и собери легендарную экипировку.</p><div class="hero-actions"><button class="btn primary" data-go="adventure">Начать поход</button><button class="btn ghost" data-go="hero">Мой герой</button></div></div></div>
-<div class="home-links menu menuList" aria-label="Разделы мира">
-<button data-go="arena"><span class="mi"><img src="./icons/ui%20icons/icon_arena.png" alt=""></span>Арена</button>
-<button data-go="adventure"><span class="mi"><img src="./icons/ui%20icons/icon_rift.png" alt=""></span>Поход</button>
-<button data-go="cave"><span class="mi"><img src="./icons/ui%20icons/icon_cave.png" alt=""></span>Пещера</button>
-<button data-go="hero"><span class="mi"><img src="./icons/ui%20icons/icon_myhero.png" alt=""></span>Герой и экипировка</button>
+<div class="tiwar-location"><img src="./icons/backgrounds%20with%20monsters/lord%20of%20the%20forest%20in%20the%20forest.jpg" alt="Лесная локация"></div>
+<div class="mini-line"></div>
+<div class="menuList tiwar-menu" aria-label="Мир">
+<li><a href="#" data-go="arena"><img src="./icons/ui%20icons/icon_arena.png" alt="">Арена</a></li>
+<li><a href="#" data-go="adventure"><img src="./icons/ui%20icons/icon_rift.png" alt="">Поход</a></li>
+<li><a href="#" data-go="cave"><img src="./icons/ui%20icons/icon_cave.png" alt="">Пещера</a></li>
+<li><a href="#" data-go="hero"><img src="./icons/ui%20icons/icon_myhero.png" alt="">Герой</a></li>
 </div>
 <div class="mini-line"></div>
-<div class="home-links menu menuList" aria-label="Городские разделы">
-<button data-go="shop"><span class="mi"><img src="./icons/ui%20icons/icon_market.png" alt=""></span>Магазин снаряжения</button>
-<button data-go="forge"><span class="mi"><img src="./icons/ui%20icons/icon_blacksmithshop.png" alt=""></span>Кузница</button>
-<button data-go="tasks"><span class="mi"><img src="./icons/ui%20icons/icon_tasks.png" alt=""></span>Задания</button>
-<button data-go="daily"><span class="mi"><img src="./icons/ui%20icons/icon_blessing.png" alt=""></span>Ежедневная награда</button>
-<button data-go="clan"><span class="mi"><img src="./icons/ui%20icons/icon_clan.png" alt=""></span>Кланы</button>
+<div class="menuList tiwar-menu" aria-label="Город">
+<li><a href="#" data-go="shop"><img src="./icons/ui%20icons/icon_market.png" alt="">Магазин снаряжения</a></li>
+<li><a href="#" data-go="forge"><img src="./icons/ui%20icons/icon_blacksmithshop.png" alt="">Кузница</a></li>
+<li><a href="#" data-go="tasks"><img src="./icons/ui%20icons/icon_tasks.png" alt="">Задания</a></li>
+<li><a href="#" data-go="daily"><img src="./icons/ui%20icons/icon_blessing.png" alt="">Ежедневная награда</a></li>
+<li><a href="#" data-go="clan"><img src="./icons/ui%20icons/icon_clan.png" alt="">Кланы</a></li>
 </div>
 <div class="mini-line"></div>
-<div class="dashboard"><div class="card block_zero"><h3>Состояние героя</h3><div class="row between"><b class="playername">Странник</b><span class="gold"><span id="level">7</span> уровень</span></div><div class="progress"><span id="xpbar" style="width:34%"></span></div><div class="row between muted"><small>Опыт</small><small id="energy">12/12 энергии</small></div><div class="statgrid" style="margin-top:13px"><div class="stat">⚔️ Мощь<b id="power-home">1 240</b></div><div class="stat">🏆 Победы<b id="wins">0</b></div></div></div>
-<div class="card block_zero"><h3>Быстрый доступ</h3><div class="listrow"><span class="mi"><img src="./icons/ui%20icons/icon_arena.png" alt=""></span><div class="grow"><b>Арена</b><small class="muted">Испытай свою силу</small></div><button class="btn" data-go="arena">Войти</button></div><div class="listrow"><span class="mi"><img src="./icons/ui%20icons/icon_cave.png" alt=""></span><div class="grow"><b>Пещера</b><small class="muted">Добыча ресурсов</small></div><button class="btn" data-go="cave">Войти</button></div><div class="listrow"><span class="mi"><img src="./icons/ui%20icons/icon_blacksmithshop.png" alt=""></span><div class="grow"><b>Кузница</b><small class="muted">Улучши снаряжение</small></div><button class="btn" data-go="forge">Войти</button></div></div></div>
+<div class="block_zero tiwar-player">
+<div class="row between"><b class="playername">Странник</b><span class="gold"><span id="level">7</span> уровень</span></div>
+<div class="progress"><span id="xpbar" style="width:34%"></span></div>
+<div class="row between muted"><small>Опыт</small><small id="energy">12/12 энергии</small></div>
+<div class="row between"><span>Мощь: <b id="power-home">1 240</b></span><span>Победы: <b id="wins">0</b></span></div>
+</div>
 </section>
 <section id="arena" class="screen hidden"><div class="screen-title">Арена</div><div class="card block_zero"><div class="battle-art"><div class="fighter"><div class="portrait"><img width="74" src="./icons/ui%20icons/icon_arena.png" alt=""></div><strong>Тёмный странник</strong><small class="muted">Мощь: 1 180</small><div class="health"><span style="width:82%"></span></div></div><div class="fighter"><div class="portrait"><img width="58" src="./icons/ui%20icons/icon_myhero.png" alt=""></div><strong>Твой герой</strong><small class="muted">Мощь: <span id="myPower">1 240</span></small><div class="health"><span style="width:100%"></span></div></div></div><p class="note">Побеждай соперников, получай серебро и опыт. Каждый бой расходует 1 единицу энергии.</p><div class="row between"><span>Энергия: <b id="arenaEnergy">12/12</b></span><button class="btn primary" id="attack">Атаковать</button></div><div class="log" id="battlelog">Соперник ожидает вызова на бой.</div></div></section>
 <section id="hero" class="screen hidden"><div class="screen-title">Мой герой</div><div class="card block_zero" style="text-align:center"><div class="hero-portrait"><img src="./icons/ui%20icons/icon_myhero.png" alt="Портрет героя"></div><b class="gold">Воитель · 7 уровень</b><div class="muted">Мощь: <span id="heroPower">1 240</span></div><div class="equipment">
