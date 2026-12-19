@@ -197,9 +197,16 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 #home .hero-banner,#home .dashboard{display:none!important}
 #home .mini-line{height:0!important;margin:0!important;border:0!important;border-top:2px solid #3e3d36!important;background:none!important}
 
+
+/* Remove the duplicate modern sidebar: navigation lives in the original Tiwar home lists. */
+.sidebar{display:none!important}
+.layout{display:block!important;min-height:0!important}
+.content{order:initial!important}
+.topbar [data-go="home"]{cursor:pointer}
+
 </style></head>
 <body><div class="app">
-<header class="topbar head"><div><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Земли древних · путь начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
+<header class="topbar head"><div data-go="home" role="button" tabindex="0" aria-label="На главную" style="cursor:pointer"><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Земли древних · путь начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
 <div class="layout"><aside class="sidebar"><div class="side-label">Мир и приключения</div><nav class="menu menuList">
 <button data-go="home"><span class="mi"><img src="./icons/ui%20icons/icon_forest.png" alt=""></span>Главная</button>
 <button data-go="arena"><span class="mi"><img src="./icons/ui%20icons/icon_arena.png" alt=""></span>Арена</button>
@@ -231,6 +238,14 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 <li><a href="#" data-go="tasks"><img src="./icons/ui%20icons/icon_tasks.png" alt="">Задания</a></li>
 <li><a href="#" data-go="daily"><img src="./icons/ui%20icons/icon_blessing.png" alt="">Ежедневная награда</a></li>
 <li><a href="#" data-go="clan"><img src="./icons/ui%20icons/icon_clan.png" alt="">Кланы</a></li>
+</div>
+<div class="mini-line"></div>
+<div class="menuList tiwar-menu" aria-label="Остальные разделы">
+<li><a href="#" data-go="inventory"><img src="./icons/ui%20icons/icon_bag.png" alt="">Сумка</a></li>
+<li><a href="#" data-go="rating"><img src="./icons/ui%20icons/icon_leaders.png" alt="">Рейтинг игроков</a></li>
+<li><a href="#" data-go="events"><img src="./icons/ui%20icons/icon_trophies.png" alt="">События и турниры</a></li>
+<li><a href="#" data-go="achievements"><img src="./icons/ui%20icons/icon_medalfirstplace.png" alt="">Достижения</a></li>
+<li><a href="#" data-go="settings"><img src="./icons/ui%20icons/icon_settings.png" alt="">Настройки</a></li>
 </div>
 <div class="mini-line"></div>
 <div class="block_zero tiwar-player">
