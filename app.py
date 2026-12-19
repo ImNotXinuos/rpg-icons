@@ -25,10 +25,10 @@ CATALOG = {
     "heavy_boots": ("Тяжёлые сапоги", "boots", 390, 12, "armor/cell_r7_c3"),
     "bone_gauntlets": ("Костяные перчатки", "gloves", 420, 14, "armor/cell_r9_c3"),
     "blood_ring": ("Кольцо крови", "ring", 700, 22, "amulets/cell_r14_c4"),
-    "voidwalker_hood": ("Капюшон Пустоты", "helmet", 1800, 34, "assets/characters/voidwalker_icons/voidwalker_hood.webp"),
-    "voidwalker_mantie": ("Мантия Пустоты", "armor", 2600, 48, "assets/characters/voidwalker_icons/voidwalker_mantie.webp"),
-    "voidwalker_leggings": ("Поножи Пустоты", "legs", 2100, 38, "assets/characters/voidwalker_icons/voidwalker_leggings.webp"),
-    "voidwalker_boots": ("Сапоги Пустоты", "boots", 1600, 28, "assets/characters/voidwalker_icons/voidwalker_boots.webp"),
+    "voidwalker_hood": ("Капюшон Пустоты", "helmet", 1800, 34, "armor/cell_r6_c6"),
+    "voidwalker_mantie": ("Мантия Пустоты", "armor", 2600, 48, "armor/cell_r9_c3"),
+    "voidwalker_leggings": ("Поножи Пустоты", "legs", 2100, 38, "armor/cell_r10_c3"),
+    "voidwalker_boots": ("Сапоги Пустоты", "boots", 1600, 28, "armor/cell_r7_c3"),
 }
 MATERIALS = {"ore": "Железная руда", "crystal": "Кристалл крови", "herb": "Лечебные травы", "bone": "Костные осколки"}
 QUESTS = {"arena": (3, 120), "mine": (2, 2), "hunt": (2, 100)}
