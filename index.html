@@ -210,7 +210,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 .paperdoll-stage{position:relative;min-height:290px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #554b39;border-radius:8px;background:radial-gradient(ellipse at 50% 38%,#473b2c 0,#211d19 48%,#11100f 100%)}
 .paperdoll-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(ellipse,rgba(135,82,196,.18),transparent 68%)}
 #paperdoll-base{position:relative;z-index:1;display:block;width:210px;height:280px;max-width:100%;overflow:hidden;filter:drop-shadow(0 5px 8px #000)}
-#paperdoll-base .paperdoll-base-image{position:absolute;left:0;top:0;width:200%;height:100%;max-width:none;object-fit:fill;z-index:0;pointer-events:none;user-select:none}
+.paperdoll-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:22px;text-align:center;color:#a99d85;font-size:12px;background:radial-gradient(ellipse at center,rgba(201,170,103,.08),transparent 70%)}
 .paperdoll-badge{position:absolute;z-index:2;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:rgba(8,8,8,.78);border:1px solid #51432f;border-radius:5px;color:#e6d3a6;font-size:12px}
 .paperdoll-badge small{color:#c6b58f}
 .paperdoll-info{min-width:0}
@@ -281,7 +281,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 <div class="paperdoll-card block_zero">
   <div class="paperdoll-stage">
     <div class="paperdoll-glow"></div>
-    <div id="paperdoll-base" class="paperdoll-sprite" role="img" aria-label="Внешний вид персонажа"></div>
+    <div id="paperdoll-base" class="paperdoll-sprite" role="img" aria-label="Место для готовой иллюстрации персонажа"><span class="paperdoll-placeholder">Готовый образ героя появится здесь</span></div>
     <div class="paperdoll-badge"><b id="paperdoll-name">Воитель</b><small>Уровень <span id="paperdoll-level">7</span></small></div>
   </div>
   <div class="paperdoll-info">
@@ -296,7 +296,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 </div>
 <div class="card block_zero">
   <h3>Предметы героя</h3>
-  <p class="note">Нажми «Надеть», чтобы сразу изменить экипировку персонажа. Внешний вид обновится здесь же.</p>
+  <p class="note">Нажми «Надеть», чтобы изменить экипировку. Готовые иллюстрации комплектов подключим отдельно.</p>
   <div id="hero-bag-list"></div>
 </div>
 <div class="card block_zero"><h3>Характеристики</h3><div class="statgrid"><div class="stat">⚔️ Сила<b>320</b></div><div class="stat">❤️ Жизнь<b>410</b></div><div class="stat">🍀 Удача<b>255</b></div><div class="stat">🛡️ Броня<b>255</b></div></div></div>
