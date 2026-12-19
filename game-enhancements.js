@@ -55,8 +55,6 @@ $("motion-setting").onchange=e=>{s.settings.motion=e.target.checked;document.doc
 $("sound-setting").onchange=e=>{s.settings.sound=e.target.checked;save();};
 const oldGo=go;window.go=function(id){oldGo(id);if(id==="inventory")renderInventory();if(id==="tasks")renderTasks();if(id==="achievements")renderAchievements();if(id==="shop")shop();if(id==="league")league();if(id==="daily"){const c=s.claimed.daily===today();msg("daily-status",c?"Сегодняшняя награда уже получена.":"Награда доступна.");$("claim-daily").disabled=c;$("claim-daily").textContent=c?"Получено":"Забрать награду";}if(id==="hero")renderPaperdoll();};
 function energyTick(){const now=Date.now();if(s.energy>=12){s.energy=12;s.lastEnergy=now;return;}const add=Math.floor((now-s.lastEnergy)/300000);if(add>0){s.energy=Math.min(12,s.energy+add);s.lastEnergy+=add*300000;save();}}
-energyTick();setInterval(energyTick,30000);shop();league();refresh();
-
 const paperSlots=[["helmet","Шлем","armor/cell_r6_c6"],["armor","Мантия / броня","armor/cell_r9_c3"],["legs","Поножи","armor/cell_r7_c3"],["weapon","Оружие","swords/icon_ironblade"],["shield","Щит","ui icons/icon_equipment"],["boots","Обувь","armor/cell_r7_c3"],["gloves","Перчатки","armor/cell_r9_c3"],["amulet","Амулет","amulets/cell_r14_c3"],["ring","Кольцо","amulets/cell_r14_c4"]];
 const paperLayerMap={
   // PNGs are full square transparent cutouts. Geometry is relative to the 210x280 hero canvas.
@@ -151,7 +149,7 @@ function renderPaperdoll(){
            img.replaceWith(cropped);
          }
        }catch(e){console.warn("Не удалось обрезать слой экипировки",item.code,e);}
-       const badge=slots.querySelector('[data-layer-code="'+CSS.escape(String(item.code||""))+'"]');
+       const badge=slots?.querySelector('[data-layer-code="'+CSS.escape(String(item.code||""))+'"]');
        if(badge)badge.textContent="Слой готов";
      },{once:true});
      img.addEventListener("error",()=>{
@@ -164,18 +162,17 @@ function renderPaperdoll(){
    character.setAttribute("aria-label",activeLayers.length?"Персонаж с надетыми визуальными слоями":"Базовый вид персонажа; визуальные слои предметов ещё не подготовлены");
  }
  const badge=$("paperdoll-name");if(badge)badge.textContent=s.nickname||"Воитель";
- if(!slots||!equipped)return;
  const rows=paperSlots.map(([key,label,fallback])=>{
-   const item=paperItem(key,s.equipped[key]||"");
-   const name=item?paperName(item):paperName(s.equipped[key]);
+   const item=paperItem(key,equippedMap[key]||s.equipped?.[key]||"");
+   const name=item?paperName(item):paperName(equippedMap[key]||s.equipped?.[key]);
    const src=iconFor(key,item,fallback);
    const hasLayer=!!paperLayerFor(item);
    const layerState=hasLayer?"Слой экипировки":"Надето";
    return '<div class="paper-slot">'+(src?'<img loading="lazy" src="'+src+'" alt="">':'<span class="paper-slot-empty">◇</span>')+'<div class="meta"><b>'+label+'</b><small>'+ (name||"Пусто") +'</small></div><span class="pill paper-layer-status" '+(hasLayer?'data-layer-code="'+String(item?.code||"")+'"':'')+'>'+(name?layerState:"—")+'</span></div>';
  }).join("");
- slots.innerHTML=rows;
+ if(slots)slots.innerHTML=rows;
  const worn=equippedItems.map(item=>{const slot=paperSlots.find(([key])=>key===item.slot);return '<div class="listrow"><div class="grow"><b>'+(slot?slot[1]:item.slot)+'</b><small class="muted">'+paperName(item)+'</small></div><span class="pill">Надето</span></div>';}).join("");
- equipped.innerHTML=worn||'<p class="muted">Пока нет надетых предметов.</p>';
+ if(equipped)equipped.innerHTML=worn||'<p class="muted">Пока нет надетых предметов.</p>';
  if($("paperdoll-level"))$("paperdoll-level").textContent=s.level||1;
  if($("paperdoll-power"))$("paperdoll-power").textContent=fmt(s.power);
 }
@@ -192,4 +189,11 @@ window.syncOnlineState=(remote)=>{
   s.lastEnergy=Date.now();
   refresh();
 };
+
+// Start only after paperSlots and paperLayerMap have been initialized.
+energyTick();
+setInterval(energyTick,30000);
+shop();
+league();
+refresh();
 })();
