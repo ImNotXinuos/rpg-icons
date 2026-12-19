@@ -210,7 +210,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 .paperdoll-stage{position:relative;min-height:290px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #554b39;border-radius:8px;background:radial-gradient(ellipse at 50% 38%,#473b2c 0,#211d19 48%,#11100f 100%)}
 .paperdoll-stage:before{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(201,170,103,.035) 24px),linear-gradient(90deg,transparent 49.5%,rgba(201,170,103,.08) 50%,transparent 50.5%);pointer-events:none}
 .paperdoll-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(ellipse,rgba(135,82,196,.24),transparent 68%);filter:blur(8px)}
-#paperdoll-base{position:relative;z-index:1;display:block;width:100%;height:280px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 5px 8px #000)}
+#paperdoll-base{position:relative;z-index:1;display:block;width:210px;height:280px;max-width:100%;background-image:url("./assets/characters/hero_states.webp");background-repeat:no-repeat;background-size:420px 280px;background-position:left center;image-rendering:auto;filter:drop-shadow(0 5px 8px #000)}#paperdoll-base.is-voidwalker{background-position:right center}
 .paperdoll-badge{position:absolute;z-index:2;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:rgba(8,8,8,.78);border:1px solid #51432f;border-radius:5px;color:#e6d3a6;font-size:12px}
 .paperdoll-badge small{color:#c6b58f}
 .paperdoll-info{min-width:0}
@@ -223,7 +223,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 .paper-slot b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .paper-slot small{display:block;color:#a99d85;font-size:10px}
 .paper-slot .pill{white-space:nowrap}
-@media(max-width:390px){.paperdoll-card{grid-template-columns:1fr}.paperdoll-stage{min-height:260px}#paperdoll-base{height:250px}.paperdoll-slots{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.paperdoll-card{grid-template-columns:1fr}.paperdoll-stage{min-height:260px}#paperdoll-base{height:250px;width:188px;background-size:375px 250px}.paperdoll-slots{grid-template-columns:1fr 1fr}}
 </style></head>
 <body><div class="app">
 <header class="topbar head"><div data-go="home" role="button" tabindex="0" aria-label="На главную" style="cursor:pointer"><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Земли древних · путь начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
@@ -281,7 +281,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 <div class="paperdoll-card block_zero">
   <div class="paperdoll-stage">
     <div class="paperdoll-glow"></div>
-    <img id="paperdoll-base" src="./icons/ui%20icons/icon_myhero.png" alt="Персонаж" />
+    <div id="paperdoll-base" class="paperdoll-sprite" role="img" aria-label="Внешний вид персонажа"></div>
     <div class="paperdoll-badge"><b id="paperdoll-name">Воитель</b><small>Уровень <span id="paperdoll-level">7</span></small></div>
   </div>
   <div class="paperdoll-info">
