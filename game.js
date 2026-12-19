@@ -10,7 +10,7 @@
   const originalSync = sync;
   window.saveGame = () => { try { localStorage.setItem(STORE,JSON.stringify(state)); } catch {} };
   window.sync = function(){ originalSync(); saveGame(); };
-  function addMenu(id,label,sub,icon){const menu=document.querySelector("#home .menu");if(!menu || menu.querySelector('[data-go="'+id+'"]'))return;const b=document.createElement("button");b.dataset.go=id;b.innerHTML='<span class="mi">'+icon+'</span>'+label+' <span class="sub">'+sub+'</span>';menu.append(b);b.addEventListener("click",()=>go(id));}
+  function addMenu(id,label,sub,icon){const menu=document.querySelector(".sidebar .menu");if(!menu || menu.querySelector('[data-go="'+id+'"]'))return;const b=document.createElement("button");b.dataset.go=id;b.innerHTML='<span class="mi">'+icon+'</span>'+label+' <span class="sub">'+sub+'</span>';menu.append(b);b.addEventListener("click",()=>go(id));}
   function addScreen(id,title,html){if($(id))return;const s=document.createElement("section");s.id=id;s.className="screen hidden";s.innerHTML='<div class="screen-title">'+title+'</div>'+html+'<button class="btn" data-go="home">← На главную</button>';document.querySelector("main").append(s);s.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));}
   addMenu("inventory","Инвентарь","предметы и материалы","<img src='/icons/ui%20icons/icon_bag.png' alt=''>");
   addMenu("tasks","Задания","ежедневные поручения","<img src='/icons/ui%20icons/icon_tasks.png' alt=''>");
