@@ -53,7 +53,7 @@ const paperLayerMap={
   voidwalker_boots:{slot:"boots",src:"assets/equipment-layers/voidwalker_boots.png",z:20,rect:[8,76,84,24]}
 };
 function paperName(value){return typeof value==="string"?value:(value?.name||"");}
-function paperItem(slot,name){return s.inventory.find(x=>x&&x.slot===slot&&paperName(x)===name)||s.inventory.find(x=>x&&x.slot===slot&&x.equipped)||s.inventory.find(x=>x&&paperName(x)===name)||null;}
+function paperItem(slot,name){const inv=Array.isArray(s.inventory)?s.inventory:[];return inv.find(x=>x&&x.slot===slot&&x.equipped===true)||inv.find(x=>x&&x.slot===slot&&paperName(x)===name)||inv.find(x=>x&&paperName(x)===name)||null;}
 function paperLayerFor(item){
  if(!item)return null;
  const code=String(item.code||"").toLowerCase();
@@ -63,7 +63,7 @@ function renderPaperdoll(){
  const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped"),character=$("paperdoll-base");
  if(!slots||!equipped)return;
  const iconFor=(slot,item,fallback)=>{const p=item?.icon||fallback;return p?(p.startsWith("/")||p.startsWith("./")?p:asset+encodeURI(p)+(p.endsWith(".png")?"":".png")):"";};
- const equippedItems=paperSlots.map(([slot])=>{const value=s.equipped[slot];return value&&typeof value==="object"?value:paperItem(slot,paperName(value));}).filter(Boolean);
+ const equippedItems=(Array.isArray(s.inventory)?s.inventory:[]).filter(item=>item&&item.equipped===true);
  const activeLayers=equippedItems.map(item=>({item,layer:paperLayerFor(item)})).filter(x=>x.layer);
  if(character){
    character.classList.remove("is-voidwalker");
@@ -96,16 +96,15 @@ function renderPaperdoll(){
  }
  const badge=$("paperdoll-name");if(badge)badge.textContent=s.nickname||"Воитель";
  const rows=paperSlots.map(([key,label,fallback])=>{
-   const value=s.equipped[key]||"";
-   const name=paperName(value);
-   const item=paperItem(key,name);
+   const item=paperItem(key,s.equipped[key]||"");
+   const name=item?paperName(item):paperName(s.equipped[key]);
    const src=iconFor(key,item,fallback);
    const hasLayer=!!paperLayerFor(item);
    const layerState=hasLayer?"Слой экипировки":"Надето";
    return '<div class="paper-slot">'+(src?'<img loading="lazy" src="'+src+'" alt="">':'<span class="paper-slot-empty">◇</span>')+'<div class="meta"><b>'+label+'</b><small>'+ (name||"Пусто") +'</small></div><span class="pill paper-layer-status" '+(hasLayer?'data-layer-code="'+String(item?.code||"")+'"':'')+'>'+(name?layerState:"—")+'</span></div>';
  }).join("");
  slots.innerHTML=rows;
- const worn=paperSlots.filter(([key])=>s.equipped[key]).map(([key,label])=>'<div class="listrow"><div class="grow"><b>'+label+'</b><small class="muted">'+paperName(s.equipped[key])+'</small></div><span class="pill">Надето</span></div>').join("");
+ const worn=equippedItems.map(item=>{const slot=paperSlots.find(([key])=>key===item.slot);return '<div class="listrow"><div class="grow"><b>'+(slot?slot[1]:item.slot)+'</b><small class="muted">'+paperName(item)+'</small></div><span class="pill">Надето</span></div>';}).join("");
  equipped.innerHTML=worn||'<p class="muted">Пока нет надетых предметов.</p>';
  if($("paperdoll-level"))$("paperdoll-level").textContent=s.level||1;
  if($("paperdoll-power"))$("paperdoll-power").textContent=fmt(s.power);
