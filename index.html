@@ -145,10 +145,27 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 @media(max-width:550px){body{padding:0 0 12px}.app{width:100%;border:0}.topbar{padding:5px 6px}.content{padding:6px 5px}.sidebar{padding:0 5px 6px}.hero-banner>img{max-height:180px}.dashboard{grid-template-columns:1fr}}
 @media(max-width:380px){.topbar{align-items:flex-start}.playerbar{width:100%;justify-content:space-between}.resource{flex:1}.equipment{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+
+/* Structural Tiwar-style layout: menuList rows, block_zero panels and mini separators. */
+.menu.menuList{display:block;margin:0;padding:0;border-top:2px solid #3e3d36;border-bottom:1px solid #141111;background:#212121}
+.menu.menuList button{width:100%;min-height:0;display:flex;align-items:center;gap:7px;padding:5px 6px;text-align:left;border:0;border-bottom:1px dotted #5c5853;background:transparent;box-shadow:none;color:#f4d06e;font:14px/1.35 Verdana,Arial,sans-serif;text-shadow:#000 0 -1px 1px}
+.menu.menuList button:last-child{border-bottom:0}
+.menu.menuList button:hover,.menu.menuList button:focus-visible{background:#323232;filter:none}
+.content.main{background-color:#212121;background-image:url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/bg.png");}
+.card.block_zero{padding:5px 0 5px 5px;margin:0;background:transparent;border:0;border-bottom:1px solid #5c5853;box-shadow:none}
+.card.block_zero h3{margin:0 0 5px;padding:4px 4px 5px 0;border:0;border-bottom:1px solid #3e3d36;font-size:15px}
+.card.block_zero p{margin:4px 0}
+.card.block_zero .listrow{padding:5px 2px;border-bottom:1px dotted #5c5853}
+.screen-title{background-color:#141111;background-image:url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/line.png");background-repeat:repeat-x;background-position:left bottom}
+.hero-banner{display:block}
+.hero-banner>img{max-height:210px}
+.hero-copy{background:#212121 url("https://raw.githubusercontent.com/ImNotXinuos/tiwar/render-alexfox/images/icon/bg.png") repeat}
+.mini-line{height:2px;margin:5px 0;border:0;background:#3e3d36}
+@media(max-width:550px){.menu.menuList button{padding:5px 4px}.content.main{padding:6px 5px}.card.block_zero{padding-left:3px}}
 </style></head>
 <body><div class="app">
 <header class="topbar head"><div><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Земли древних · путь начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
-<div class="layout"><aside class="sidebar"><div class="side-label">Мир и приключения</div><nav class="menu">
+<div class="layout"><aside class="sidebar"><div class="side-label">Мир и приключения</div><nav class="menu menuList">
 <button data-go="home"><span class="mi"><img src="./icons/ui%20icons/icon_forest.png" alt=""></span>Главная</button>
 <button data-go="arena"><span class="mi"><img src="./icons/ui%20icons/icon_arena.png" alt=""></span>Арена</button>
 <button data-go="adventure"><span class="mi"><img src="./icons/ui%20icons/icon_rift.png" alt=""></span>Поход</button>
@@ -162,10 +179,10 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 <button data-go="clan"><span class="mi"><img src="./icons/ui%20icons/icon_clan.png" alt=""></span>Клан</button>
 <button data-go="settings"><span class="mi"><img src="./icons/ui%20icons/icon_settings.png" alt=""></span>Настройки</button>
 </nav><div class="side-foot">Исследуй древние земли, собирай экипировку и становись сильнее.<br>Прогресс синхронизируется с сервером.</div></aside>
-<main class="content">
+<main class="content main">
 <section id="home" class="screen"><div class="menu" hidden></div>
 <div class="hero-banner"><img src="./icons/backgrounds%20with%20monsters/lord%20of%20the%20forest%20in%20the%20forest.jpg" alt="Владыка леса"><div class="hero-copy"><div class="eyebrow">Глава I · Зов древних земель</div><h1>Твой путь к титулу начинается</h1><p>Сразись с чудовищами, исследуй забытые места и собери легендарную экипировку.</p><div class="hero-actions"><button class="btn primary" data-go="adventure">Начать поход</button><button class="btn ghost" data-go="hero">Мой герой</button></div></div></div>
-<div class="dashboard"><div class="card"><h3>Состояние героя</h3><div class="row between"><b class="playername">Странник</b><span class="gold"><span id="level">7</span> уровень</span></div><div class="progress"><span id="xpbar" style="width:34%"></span></div><div class="row between muted"><small>Опыт</small><small id="energy">12/12 энергии</small></div><div class="statgrid" style="margin-top:13px"><div class="stat">⚔️ Мощь<b id="power-home">1 240</b></div><div class="stat">🏆 Победы<b id="wins">0</b></div></div></div>
+<div class="dashboard"><div class="card block_zero"><h3>Состояние героя</h3><div class="row between"><b class="playername">Странник</b><span class="gold"><span id="level">7</span> уровень</span></div><div class="progress"><span id="xpbar" style="width:34%"></span></div><div class="row between muted"><small>Опыт</small><small id="energy">12/12 энергии</small></div><div class="statgrid" style="margin-top:13px"><div class="stat">⚔️ Мощь<b id="power-home">1 240</b></div><div class="stat">🏆 Победы<b id="wins">0</b></div></div></div>
 <div class="card"><h3>Быстрый доступ</h3><div class="listrow"><span class="mi"><img src="./icons/ui%20icons/icon_arena.png" alt=""></span><div class="grow"><b>Арена</b><small class="muted">Испытай свою силу</small></div><button class="btn" data-go="arena">Войти</button></div><div class="listrow"><span class="mi"><img src="./icons/ui%20icons/icon_cave.png" alt=""></span><div class="grow"><b>Пещера</b><small class="muted">Добыча ресурсов</small></div><button class="btn" data-go="cave">Войти</button></div><div class="listrow"><span class="mi"><img src="./icons/ui%20icons/icon_blacksmithshop.png" alt=""></span><div class="grow"><b>Кузница</b><small class="muted">Улучши снаряжение</small></div><button class="btn" data-go="forge">Войти</button></div></div></div>
 </section>
 <section id="arena" class="screen hidden"><div class="screen-title">Арена</div><div class="card"><div class="battle-art"><div class="fighter"><div class="portrait"><img width="74" src="./icons/ui%20icons/icon_arena.png" alt=""></div><strong>Тёмный странник</strong><small class="muted">Мощь: 1 180</small><div class="health"><span style="width:82%"></span></div></div><div class="fighter"><div class="portrait"><img width="58" src="./icons/ui%20icons/icon_myhero.png" alt=""></div><strong>Твой герой</strong><small class="muted">Мощь: <span id="myPower">1 240</span></small><div class="health"><span style="width:100%"></span></div></div></div><p class="note">Побеждай соперников, получай серебро и опыт. Каждый бой расходует 1 единицу энергии.</p><div class="row between"><span>Энергия: <b id="arenaEnergy">12/12</b></span><button class="btn primary" id="attack">Атаковать</button></div><div class="log" id="battlelog">Соперник ожидает вызова на бой.</div></div></section>
