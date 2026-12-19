@@ -13,7 +13,7 @@ function section(id,title,body){if($(id))return;const e=document.createElement("
 menu("achievements","Достижения","награды и этапы","system/GainExperience");menu("settings","Настройки","игровые параметры","system/Settings");
 section("achievements","Достижения",'<div class="card"><h3>Путь героя</h3><div id="ach-list"></div></div>');
 section("settings","Настройки",'<div class="card"><h3>Параметры игры</h3><div class="listrow"><div class="grow"><b>Плавные переходы</b><small class="muted">Отключи эффекты на слабом устройстве</small></div><input id="motion-setting" type="checkbox" checked></div><div class="listrow"><div class="grow"><b>Звуковые эффекты</b></div><input id="sound-setting" type="checkbox"></div><button class="btn primary" id="reset-local">Сбросить локальный прогресс</button><p class="note">Сохранение действует только в этом браузере.</p></div>');
-function refresh(){save();renderInventory();renderTasks();renderAchievements();const h=document.querySelector("#hero .card .gold");if(h)h.textContent="Воитель · "+s.level+" уровень";}
+function refresh(){save();renderInventory();renderTasks();renderAchievements();renderPaperdoll();const h=document.querySelector("#hero .card .gold");if(h)h.textContent="Воитель · "+s.level+" уровень";}
 function renderInventory(){if(!$("gear-list"))return;const slots={weapon:"Оружие",helmet:"Шлем",shield:"Щит",boots:"Обувь",gloves:"Перчатки",amulet:"Амулет",ring:"Кольцо"};$("gear-list").innerHTML=Object.entries(slots).map(([k,n])=>'<div class="itemline"><div class="meta"><b>'+n+'</b><small>'+(s.equipped[k]||"Пусто")+'</small></div><span class="pill">'+(s.equipped[k]?"Надето":"Пусто")+'</span></div>').join("");$("mat-list").innerHTML=Object.entries({ore:["Железная руда",""],crystal:["Кристалл крови","ui icons/icon_mana"],herb:["Лечебные травы","ui icons/icon_chamomile"],bone:["Костные осколки",""]}).map(([k,v])=>'<div class="stat"><div class="row">'+(v[1]?'<img width="28" height="28" src="'+assetUrl(v[1])+'">':'')+'<b>'+v[0]+'</b></div><strong>'+s.materials[k]+'</strong></div>').join("");$("bag-list").innerHTML=s.inventory.length?s.inventory.map((it,i)=>'<div class="itemline"><img src="'+assetUrl(it.icon||"swords/icon_ironblade")+'"><div class="meta"><b>'+it.name+'</b><small>'+it.desc+'</small></div><button class="btn" data-equip="'+i+'">Надеть</button></div>').join(""):'<p class="muted">Сумка пуста.</p>';}
 const defs=[["arena","Выиграть на арене",3,"120 серебра"],["mine","Добыть ресурсы",2,"2 железные руды"],["hunt","Победить монстров",2,"100 серебра"]];
 function renderTasks(){if(!$("quest-list"))return;$("quest-list").innerHTML=defs.map(([k,n,t,r])=>'<div class="listrow"><div class="grow"><b>'+n+'</b><div class="progress"><span style="width:'+Math.min(100,s.quests[k]/t*100)+'%"></span></div><small class="muted">'+s.quests[k]+'/'+t+' · '+r+'</small></div><button class="btn" data-reward="'+k+'" '+(s.quests[k]<t?"disabled":"")+'>'+(s.claimed[k+"-quest"]===today()?"Получено":"Забрать")+'</button></div>').join("");}
@@ -40,9 +40,24 @@ document.querySelectorAll("#forge .tabs button,#shop .tabs button").forEach((b,i
 $("motion-setting").checked=s.settings.motion;$("sound-setting").checked=s.settings.sound;
 $("motion-setting").onchange=e=>{s.settings.motion=e.target.checked;document.documentElement.style.scrollBehavior=e.target.checked?"smooth":"auto";save();};
 $("sound-setting").onchange=e=>{s.settings.sound=e.target.checked;save();};
-const oldGo=go;window.go=function(id){oldGo(id);if(id==="inventory")renderInventory();if(id==="tasks")renderTasks();if(id==="achievements")renderAchievements();if(id==="shop")shop();if(id==="league")league();if(id==="daily"){const c=s.claimed.daily===today();msg("daily-status",c?"Сегодняшняя награда уже получена.":"Награда доступна.");$("claim-daily").disabled=c;$("claim-daily").textContent=c?"Получено":"Забрать награду";}};
+const oldGo=go;window.go=function(id){oldGo(id);if(id==="inventory")renderInventory();if(id==="tasks")renderTasks();if(id==="achievements")renderAchievements();if(id==="shop")shop();if(id==="league")league();if(id==="daily"){const c=s.claimed.daily===today();msg("daily-status",c?"Сегодняшняя награда уже получена.":"Награда доступна.");$("claim-daily").disabled=c;$("claim-daily").textContent=c?"Получено":"Забрать награду";}if(id==="hero")renderPaperdoll();};
 function energyTick(){const now=Date.now();if(s.energy>=12){s.energy=12;s.lastEnergy=now;return;}const add=Math.floor((now-s.lastEnergy)/300000);if(add>0){s.energy=Math.min(12,s.energy+add);s.lastEnergy+=add*300000;save();}}
 energyTick();setInterval(energyTick,30000);shop();league();refresh();
+
+const paperSlots=[["helmet","Шлем","armor/cell_r6_c6"],["weapon","Оружие","swords/icon_ironblade"],["shield","Щит","ui icons/icon_equipment"],["boots","Обувь","armor/cell_r7_c3"],["gloves","Перчатки","armor/cell_r9_c3"],["amulet","Амулет","amulets/cell_r14_c3"],["ring","Кольцо","amulets/cell_r14_c4"]];
+function paperName(value){return typeof value==="string"?value:(value?.name||"");}
+function paperItem(slot,name){return s.inventory.find(x=>x&&x.equipped&&x.slot===slot)||s.inventory.find(x=>x&&x.slot===slot&&paperName(x)===name)||s.inventory.find(x=>x&&paperName(x)===name)||null;}
+function renderPaperdoll(){
+ const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped");if(!slots||!equipped)return;
+ const iconFor=(slot,item,fallback)=>{const p=item?.icon||fallback;return p?(p.startsWith("/")||p.startsWith("./")?p:asset+encodeURI(p)+(p.endsWith(".png")?"":".png")):"";};
+ const rows=paperSlots.map(([key,label,fallback])=>{const value=s.equipped[key]||"";const name=paperName(value);const item=paperItem(key,name);const src=iconFor(key,item,fallback);return '<div class="paper-slot">'+(src?'<img loading="lazy" src="'+src+'" alt="">':'<span class="paper-slot-empty">◇</span>')+'<div class="meta"><b>'+label+'</b><small>'+ (name||"Пусто") +'</small></div><span class="pill">'+(name?"Надето":"—")+'</span></div>';}).join("");
+ slots.innerHTML=rows;
+ const worn=paperSlots.filter(([key])=>s.equipped[key]).map(([key,label])=>'<div class="listrow"><div class="grow"><b>'+label+'</b><small class="muted">'+paperName(s.equipped[key])+'</small></div><span class="pill">Надето</span></div>').join("");
+ equipped.innerHTML=worn||'<p class="muted">Пока нет надетых предметов.</p>';
+ if($("paperdoll-level"))$("paperdoll-level").textContent=s.level||1;
+ if($("paperdoll-power"))$("paperdoll-power").textContent=fmt(s.power);
+ if($("paperdoll-name"))$("paperdoll-name").textContent=s.nickname||"Воитель";
+}
 window.syncOnlineState=(remote)=>{
   s.nickname=remote.nickname;
   for(const key of ["silver","gold","energy","xp","level","power","wins","upgrades","chapter"])s[key]=remote[key]??s[key];
