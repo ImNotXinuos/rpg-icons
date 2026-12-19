@@ -79,7 +79,7 @@ window.syncOnlineState=(remote)=>{
   refresh();
 };
 
-// Start only after paperSlots and paperLayerMap have been initialized.
+// Initialize the static character portrait and equipment slots.
 energyTick();
 setInterval(energyTick,30000);
 shop();
