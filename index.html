@@ -205,16 +205,12 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 .topbar [data-go="home"]{cursor:pointer}
 
 
-/* Independent paper-doll layers: every garment uses the exact same transparent canvas as the base sprite. */
-#paperdoll-base{isolation:isolate;overflow:visible}
-#paperdoll-base .paperdoll-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 3px #0008)}
-
-/* Paper-doll equipment panel */
-.paperdoll-card{display:grid;grid-template-columns:minmax(150px, .9fr) minmax(0,1.1fr);gap:14px;align-items:center;padding:12px!important}
+/* Character portrait and equipment panel: ready-made character artwork, no composited item layers. */
+.paperdoll-card{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(0,1.1fr);gap:14px;align-items:center;padding:12px!important}
 .paperdoll-stage{position:relative;min-height:290px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #554b39;border-radius:8px;background:radial-gradient(ellipse at 50% 38%,#473b2c 0,#211d19 48%,#11100f 100%)}
-.paperdoll-stage:before{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(201,170,103,.035) 24px),linear-gradient(90deg,transparent 49.5%,rgba(201,170,103,.08) 50%,transparent 50.5%);pointer-events:none}
-.paperdoll-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(ellipse,rgba(135,82,196,.24),transparent 68%);filter:blur(8px)}
-#paperdoll-base{position:relative;z-index:1;display:block;width:210px;height:280px;max-width:100%;background:none!important;image-rendering:auto;filter:drop-shadow(0 5px 8px #000)}#paperdoll-base .paperdoll-base-image{position:absolute;left:0;top:0;width:200%;height:100%;max-width:none;object-fit:fill;z-index:0;pointer-events:none;user-select:none}#paperdoll-base.is-voidwalker .paperdoll-base-image{left:-100%}
+.paperdoll-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(ellipse,rgba(135,82,196,.18),transparent 68%)}
+#paperdoll-base{position:relative;z-index:1;display:block;width:210px;height:280px;max-width:100%;overflow:hidden;filter:drop-shadow(0 5px 8px #000)}
+.paperdoll-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:22px;text-align:center;color:#a99d85;font-size:12px;background:radial-gradient(ellipse at center,rgba(201,170,103,.08),transparent 70%)}
 .paperdoll-badge{position:absolute;z-index:2;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:rgba(8,8,8,.78);border:1px solid #51432f;border-radius:5px;color:#e6d3a6;font-size:12px}
 .paperdoll-badge small{color:#c6b58f}
 .paperdoll-info{min-width:0}
@@ -227,7 +223,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 .paper-slot b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .paper-slot small{display:block;color:#a99d85;font-size:10px}
 .paper-slot .pill{white-space:nowrap}
-@media(max-width:390px){.paperdoll-card{grid-template-columns:1fr}.paperdoll-stage{min-height:260px}#paperdoll-base{height:250px;width:188px;background-size:375px 250px}.paperdoll-slots{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.paperdoll-card{grid-template-columns:1fr}.paperdoll-stage{min-height:260px}#paperdoll-base{height:250px;width:188px}.paperdoll-slots{grid-template-columns:1fr 1fr}}
 </style></head>
 <body><div class="app">
 <header class="topbar head"><div data-go="home" role="button" tabindex="0" aria-label="На главную" style="cursor:pointer"><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Земли древних · путь начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
@@ -285,12 +281,12 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 <div class="paperdoll-card block_zero">
   <div class="paperdoll-stage">
     <div class="paperdoll-glow"></div>
-    <div id="paperdoll-base" class="paperdoll-sprite" role="img" aria-label="Внешний вид персонажа"></div>
+    <div id="paperdoll-base" class="paperdoll-sprite" role="img" aria-label="Место для готовой иллюстрации персонажа"><span class="paperdoll-placeholder">Готовый образ героя появится здесь</span></div>
     <div class="paperdoll-badge"><b id="paperdoll-name">Воитель</b><small>Уровень <span id="paperdoll-level">7</span></small></div>
   </div>
   <div class="paperdoll-info">
     <div class="row between"><b>Мощь героя</b><strong class="gold" id="paperdoll-power">1 240</strong></div>
-    <p class="muted">Внешний вид и надетые предметы синхронизируются с экипировкой аккаунта.</p>
+    <p class="muted">Здесь отображается готовый образ героя. Состав экипировки и характеристики сохраняются отдельно.</p>
     <div id="paperdoll-equipped" class="paperdoll-equipped"></div>
   </div>
 </div>
@@ -300,10 +296,9 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 </div>
 <div class="card block_zero">
   <h3>Предметы героя</h3>
-  <p class="note">Нажми «Надеть», чтобы сразу изменить экипировку персонажа. Внешний вид обновится здесь же.</p>
+  <p class="note">Нажми «Надеть», чтобы изменить экипировку. Готовые иллюстрации комплектов подключим отдельно.</p>
   <div id="hero-bag-list"></div>
 </div>
-<div class="card block_zero"><h3>Комплект мага Бездны</h3><p class="note">Получи комплект бесплатно и надень его на персонажа прямо здесь.</p><div id="hero-set-shop"></div></div>
 <div class="card block_zero"><h3>Характеристики</h3><div class="statgrid"><div class="stat">⚔️ Сила<b>320</b></div><div class="stat">❤️ Жизнь<b>410</b></div><div class="stat">🍀 Удача<b>255</b></div><div class="stat">🛡️ Броня<b>255</b></div></div></div>
 </section>
 <section id="cave" class="screen hidden"><div class="screen-title">Пещера</div><div class="hero-banner"><img src="./icons/backgrounds%20with%20monsters/cyclops%20in%20the%20cave.jpg" alt=""><div class="hero-copy"><div class="eyebrow">Подземные глубины</div><h1>Заброшенные шахты</h1><p>Ищи руду, кристаллы и редкие материалы для улучшения экипировки.</p></div></div><div class="card block_zero"><div class="statgrid"><div class="stat">🪨 Камень<b>Обычный</b></div><div class="stat">💠 Кристалл<b>Редкий</b></div><div class="stat">🦴 Осколки<b>Частый</b></div><div class="stat">🌿 Травы<b>Необычный</b></div></div><div class="row between" style="margin-top:12px"><span id="caveStatus" class="muted">Добыча не начата</span><button class="btn primary" id="mine">Начать добычу</button></div><div class="log" id="mineLog">Удача сопутствует смелым.</div></div></section>
@@ -339,39 +334,7 @@ $('hunt').addEventListener('click',()=>{$('huntlog').textContent='Ты одол�
 $('upgrade').addEventListener('click',()=>upgrade(120));$('upgrade2').addEventListener('click',()=>upgrade(90));
 function upgrade(cost){if(state.silver<cost){alert('Недостаточно серебра');return}state.silver-=cost;state.power+=12;$('battlelog').textContent='Экипировка улучшена. Мощь героя увеличилась.';sync()}
 sync();
-</script><script src="./game.js"></script><script src="./game-enhancements.js?v=20261219-8"></script><script src="./api-client.js"></script>
+</script><script src="./game.js"></script><script src="./game-enhancements.js?v=20261219-9"></script><script src="./api-client.js"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{}));}</script>
-
-<style>
-#hero-set-shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 5px 5px}
-#hero-set-shop .void-shop-card{min-width:0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;padding:8px;background:linear-gradient(145deg,#30233e,#17151d 72%);border:1px solid #80619d;box-shadow:inset 0 1px #ffffff18,0 2px 6px #0009}
-#hero-set-shop .void-shop-card img{width:72px;height:82px;object-fit:contain;padding:4px;background:radial-gradient(ellipse,#61477d88,transparent 72%);filter:drop-shadow(0 2px 4px #000)}
-#hero-set-shop .void-shop-card b{display:block;color:#e5c9ff;font-size:12px;line-height:1.25}
-#hero-set-shop .void-shop-card small{display:block;color:#c0adcF;font-size:10px;margin:4px 0}
-#hero-set-shop .void-shop-card .btn{margin:3px 0 0;width:100%;padding:6px 4px}
-@media(max-width:390px){#hero-set-shop{grid-template-columns:1fr}#hero-set-shop .void-shop-card{grid-template-columns:82px minmax(0,1fr)}}
-</style>
-<script>
-(function(){
- function mountVoidwalkerShop(){
-  const root=document.getElementById("hero-set-shop");
-  if(!root)return;
-  const items=[
-   ["voidwalker_hood","Капюшон Пустоты","assets/equipment-layers/voidwalker_hood.png","+34 к мощи"],
-   ["voidwalker_mantie","Мантия Пустоты","assets/equipment-layers/voidwalker_mantle.png","+48 к мощи"],
-   ["voidwalker_leggings","Поножи Пустоты","assets/equipment-layers/voidwalker_leggings.png","+38 к мощи"],
-   ["voidwalker_boots","Сапоги Пустоты","assets/equipment-layers/voidwalker_boots.png","+28 к мощи"]
-  ];
-  let inventory=window.titansOnline?.state?.inventory||window.titansState?.inventory||[];
-  root.innerHTML=items.map(([code,name,src,bonus])=>{
-   const owned=inventory.some(x=>x&&x.code===code);
-   return '<div class="void-shop-card"><img loading="eager" src="./'+src+'" alt="'+name+'"><div><b>'+name+'</b><small>'+bonus+' · бесплатно</small><button class="btn primary" data-buy="'+code+'" '+(owned?'disabled':'')+'>'+(owned?'Уже получено':'Получить бесплатно')+'</button></div></div>';
-  }).join("");
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountVoidwalkerShop,{once:true});
- else mountVoidwalkerShop();
- window.addEventListener("load",mountVoidwalkerShop,{once:true});
-})();
-</script>
 
 </body></html>
