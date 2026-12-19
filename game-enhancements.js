@@ -96,6 +96,38 @@ function renderPaperdoll(){
      img.style.objectFit="fill";
      img.src="/"+layer.src;
      img.addEventListener("load",()=>{
+       // The source PNGs are 512x512 transparent canvases with the garment occupying
+       // only part of the image. Crop to the real alpha bounds before fitting it
+       // to the body-zone rectangle; otherwise the transparent margins shrink it.
+       try{
+         const w=img.naturalWidth,h=img.naturalHeight;
+         const probe=document.createElement("canvas");
+         probe.width=w;probe.height=h;
+         const ctx=probe.getContext("2d",{willReadFrequently:true});
+         ctx.drawImage(img,0,0);
+         const pixels=ctx.getImageData(0,0,w,h).data;
+         let minX=w,minY=h,maxX=-1,maxY=-1;
+         for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+           if(pixels[(y*w+x)*4+3]>12){if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y;}
+         }
+         if(maxX>=minX&&maxY>=minY){
+           const cropped=document.createElement("canvas");
+           cropped.width=w;cropped.height=h;
+           cropped.getContext("2d").drawImage(img,minX,minY,maxX-minX+1,maxY-minY+1,0,0,w,h);
+           cropped.className="paperdoll-layer";
+           cropped.dataset.itemCode=item.code;
+           cropped.alt="";
+           cropped.draggable=false;
+           cropped.style.position="absolute";
+           cropped.style.inset="auto";
+           cropped.style.left=left+"%";cropped.style.top=top+"%";
+           cropped.style.width=width+"%";cropped.style.height=height+"%";
+           cropped.style.zIndex=String(layer.z);
+           cropped.style.pointerEvents="none";
+           cropped.style.userSelect="none";
+           img.replaceWith(cropped);
+         }
+       }catch(e){console.warn("Не удалось обрезать слой экипировки",item.code,e);}
        const badge=slots.querySelector('[data-layer-code="'+CSS.escape(String(item.code||""))+'"]');
        if(badge)badge.textContent="Слой готов";
      },{once:true});
