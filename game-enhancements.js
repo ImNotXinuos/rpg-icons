@@ -16,14 +16,14 @@ section("settings","Настройки",'<div class="card"><h3>Параметр�
 function renderHeroSetShop(){
  const root=$("hero-set-shop");if(!root)return;
  const pieces=[
-  ["voidwalker_hood","Капюшон Пустоты",1800,34],
-  ["voidwalker_mantie","Мантия Пустоты",2600,48],
-  ["voidwalker_leggings","Поножи Пустоты",2100,38],
-  ["voidwalker_boots","Сапоги Пустоты",1600,28]
+  ["voidwalker_hood","Капюшон Пустоты",0,34],
+  ["voidwalker_mantie","Мантия Пустоты",0,48],
+  ["voidwalker_leggings","Поножи Пустоты",0,38],
+  ["voidwalker_boots","Сапоги Пустоты",0,28]
  ];
  root.innerHTML=pieces.map(([code,name,price,power])=>{
   const owned=s.inventory.some(item=>item&&item.code===code);
-  return '<div class="listrow"><div class="grow"><b>'+name+'</b><small class="muted">+'+power+' к мощи · '+fmt(price)+' серебра</small></div><button class="btn" data-buy="'+code+'" '+(owned?'disabled':'')+'>'+(owned?'Уже куплено':'Купить')+'</button></div>';
+  return '<div class="listrow"><div class="grow"><b>'+name+'</b><small class="muted">+'+power+' к мощи · бесплатно</small></div><button class="btn primary" data-buy="'+code+'" '+(owned?'disabled':'')+'>'+(owned?'Уже получено':'Получить')+'</button></div>';
  }).join("");
 }
 function refresh(){save();renderInventory();renderTasks();renderAchievements();renderPaperdoll();renderHeroSetShop();const h=document.querySelector("#hero .card .gold");if(h)h.textContent="Воитель · "+s.level+" уровень";}
