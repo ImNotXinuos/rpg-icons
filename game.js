@@ -59,6 +59,6 @@
   const eventRows=document.querySelectorAll("#events .listrow");
   eventRows.forEach((row,i)=>{row.tabIndex=0;row.style.cursor="pointer";row.title="Нажми, чтобы посмотреть событие";row.addEventListener("click",()=>{const messages=["Событие «Долина бессмертных»: командный бой с монстрами. Подготовка к запуску.","Рейд на Короля бессмертных: общий урон игроков и награды за вклад.","Клановый турнир: сражения между кланами.","Древние алтари: временные точки контроля и награды."];alert(messages[i]);});});
 
-  const baseFooter=document.querySelector(".bottom");if(baseFooter)baseFooter.textContent="Хроники титанов · сохранение прогресса на этом устройстве";
+  const baseFooter=document.querySelector(".bottom");if(baseFooter)baseFooter.textContent="Aetheria · сохранение прогресса на этом устройстве";
   const oldSyncRef=sync;sync();renderInventory();
 })();
