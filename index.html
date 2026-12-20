@@ -209,7 +209,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 .paperdoll-card{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(0,1.1fr);gap:14px;align-items:center;padding:12px!important}
 .paperdoll-stage{position:relative;min-height:290px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #554b39;border-radius:8px;background:radial-gradient(ellipse at 50% 38%,#473b2c 0,#211d19 48%,#11100f 100%)}
 .paperdoll-glow{position:absolute;width:72%;height:72%;border-radius:50%;background:radial-gradient(ellipse,rgba(135,82,196,.18),transparent 68%)}
-#paperdoll-base{position:relative;z-index:1;display:block;width:210px;height:280px;max-width:100%;overflow:hidden;filter:drop-shadow(0 5px 8px #000)}
+#paperdoll-base{position:relative;z-index:1;display:block;width:210px;height:280px;max-width:100%;object-fit:contain;filter:drop-shadow(0 5px 8px #000)}
 .paperdoll-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:22px;text-align:center;color:#a99d85;font-size:12px;background:radial-gradient(ellipse at center,rgba(201,170,103,.08),transparent 70%)}
 .paperdoll-badge{position:absolute;z-index:2;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:rgba(8,8,8,.78);border:1px solid #51432f;border-radius:5px;color:#e6d3a6;font-size:12px}
 .paperdoll-badge small{color:#c6b58f}
@@ -226,7 +226,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 @media(max-width:390px){.paperdoll-card{grid-template-columns:1fr}.paperdoll-stage{min-height:260px}#paperdoll-base{height:250px;width:188px}.paperdoll-slots{grid-template-columns:1fr 1fr}}
 </style></head>
 <body><div class="app">
-<header class="topbar head"><div data-go="home" role="button" tabindex="0" aria-label="На главную" style="cursor:pointer"><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Мир древних · твоя история начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
+<header class="topbar head"><div data-go="home" role="button" tabindex="0" aria-label="На главную" style="cursor:pointer"><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">AETHERIA</div><div class="subtitle">Мир древних · твоя история начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
 <div class="layout"><aside class="sidebar"><div class="side-label">Мир и приключения</div><nav class="menu menuList">
 <button data-go="home"><span class="mi"><img src="./icons/ui%20icons/icon_forest.png" alt=""></span>Главная</button>
 <button data-go="arena"><span class="mi"><img src="./icons/ui%20icons/icon_arena.png" alt=""></span>Арена</button>
@@ -281,12 +281,12 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 <div class="paperdoll-card block_zero">
   <div class="paperdoll-stage">
     <div class="paperdoll-glow"></div>
-    <div id="paperdoll-base" class="paperdoll-sprite" role="img" aria-label="Место для готовой иллюстрации персонажа"><span class="paperdoll-placeholder">Готовый образ героя появится здесь</span></div>
+    <img id="paperdoll-base" class="paperdoll-sprite" src="./ready-made-kit/maneken.png" alt="Текущий готовый образ героя" loading="eager"><span id="paperdoll-placeholder" class="paperdoll-placeholder" hidden>Иллюстрация героя пока недоступна</span>
     <div class="paperdoll-badge"><b id="paperdoll-name">Воитель</b><small>Уровень <span id="paperdoll-level">7</span></small></div>
   </div>
   <div class="paperdoll-info">
     <div class="row between"><b>Мощь героя</b><strong class="gold" id="paperdoll-power">1 240</strong></div>
-    <p class="muted">Здесь отображается готовый образ героя. Состав экипировки и характеристики сохраняются отдельно.</p>
+    <p class="muted">Здесь отображается цельная иллюстрация героя. При подготовке новых готовых образов внешний вид будет переключаться целиком, без наложения отдельных слоёв.</p>
     <div id="paperdoll-equipped" class="paperdoll-equipped"></div>
   </div>
 </div>
@@ -296,7 +296,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 </div>
 <div class="card block_zero">
   <h3>Предметы героя</h3>
-  <p class="note">Нажми «Надеть», чтобы изменить экипировку. Готовые иллюстрации комплектов подключим отдельно.</p>
+  <p class="note">Нажми «Надеть», чтобы изменить экипировку. Надевание предметов изменяет характеристики и состав экипировки. Внешний вид переключается только на готовые цельные иллюстрации.</p>
   <div id="hero-bag-list"></div>
 </div>
 <div class="card block_zero"><h3>Характеристики</h3><div class="statgrid"><div class="stat">⚔️ Сила<b>320</b></div><div class="stat">❤️ Жизнь<b>410</b></div><div class="stat">🍀 Удача<b>255</b></div><div class="stat">🛡️ Броня<b>255</b></div></div></div>
