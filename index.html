@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171b17"><meta name="description" content="Хроники титанов — приключенческая RPG">
-<link rel="manifest" href="./manifest.webmanifest"><title>Хроники титанов</title>
+<meta name="theme-color" content="#171b17"><meta name="description" content="Aetheria — приключенческая RPG">
+<link rel="manifest" href="./manifest.webmanifest"><title>Aetheria</title>
 <style>
 :root{color-scheme:dark;--gold:#e8c879;--edge:#75603c;--ink:#17130f;--muted:#b8aa91;--panel:#211b14}
 *{box-sizing:border-box}
@@ -226,7 +226,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 @media(max-width:390px){.paperdoll-card{grid-template-columns:1fr}.paperdoll-stage{min-height:260px}#paperdoll-base{height:250px;width:188px}.paperdoll-slots{grid-template-columns:1fr 1fr}}
 </style></head>
 <body><div class="app">
-<header class="topbar head"><div data-go="home" role="button" tabindex="0" aria-label="На главную" style="cursor:pointer"><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Земли древних · путь начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
+<header class="topbar head"><div data-go="home" role="button" tabindex="0" aria-label="На главную" style="cursor:pointer"><img class="brandmark" src="./icons/ui%20icons/icon_forest.png" alt=""><div><div class="brand">ХРОНИКИ ТИТАНОВ</div><div class="subtitle">Мир древних · твоя история начинается здесь</div></div></div><div class="playerbar"><div class="resource"><span id="power">1 240</span></div><div class="resource"><span id="silver">1 250</span></div><div class="resource"><span id="gold">25</span></div></div></header>
 <div class="layout"><aside class="sidebar"><div class="side-label">Мир и приключения</div><nav class="menu menuList">
 <button data-go="home"><span class="mi"><img src="./icons/ui%20icons/icon_forest.png" alt=""></span>Главная</button>
 <button data-go="arena"><span class="mi"><img src="./icons/ui%20icons/icon_arena.png" alt=""></span>Арена</button>
@@ -317,7 +317,7 @@ body{max-width:550px;margin:0 auto;padding:0 0 18px;min-height:100vh;background:
 <section id="daily" class="screen hidden"><div class="screen-title">Ежедневная награда</div><div class="card block_zero"><h3>Подарок за верность землям</h3><p>Забирай серебро, опыт и энергию каждый день.</p><div class="statgrid"><div class="stat">Серебро<b>500</b></div><div class="stat">Опыт<b>150</b></div><div class="stat">Энергия<b>+3</b></div><div class="stat">Кристаллы<b>+1</b></div></div><div class="row between" style="margin-top:12px"><span id="daily-status" class="muted"></span><button class="btn primary" id="claim-daily">Получить награду</button></div></div></section>
 <section id="achievements" class="screen hidden"><div class="screen-title">Достижения</div><div class="card block_zero"><h3>Путь героя</h3><div id="ach-list"></div></div></section>
 <section id="settings" class="screen hidden"><div class="screen-title">Настройки</div><div class="card block_zero"><h3>Параметры игры</h3><div class="listrow"><div class="grow"><b>Плавные переходы</b><small class="muted">Отключи эффекты на слабом устройстве</small></div><input id="motion-setting" type="checkbox" checked></div><div class="listrow"><div class="grow"><b>Звуковые эффекты</b></div><input id="sound-setting" type="checkbox"></div><button class="btn primary" id="reset-local">Сбросить локальный прогресс</button><p class="note">Сохранение действует в этом браузере и синхронизируется с сервером.</p></div></section>
-</main></div><footer class="bottom">Хроники титанов · мир древних земель и забытых чудовищ</footer></div>
+</main></div><footer class="bottom">Aetheria · мир древних земель и забытых чудовищ</footer></div>
 <script>
 const $=id=>document.getElementById(id);let state={silver:1250,gold:25,energy:12,xp:340,level:7,power:1240,wins:0};
 function fmt(n){return Number(n||0).toLocaleString('ru-RU')}
