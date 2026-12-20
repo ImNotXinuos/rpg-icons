@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parent
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
 pool: Optional[asyncpg.Pool] = None
-app = FastAPI(title="Titans RPG API", version="1.0.0")
+app = FastAPI(title="Aetheria API", version="1.0.0")
 
 CATALOG = {
     "watcher_helm": ("Шлем дозорного", "helmet", 450, 18, "armor/cell_r6_c6"),
@@ -95,7 +95,7 @@ async def shutdown():
 
 @app.get("/healthz")
 async def health():
-    return {"status": "ok", "service": "titans-rpg-api", "database": pool is not None}
+    return {"status": "ok", "service": "aetheria-api", "database": pool is not None}
 
 async def snapshot(conn, player_id: int):
     p = await conn.fetchrow("SELECT * FROM players WHERE id=$1", player_id)
