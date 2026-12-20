@@ -45,6 +45,8 @@ function energyTick(){const now=Date.now();if(s.energy>=12){s.energy=12;s.lastEn
 const paperSlots=[["helmet","Шлем","armor/cell_r6_c6"],["armor","Мантия / броня","armor/cell_r9_c3"],["legs","Поножи","armor/cell_r7_c3"],["weapon","Оружие","swords/icon_ironblade"],["shield","Щит","ui icons/icon_equipment"],["boots","Обувь","armor/cell_r7_c3"],["gloves","Перчатки","armor/cell_r9_c3"],["amulet","Амулет","amulets/cell_r14_c3"],["ring","Кольцо","amulets/cell_r14_c4"]];
 function paperName(value){return typeof value==="string"?value:(value?.name||"");}
 function renderPaperdoll(){
+ const portrait=$("paperdoll-base"),placeholder=$("paperdoll-placeholder");
+ if(portrait){portrait.onerror=()=>{portrait.hidden=true;if(placeholder)placeholder.hidden=false;};portrait.onload=()=>{portrait.hidden=false;if(placeholder)placeholder.hidden=true;};if(!portrait.getAttribute("src"))portrait.src="./ready-made-kit/maneken.png";}
  const slots=$("paperdoll-slots"),equipped=$("paperdoll-equipped");
  const inventory=Array.isArray(s.inventory)?s.inventory:[],equippedMap=s.equipped&&typeof s.equipped==="object"?s.equipped:{};
  const norm=v=>String(v??"").trim().toLowerCase();
