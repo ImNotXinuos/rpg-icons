@@ -1,1 +1,275 @@
-{}
+{
+  "schemaVersion": 1,
+  "policy": "whole-image-swap-only",
+  "totalRenders": 53,
+  "availableInRepository": 1,
+  "note": "These are intended repository paths from the supplied structured asset pack. Only maneken.png is currently committed; unavailable paths must not be selected until their image files are added. Never composite equipment layers.",
+  "renders": [
+    {
+      "id": "maneken_vagabond_tunic_with_bandit_knife",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_tunic_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_vagabond_tunic",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_tunic.png"
+    },
+    {
+      "id": "maneken_vagabond_hood_with_bandit_knife",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_hood_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_vagabond_trousers",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_trousers.png"
+    },
+    {
+      "id": "maneken_vagabond_trousers_with_bandit_knife",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_trousers_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_vagabond_wraps_with_bandit_knife",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_wraps_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_vagabond_full",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_full.png"
+    },
+    {
+      "id": "maneken_vagabond_wraps",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_wraps.png"
+    },
+    {
+      "id": "maneken_vagabond_hood",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_hood.png"
+    },
+    {
+      "id": "maneken_vagabond_full_with_bandit_knife",
+      "set": "vagabond",
+      "path": "characters/sets/vagabond/maneken_vagabond_full_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_apprentice_boots",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_boots.png"
+    },
+    {
+      "id": "maneken_apprentice_trousers_with_bandit_knife",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_trousers_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_apprentice_tunic",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_tunic.png"
+    },
+    {
+      "id": "maneken_apprentice_hood_with_bandit_knife",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_hood_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_apprentice_hood",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_hood.png"
+    },
+    {
+      "id": "maneken_apprentice_full_with_bandit_knife",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_full_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_apprentice_tunic_with_bandit_knife",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_tunic_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_apprentice_trousers",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_trousers.png"
+    },
+    {
+      "id": "maneken_apprentice_boots_with_bandit_knife",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_boots_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_apprentice_full",
+      "set": "apprentice",
+      "path": "characters/sets/apprentice/maneken_apprentice_full.png"
+    },
+    {
+      "id": "maneken_nightlord_full",
+      "set": "nightlord",
+      "path": "characters/sets/nightlord/maneken_nightlord_full.png"
+    },
+    {
+      "id": "maneken_ruby_greaves",
+      "set": "nightlord",
+      "path": "characters/sets/nightlord/maneken_ruby_greaves.png"
+    },
+    {
+      "id": "maneken_crimson_winged_cuirass",
+      "set": "nightlord",
+      "path": "characters/sets/nightlord/maneken_crimson_winged_cuirass.png"
+    },
+    {
+      "id": "maneken_nightlord_helm",
+      "set": "nightlord",
+      "path": "characters/sets/nightlord/maneken_nightlord_helm.png"
+    },
+    {
+      "id": "maneken_voidwalker_leggings",
+      "set": "voidwalker",
+      "path": "characters/sets/voidwalker/maneken_voidwalker_leggings.png"
+    },
+    {
+      "id": "maneken_voidwalker_hood",
+      "set": "voidwalker",
+      "path": "characters/sets/voidwalker/maneken_voidwalker_hood.png"
+    },
+    {
+      "id": "maneken_voidwalker_mantie",
+      "set": "voidwalker",
+      "path": "characters/sets/voidwalker/maneken_voidwalker_mantie.png"
+    },
+    {
+      "id": "maneken_with_runic_sword",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_runic_sword.png"
+    },
+    {
+      "id": "maneken_with_glacier_shard",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_glacier_shard.png"
+    },
+    {
+      "id": "maneken_with_cutlass",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_cutlass.png"
+    },
+    {
+      "id": "maneken_with_raider_blade",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_raider_blade.png"
+    },
+    {
+      "id": "maneken_with_shamshir",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_shamshir.png"
+    },
+    {
+      "id": "maneken_with_royal_blade",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_royal_blade.png"
+    },
+    {
+      "id": "maneken_with_warrior_sword",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_warrior_sword.png"
+    },
+    {
+      "id": "maneken_with_ifrit_blade",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_ifrit_blade.png"
+    },
+    {
+      "id": "maneken_with_flamberge",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_flamberge.png"
+    },
+    {
+      "id": "maneken_with_steel_dirk",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_steel_dirk.png"
+    },
+    {
+      "id": "maneken_with_beast_fang",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_beast_fang.png"
+    },
+    {
+      "id": "maneken_with_estoc",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_estoc.png"
+    },
+    {
+      "id": "maneken_with_rapier",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_rapier.png"
+    },
+    {
+      "id": "maneken_with_legionnaire_sword",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_legionnaire_sword.png"
+    },
+    {
+      "id": "maneken_with_knight_sword",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_knight_sword.png"
+    },
+    {
+      "id": "maneken_with_bandit_knife",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_bandit_knife.png"
+    },
+    {
+      "id": "maneken_with_soul_eater",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_soul_eater.png"
+    },
+    {
+      "id": "maneken_with_duelist_dagger",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_duelist_dagger.png"
+    },
+    {
+      "id": "maneken_with_kukri",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_kukri.png"
+    },
+    {
+      "id": "maneken_with_desert_blade",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_desert_blade.png"
+    },
+    {
+      "id": "maneken_with_rusty_sword",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_rusty_sword.png"
+    },
+    {
+      "id": "maneken_with_chaos_sword",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_chaos_sword.png"
+    },
+    {
+      "id": "maneken_with_kris",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_kris.png"
+    },
+    {
+      "id": "maneken_with_wakizashi",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_wakizashi.png"
+    },
+    {
+      "id": "maneken_with_hunting_knife",
+      "category": "weapon",
+      "path": "characters/weapons/maneken_with_hunting_knife.png"
+    },
+    {
+      "id": "maneken",
+      "category": "base",
+      "path": "../maneken.png",
+      "available": true
+    }
+  ]
+}
