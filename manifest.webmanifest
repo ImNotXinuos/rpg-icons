@@ -1,7 +1,7 @@
 {
-  "name": "Хроники титанов",
+  "name": "Aetheria",
   "short_name": "Титаны",
-  "description": "Браузерная RPG о землях титанов",
+  "description": "Фэнтезийная браузерная RPG Aetheria",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
